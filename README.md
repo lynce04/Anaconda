@@ -1,12 +1,12 @@
 # Programmierprojekt: <Themenname oder Fancy-Projekttitel>
 
 * Team Members:
-	1. <Name1>
-	2. <Name2>
+	1. Mika Hennig
+	2. Felix Merkel
 	3. <Name3>
 	4. <Name4>
-* Team: <Team Name>
-* Semester: 
+* Team: Team Anaconda
+* Semester: 3
 
 Here is a short description of your project in 2-3 sentences. You need to replace your logo or project image by swapping the file ``img/teaser.png``.
 
