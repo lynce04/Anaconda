@@ -1,1 +1,0 @@
-Place your Visual Studio project here!
