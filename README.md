@@ -3,8 +3,8 @@
 * Team Members:
 	1. Mika Hennig
 	2. Felix Merkel
-	3. <Name3>
-	4. <Name4>
+	3. Levy Nkeneng
+	4. Lynce Talla
 * Team: Team Anaconda
 * Semester: 3
 

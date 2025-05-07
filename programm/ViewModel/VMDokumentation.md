@@ -19,4 +19,4 @@ public void OnPropertyChanged(string propertyName)
 
 ### Attribute
 
-**Services die per Interface implementiert werden**
+
