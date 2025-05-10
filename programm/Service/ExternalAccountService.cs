@@ -8,5 +8,9 @@ namespace Conda_Assistant.Service
 {
     internal class ExternalAccountService
     {
+        public async Task SyncAccountAsync(string provider)
+        {
+
+        }
     }
 }

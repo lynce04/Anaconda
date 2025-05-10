@@ -8,5 +8,11 @@ namespace Conda_Assistant.Service
 {
     internal class AiApiService
     {
+        private string ApiKey;
+
+        public Task<string> ApiKeyTask(string prompt)
+        {
+            return null;
+        }
     }
 }

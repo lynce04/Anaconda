@@ -8,5 +8,8 @@ namespace Conda_Assistant.Model
 {
     internal class User
     {
+        public string Name { get; set; }
+        public UserPreferences Preferences { get; set; }
+        public List<ExternalAccount> ExternalAccounts { get; set; }
     }
 }

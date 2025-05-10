@@ -8,5 +8,6 @@ namespace Conda_Assistant.Model
 {
     internal class UserPreferences
     {
+        public Dictionary<string, string> Settings { get; set; }
     }
 }

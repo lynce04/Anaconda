@@ -8,5 +8,7 @@ namespace Conda_Assistant.Model
 {
     internal class TaskCategory
     {
+        public string Name { get; set; }
+        public string ColourCode { get; set; }
     }
 }
