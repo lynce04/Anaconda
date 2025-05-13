@@ -63,6 +63,8 @@
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.0" />
+		<PackageReference Include="Uno.Toolkit.WinUI" Version="7.0.2" />
+		<PackageReference Include="Uno.UI" Version="5.6.99" />
 	</ItemGroup>
 
 	<ItemGroup>
