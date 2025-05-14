@@ -2,7 +2,7 @@ using System;
 using Microsoft.Maui;
 using Microsoft.Maui.Hosting;
 
-namespace Conda_Assistant
+namespace Conda_AI
 {
     internal class Program : MauiApplication
     {

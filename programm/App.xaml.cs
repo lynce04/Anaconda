@@ -1,4 +1,4 @@
-﻿namespace Conda_Assistant
+﻿namespace Conda_AI
 {
     public partial class App : Application
     {

@@ -1,7 +1,7 @@
 ﻿using ObjCRuntime;
 using UIKit;
 
-namespace Conda_Assistant
+namespace Conda_AI
 {
     public class Program
     {

@@ -1,6 +1,5 @@
 ﻿using Conda_Assistant.Model;
 using Conda_Assistant.Model.Enums;
-using Uno.Foundation;
 using System;
 using System.Collections.Generic;
 using System.Linq;

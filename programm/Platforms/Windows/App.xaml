@@ -1,8 +1,8 @@
 ﻿<maui:MauiWinUIApplication
-    x:Class="Conda_Assistant.WinUI.App"
+    x:Class="Conda_AI.WinUI.App"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:maui="using:Microsoft.Maui"
-    xmlns:local="using:Conda_Assistant.WinUI">
+    xmlns:local="using:Conda_AI.WinUI">
 
 </maui:MauiWinUIApplication>

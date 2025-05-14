@@ -1,7 +1,7 @@
 ﻿using Android.App;
 using Android.Runtime;
 
-namespace Conda_Assistant
+namespace Conda_AI
 {
     [Application]
     public class MainApplication : MauiApplication

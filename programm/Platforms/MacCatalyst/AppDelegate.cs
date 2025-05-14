@@ -1,6 +1,6 @@
 ﻿using Foundation;
 
-namespace Conda_Assistant
+namespace Conda_AI
 {
     [Register("AppDelegate")]
     public class AppDelegate : MauiUIApplicationDelegate

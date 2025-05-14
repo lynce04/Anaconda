@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 
-namespace Conda_Assistant
+namespace Conda_AI
 {
     public static class MauiProgram
     {
