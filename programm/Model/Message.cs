@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Conda_Assistant.Model.Enums;
+using Conda_AI.Model.Enums;
 
-namespace Conda_Assistant.Model
+namespace Conda_AI.Model
 {
     internal class Message
     {

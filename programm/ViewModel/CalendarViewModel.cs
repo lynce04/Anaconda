@@ -5,9 +5,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
-using Conda_Assistant.Service;
+using Conda_AI.Service;
 
-namespace Conda_Assistant.ViewModel
+namespace Conda_AI.ViewModel
 {
     internal class CalendarViewModel : BaseViewModel
     {

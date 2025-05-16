@@ -6,9 +6,16 @@ using System.Text;
 using System.Threading.Tasks;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
-namespace Conda_Assistant.ViewModel
+namespace Conda_AI.ViewModel
 {
     public abstract class BaseViewModel : ObservableObject
     {
+        private bool isBusy;
+        public bool IsBusy
+        {
+            get => isBusy;
+            // only activates PropertyChanged if value differs from previous value
+            set => SetProperty(ref isBusy, value);
+        }
     }
 }

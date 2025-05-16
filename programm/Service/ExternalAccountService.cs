@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Conda_Assistant.Service
+namespace Conda_AI.Service
 {
     internal class ExternalAccountService
     {

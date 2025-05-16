@@ -1,4 +1,4 @@
-namespace Conda_Assistant.View;
+namespace Conda_AI.View;
 
 public partial class TasksListsPage : ContentPage
 {

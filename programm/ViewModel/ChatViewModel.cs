@@ -1,14 +1,14 @@
-﻿using Conda_Assistant.Service;
+﻿using Conda_AI.Service;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Conda_Assistant.Model;
+using Conda_AI.Model;
 using System.Windows.Input;
 
-namespace Conda_Assistant.ViewModel
+namespace Conda_AI.ViewModel
 {
     internal class ChatViewModel : BaseViewModel
     {

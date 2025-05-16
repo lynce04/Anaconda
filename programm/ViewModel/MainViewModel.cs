@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Conda_Assistant.ViewModel
+namespace Conda_AI.ViewModel
 {
     internal class MainViewModel : BaseViewModel
     {

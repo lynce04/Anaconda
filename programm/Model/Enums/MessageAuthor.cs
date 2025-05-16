@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Conda_Assistant.Model.Enums
+namespace Conda_AI.Model.Enums
 {
     public enum MessageAuthor
     {

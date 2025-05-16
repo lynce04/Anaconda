@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 
-namespace Conda_Assistant.Model
+namespace Conda_AI.Model
 {
     internal class ExternalAccount
     {

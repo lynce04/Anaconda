@@ -1,6 +1,6 @@
-﻿using Conda_Assistant.Model;
+﻿using Conda_AI.Model;
 
-namespace Conda_Assistant.Service
+namespace Conda_AI.Service
 {
     internal class ReminderService
     {
