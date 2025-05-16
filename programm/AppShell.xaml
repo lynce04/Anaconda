@@ -12,4 +12,24 @@
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
 
+    <ShellContent
+    Title="Chat"
+    ContentTemplate="{DataTemplate local:ChatPage}"
+    Route="ChatPage" />
+
+    <ShellContent
+    Title="Kalender"
+    ContentTemplate="{DataTemplate local:CalenderPage}"
+    Route="Calenderage" />
+
+    <ShellContent
+    Title="To-Do"
+    ContentTemplate="{DataTemplate local:TaskList}"
+    Route="TaskListPage" />
+
+    <ShellContent
+    Title="Einstellungen"
+    ContentTemplate="{DataTemplate local:MainPage}"
+    Route="SettingsPage" />
+
 </Shell>
