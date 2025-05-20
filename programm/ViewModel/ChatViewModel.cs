@@ -10,7 +10,7 @@ using System.Windows.Input;
 
 namespace Conda_AI.ViewModel
 {
-    internal class ChatViewModel : BaseViewModel
+    public class ChatViewModel : BaseViewModel
     {
         private TaskService _taskService;
         private ChatService _chatService;

@@ -9,7 +9,7 @@ using Conda_AI.Service;
 
 namespace Conda_AI.ViewModel
 {
-    internal class CalendarViewModel : BaseViewModel
+    public class CalendarViewModel : BaseViewModel
     {
         private TaskService _taskService;
         private ReminderService _reminderService;

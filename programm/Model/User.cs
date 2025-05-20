@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Conda_AI.Model
 {
-    internal class User
+    public class User
     {
         public string Name { get; set; }
         public UserPreferences Preferences { get; set; }

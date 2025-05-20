@@ -10,7 +10,7 @@ using System.Windows.Input;
 
 namespace Conda_AI.ViewModel
 {
-    internal class TaskListViewModel
+    public class TaskListViewModel
     {
         private TaskService _taskService;
         public ObservableCollection<TaskViewModel> Tasks;

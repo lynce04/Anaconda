@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Conda_AI.Model
 {
-    internal class ExternalAccount
+    public class ExternalAccount
     {
         private string provider;
         private string token;

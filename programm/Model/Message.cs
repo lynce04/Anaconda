@@ -7,7 +7,7 @@ using Conda_AI.Model.Enums;
 
 namespace Conda_AI.Model
 {
-    internal class Message
+    public class Message
     {
         public int MessageId { get; set; }
         public string Content { get; set; }

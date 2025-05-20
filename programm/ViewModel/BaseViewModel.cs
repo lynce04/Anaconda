@@ -2,20 +2,26 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Conda_AI.ViewModel
 {
-    public abstract class BaseViewModel : ObservableObject
+    public partial class BaseViewModel : ObservableObject
     {
-        private bool isBusy;
-        public bool IsBusy
+        public BaseViewModel()
         {
-            get => isBusy;
-            // only activates PropertyChanged if value differs from previous value
-            set => SetProperty(ref isBusy, value);
         }
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsNotBusy))]
+        bool isBusy;
+
+        [ObservableProperty]
+        string title;
+
+        public bool IsNotBusy => !IsBusy;
     }
 }

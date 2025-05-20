@@ -45,9 +45,13 @@
     </Style>
 
     <!-- Tool cards (icon + text) -->
-    <Style x:Key="ToolCard" TargetType="Frame">
+    <Style x:Key="ToolCard" TargetType="Border">
         <Setter Property="BackgroundColor" Value="{StaticResource SecondaryBgColor}" />
-        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="StrokeShape">
+            <Setter.Value>
+                <RoundRectangle CornerRadius="10" />
+            </Setter.Value>
+        </Setter>
         <Setter Property="Padding" Value="8" />
         <Setter Property="Margin" Value="5" />
     </Style>

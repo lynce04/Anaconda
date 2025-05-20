@@ -9,7 +9,7 @@ using System.Windows.Input;
 
 namespace Conda_AI.ViewModel
 {
-    internal class TaskViewModel
+    public class TaskViewModel
     {
         private TaskModel _taskModel;
         public string Name;

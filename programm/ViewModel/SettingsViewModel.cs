@@ -9,7 +9,7 @@ using System.Windows.Input;
 
 namespace Conda_AI.ViewModel
 {
-    internal class SettingsViewModel : BaseViewModel
+    public class SettingsViewModel : BaseViewModel
     {
         private UserService _userService;
         public UserPreferences Preferences;

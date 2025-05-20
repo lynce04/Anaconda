@@ -7,7 +7,7 @@ using Conda_AI.Model.Enums;
 
 namespace Conda_AI.Model
 {
-    internal class TaskModel
+    public class TaskModel
     {
         public string Name { get; set; }
         public TaskStatusConda Status { get; set; }

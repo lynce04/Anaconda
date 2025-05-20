@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Conda_AI.Model
 {
-    internal class UserPreferences
+    public class UserPreferences
     {
         public Dictionary<string, string> Settings { get; set; }
     }

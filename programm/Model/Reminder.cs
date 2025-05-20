@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Conda_AI.Model
 {
-    internal class Reminder
+    public class Reminder
     {
         public int Reminder_Id { get; set; }
         public int TaskModel_Id { get; set; }

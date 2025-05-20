@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Conda_AI.ViewModel
 {
-    internal class MainViewModel : BaseViewModel
+    public class MainViewModel : BaseViewModel
     {
         public CalendarViewModel CalendarVM;
         public TaskListViewModel TaskListVM;

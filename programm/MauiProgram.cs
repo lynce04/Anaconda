@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using Conda_AI.View;
+using Conda_AI.ViewModel;
 
 namespace Conda_AI
 {
@@ -18,6 +20,9 @@ namespace Conda_AI
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
+            builder.Services.AddSingleton<MainViewModel>();
+
+            builder.Services.AddSingleton<MainPage>();
 
             return builder.Build();
         }

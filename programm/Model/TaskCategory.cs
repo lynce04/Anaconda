@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Conda_AI.Model
 {
-    internal class TaskCategory
+    public class TaskCategory
     {
         public string Name { get; set; }
         public string ColourCode { get; set; }
