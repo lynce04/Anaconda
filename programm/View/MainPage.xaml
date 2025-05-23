@@ -58,6 +58,17 @@
                         WidthRequest="80"/>
             </Border>
         </HorizontalStackLayout>
+
+        <Border Grid.Row="2"
+                Grid.ColumnSpan="3"
+                HeightRequest="300"
+                Margin="30,0"
+                Style="{StaticResource ToolCard}"
+                BackgroundColor="{StaticResource AccentColor}">
+            <VerticalStackLayout>
+                <Label Text="Offene To-Do´s:" FontSize="30"/>
+            </VerticalStackLayout>
+        </Border>
     </Grid>
 
 </ContentPage>
