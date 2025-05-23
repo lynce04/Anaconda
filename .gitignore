@@ -454,7 +454,4 @@ $RECYCLE.BIN/
 !.vscode/extensions.json
 
 # Database
-*.db3
-*.db
-*.sqlite3
-*.sqlite
+CondaAIDatabase.db3
