@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SQLite;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,9 +8,14 @@ using System.Threading.Tasks;
 
 namespace Conda_AI.Model
 {
+    [Table("ExternalAccount")]
     public class ExternalAccount
     {
-        private string provider;
-        private string token;
+        [PrimaryKey, AutoIncrement]
+        public int ExternalAccount_Id { get; set; }
+        [NotNull]
+        public string Provider { get; set; }
+        [NotNull]
+        public string Token { get; set; }
     }
 }

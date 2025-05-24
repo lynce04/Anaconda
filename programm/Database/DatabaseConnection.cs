@@ -7,16 +7,22 @@ using System.Threading.Tasks;
 
 namespace Conda_AI.Database
 {
-    internal class DatabaseConnection
-    {
-        public SQLiteAsyncConnection database { get; private set; }
 
-        public void Init()
+    /// <summary>
+    /// Represents a connection to a SQLite database, providing asynchronous access to database operations.
+    /// </summary>
+    /// <remarks>This class initializes and manages a single instance of an asynchronous SQLite database
+    /// connection. The connection is created lazily when the <see cref="Init"/> method is called.</remarks>
+    public class DatabaseConnection
+    {
+        public SQLiteAsyncConnection Database { get; private set; }
+
+        public DatabaseConnection()
         {
-            if (database is not null)
+            if (Database is not null)
                 return;
 
-            database = new SQLiteAsyncConnection(Constants.DatabasePath, Constants.DatabaseFlags);
+            Database = new SQLiteAsyncConnection(Constants.DatabasePath, Constants.DatabaseFlags);
         }
     }
 }

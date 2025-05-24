@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SQLite;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,9 +7,19 @@ using System.Threading.Tasks;
 
 namespace Conda_AI.Model
 {
-    public class TaskCategory
+    [Table("TaskCategory")]
+    public class TaskCategory : IIdentifiableModel
     {
+        [PrimaryKey, AutoIncrement]
+        public int TaskCategory_Id { get; set; }
+        [NotNull]
         public string Name { get; set; }
-        public string ColourCode { get; set; }
+        [NotNull]
+        public string ColorCode { get; set; } = "#FFFFFF"; // Default to white if not specified
+
+        public int GetIdentifier()
+        {
+            return this.TaskCategory_Id;
+        }
     }
 }
