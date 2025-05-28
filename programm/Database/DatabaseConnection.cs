@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Versioning;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -17,12 +18,14 @@ namespace Conda_AI.Database
     {
         public SQLiteAsyncConnection Database { get; private set; }
 
-        public DatabaseConnection()
+        public DatabaseConnection(string? path = null)
         {
             if (Database is not null)
                 return;
 
-            Database = new SQLiteAsyncConnection(DatabaseConstants.GetDatabasePath(), DatabaseConstants.DatabaseFlags);
+            // Use platform-specific code to handle FileSystem.AppDataDirectory
+            path ??= FileSystem.AppDataDirectory;
+            Database = new SQLiteAsyncConnection(DatabaseConstants.GetDatabasePath(path), DatabaseConstants.DatabaseFlags);
         }
     }
 }

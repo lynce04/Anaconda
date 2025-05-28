@@ -25,7 +25,7 @@ namespace Conda_AI.Database.Repositories
         /// <remarks>This method creates a table in the database for the type <typeparamref name="T"/>. It
         /// must be called before performing any operations on the table to ensure it exists.</remarks>
         /// <returns>A task that represents the asynchronous initialization operation.</returns>
-        protected async Task InitAsync()
+        public async Task InitAsync()
         {
             await Connection.CreateTableAsync<T>();
         }

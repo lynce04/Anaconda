@@ -10,6 +10,5 @@ public partial class MainPage : ContentPage
     {
         InitializeComponent();
         BindingContext = viewModel;
-        this._tasksRepository = tasksRepository;
     }
 }
