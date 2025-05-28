@@ -13,6 +13,11 @@ namespace Conda_AI.ViewModel
         public SettingsViewModel SettingsVM;
         public ChatViewModel ChatVM;
 
+        public MainViewModel()
+        {
+            this.Title = "Conda Assistant";
+        }
+
         public async Task InitializeAsync()
         {
 
