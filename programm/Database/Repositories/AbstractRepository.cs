@@ -10,7 +10,7 @@ namespace Conda_AI.Database.Repositories
     /// common functionality for initializing the database table associated with the entity type <typeparamref
     /// name="T"/>.</remarks>
     /// <typeparam name="T">The type of the entity managed by the repository. Must be a reference type with a parameterless constructor.</typeparam>
-    public abstract class AbstractRepository<T> where T : IIdentifiableModel, new()
+    public abstract class AbstractRepository<T> where T : new()
     {
         protected readonly SQLiteAsyncConnection Connection;
 
@@ -42,22 +42,6 @@ namespace Conda_AI.Database.Repositories
         {
             await InitAsync();
             return await Connection.Table<T>().ToListAsync();
-        }
-
-        /// <summary>
-        /// Asynchronously retrieves an entity by its unique identifier.
-        /// </summary>
-        /// <remarks>This method initializes the connection if it has not already been initialized. The
-        /// query is performed against the underlying data source, and the result is the first entity matching the
-        /// specified identifier.</remarks>
-        /// <param name="id">The unique identifier of the entity to retrieve.</param>
-        /// <returns>The entity of type <typeparamref name="T"/> if found; otherwise, <see langword="null"/>.</returns>
-        public async Task<T?> GetByIdAsync(int id)
-        {
-            await InitAsync();
-            return await Connection.Table<T>()
-                .Where(x => x.GetIdentifier() == id)
-                .FirstOrDefaultAsync();
         }
 
         /// <summary>
@@ -114,6 +98,20 @@ namespace Conda_AI.Database.Repositories
             if (entity == null)
                 return 0;
             return await Connection.DeleteAsync(entity);
+        }
+
+        /// <summary>
+        /// Retrieves an entity of type <typeparamref name="T"/> by its unique identifier asynchronously.
+        /// </summary>
+        /// <remarks>This method initializes the connection asynchronously before attempting to retrieve
+        /// the entity. Ensure that the connection is properly configured prior to calling this method.</remarks>
+        /// <param name="id">The unique identifier of the entity to retrieve. Must be a positive integer.</param>
+        /// <returns>A task that represents the asynchronous operation. The task result contains the entity of type 
+        /// <typeparamref name="T"/> if found; otherwise, <see langword="null"/>.</returns>
+        public async Task<T?> GetByIdAsync(int id)
+        {
+            await InitAsync();
+            return await Connection.FindAsync<T>(id);
         }
     }
 }

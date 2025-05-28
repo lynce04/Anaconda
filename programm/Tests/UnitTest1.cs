@@ -1,6 +1,4 @@
-﻿using Xunit;
-
-namespace Tests
+﻿namespace Tests
 {
     public class UnitTest1
     {
