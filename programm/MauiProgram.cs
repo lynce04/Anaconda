@@ -1,8 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using Conda_AI.View;
 using Conda_AI.ViewModel;
-using Conda_AI.Database;
-using Conda_AI.Database.Repositories;
 
 namespace Conda_AI
 {
@@ -27,8 +25,13 @@ namespace Conda_AI
             builder.Services.AddSingleton<MainPage>();
 
             // Database 
-            builder.Services.AddSingleton<DatabaseConnection>();
-            builder.Services.AddSingleton<TasksRepository>();
+            builder.Services.AddSingleton<Database.DatabaseConnection>();
+            builder.Services.AddSingleton<Database.Repositories.TasksRepository>();
+            builder.Services.AddSingleton<Database.Repositories.CategoriesRepository>();
+            builder.Services.AddSingleton<Database.Repositories.MessagesRepository>();
+            builder.Services.AddSingleton<Database.Repositories.RemindersRepository>();
+            builder.Services.AddSingleton<Database.Repositories.ExternalAccountsRepository>();
+
 
             return builder.Build();
         }

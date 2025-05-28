@@ -9,10 +9,10 @@ namespace Conda_AI.Database
 {
 
     /// <summary>
-    /// Represents a connection to a SQLite database, providing asynchronous access to database operations.
+    /// Represents a connection to a SQLite database, providing access to asynchronous database operations.
     /// </summary>
-    /// <remarks>This class initializes and manages a single instance of an asynchronous SQLite database
-    /// connection. The connection is created lazily when the <see cref="Init"/> method is called.</remarks>
+    /// <remarks>This class initializes a connection to the SQLite database using the configuration specified in  <see
+    /// cref="DatabaseConstants"/>. The connection is established lazily during the construction of the object.</remarks>
     public class DatabaseConnection
     {
         public SQLiteAsyncConnection Database { get; private set; }
@@ -22,7 +22,7 @@ namespace Conda_AI.Database
             if (Database is not null)
                 return;
 
-            Database = new SQLiteAsyncConnection(Constants.DatabasePath, Constants.DatabaseFlags);
+            Database = new SQLiteAsyncConnection(DatabaseConstants.GetDatabasePath(), DatabaseConstants.DatabaseFlags);
         }
     }
 }

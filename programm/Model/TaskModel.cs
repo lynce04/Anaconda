@@ -1,15 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Conda_AI.Model.Enums;
+﻿using Conda_AI.Model.Enums;
 using SQLite;
 
 namespace Conda_AI.Model
 {
     [Table(name: "Task")]
-    public class TaskModel: IIdentifiableModel
+    public class TaskModel : IIdentifiableModel
     {
         [PrimaryKey, AutoIncrement]
         public int TaskModel_Id { get; set; }
@@ -22,12 +17,21 @@ namespace Conda_AI.Model
         public int Category_Id { get; set; }
 
         public DateTime DueDate { get; set; }
-        public int Location_Id { get; set; }
+        public string Location { get; set; }
         public int EstimatedEffort { get; set; }
+        private TaskCategory? _category;
 
-        public int GetIdentifier()
+        [Ignore]
+        public TaskCategory? Category
         {
-            return this.TaskModel_Id;
+            get => _category;
+            set
+            {
+                _category = value;
+                if (value != null)
+                    Category_Id = value.TaskCategory_Id;
+            }
         }
+        public int GetIdentifier() => this.TaskModel_Id;
     }
 }

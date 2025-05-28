@@ -9,7 +9,7 @@ using SQLite;
 namespace Conda_AI.Model
 {
     [Table("Message")]
-    public class Message
+    public class Message: IIdentifiableModel
     {
         [PrimaryKey, AutoIncrement]
         public int MessageId { get; set; }
@@ -17,5 +17,7 @@ namespace Conda_AI.Model
         public string Content { get; set; }
         [NotNull]
         public MessageAuthor Author { get; set; }
+
+        public int GetIdentifier() => MessageId;
     }
 }

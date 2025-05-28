@@ -17,6 +17,9 @@ namespace Conda_AI.Model
         [NotNull]
         public string ColorCode { get; set; } = "#FFFFFF"; // Default to white if not specified
 
+        [Ignore]
+        public List<TaskModel> Tasks { get; set; } = new List<TaskModel>();
+
         public int GetIdentifier()
         {
             return this.TaskCategory_Id;

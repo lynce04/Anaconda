@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace Conda_AI.Model
 {
     [Table("ExternalAccount")]
-    public class ExternalAccount
+    public class ExternalAccount: IIdentifiableModel
     {
         [PrimaryKey, AutoIncrement]
         public int ExternalAccount_Id { get; set; }
@@ -17,5 +17,7 @@ namespace Conda_AI.Model
         public string Provider { get; set; }
         [NotNull]
         public string Token { get; set; }
+
+        public int GetIdentifier() => ExternalAccount_Id;
     }
 }

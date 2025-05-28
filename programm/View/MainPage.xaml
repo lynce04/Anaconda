@@ -7,7 +7,11 @@
         <VerticalStackLayout
             Padding="30,0"
             Spacing="25">
-            <Button x:Name="TestButton" Clicked="TestButton_Clicked" Text="Click Here" />
+            <Label x:Name="TasksText" />
+            <HorizontalStackLayout>
+                <Button x:Name="SaveButton" Clicked="SaveButton_Clicked" Text="Create new Entry" />
+                <Button x:Name="ShowButton" Clicked="ShowButton_Clicked" Text="Show Entries" />
+            </HorizontalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 
