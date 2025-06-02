@@ -8,7 +8,7 @@ namespace Conda_AI
 {
     public class ApiResponse
     {
-        public string Text { get; set; } = string.Empty;       // Main content 
+        public string response { get; set; } = string.Empty;       // Main content 
         public string? Model { get; set; }
         public DateTime? CreatedAt { get; set; }
         public string? ErrorMessage { get; set; }

@@ -30,7 +30,7 @@ namespace Conda_AI
             }
             return new ApiResponse
             {
-                Text = convertedResult.Response,
+                response = convertedResult.response,
                 Model = convertedResult.Model,
                 CreatedAt = DateTime.TryParse(convertedResult.CreatedAt, out var dateTime) ? dateTime : null,
                 Success = true
