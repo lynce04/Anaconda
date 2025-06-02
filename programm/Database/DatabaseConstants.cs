@@ -9,7 +9,7 @@ namespace Conda_AI.Database
     /// <remarks>This class contains constants for the database filename, access flags, and the computed
     /// database path. It is intended to centralize configuration values for consistent usage across
     /// the application.</remarks>
-    internal static class DatabaseConstants
+    public static class DatabaseConstants
     {
         public const string DatabaseFilename = "CondaAIDatabase.db3";
 
@@ -28,11 +28,6 @@ namespace Conda_AI.Database
         /// directory is used.</param>
         /// <returns>The full file path to the database file, combining the specified or default folder path with the database
         /// file name.</returns>
-        public static string GetDatabasePath(string? folderPath = null)
-        {
-            // I added the possibility to specify a custom folder path for unit testing purposes.
-            folderPath ??= FileSystem.AppDataDirectory;
-            return Path.Combine(folderPath, DatabaseFilename);
-        }
+        public static string GetDatabasePath(string folderPath) => Path.Combine(folderPath, DatabaseFilename);
     }
 }

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace Conda_AI.Model
 {
     [Table("TaskCategory")]
-    public class TaskCategory : IIdentifiableModel
+    public class TaskCategory
     {
         [PrimaryKey, AutoIncrement]
         public int TaskCategory_Id { get; set; }
@@ -19,10 +19,5 @@ namespace Conda_AI.Model
 
         [Ignore]
         public List<TaskModel> Tasks { get; set; } = new List<TaskModel>();
-
-        public int GetIdentifier()
-        {
-            return this.TaskCategory_Id;
-        }
     }
 }

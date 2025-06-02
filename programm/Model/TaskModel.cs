@@ -4,7 +4,7 @@ using SQLite;
 namespace Conda_AI.Model
 {
     [Table(name: "Task")]
-    public class TaskModel : IIdentifiableModel
+    public class TaskModel
     {
         [PrimaryKey, AutoIncrement]
         public int TaskModel_Id { get; set; }
@@ -32,6 +32,5 @@ namespace Conda_AI.Model
                     Category_Id = value.TaskCategory_Id;
             }
         }
-        public int GetIdentifier() => this.TaskModel_Id;
     }
 }

@@ -7,29 +7,33 @@
     Shell.FlyoutBehavior="Flyout"
     Title="Conda_AI">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+        <ShellContent
+            Title="Home"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
 
-    <ShellContent
-    Title="Chat"
-    ContentTemplate="{DataTemplate local:ChatPage}"
-    Route="ChatPage" />
+        <ShellContent
+        Title="Chat"
+        ContentTemplate="{DataTemplate local:ChatPage}"
+        Route="ChatPage" />
 
-    <ShellContent
-    Title="Kalender"
-    ContentTemplate="{DataTemplate local:CalendarPage}"
-    Route="CalendarPage" />
+        <ShellContent
+        Title="Kalender"
+        ContentTemplate="{DataTemplate local:CalendarPage}"
+        Route="CalendarPage" />
 
-    <ShellContent
-    Title="To-Do"
-    ContentTemplate="{DataTemplate local:TasksListsPage}"
-    Route="TaskListPage" />
+        <ShellContent
+        Title="To-Do"
+        ContentTemplate="{DataTemplate local:TasksListsPage}"
+        Route="TaskListPage" />
 
-    <ShellContent
-    Title="Einstellungen"
-    ContentTemplate="{DataTemplate local:MainPage}"
-    Route="SettingsPage" />
+        <ShellContent
+        Title="Einstellungen"
+        ContentTemplate="{DataTemplate local:SettingsPage}"
+        Route="SettingsPage" />
+        
+    </TabBar>
+
 
 </Shell>

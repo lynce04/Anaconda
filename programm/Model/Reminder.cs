@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace Conda_AI.Model
 {
     [Table("Reminder")]
-    public class Reminder: IIdentifiableModel
+    public class Reminder
     {
         [PrimaryKey, AutoIncrement]
         public int Reminder_Id { get; set; }
@@ -34,7 +34,5 @@ namespace Conda_AI.Model
                 }
             }
         }
-
-        public int GetIdentifier() => Reminder_Id;
     }
 }
