@@ -16,7 +16,7 @@ namespace Conda_AI
         protected override string GetModelName() => "deepseek-r1:8b";
         protected virtual string GetFormatKeyName() => "format";
 
-        protected override ApiResponse ParseResponse(string rawResult)
+        protected override ApiResponse ParseResponse(string rawResult) // deserialises the Response into a custom response syntax
         {
             var convertedResult = JsonSerializer.Deserialize<OllamaRawResponse>(rawResult);
 

@@ -13,7 +13,7 @@ namespace Conda_AI
         protected readonly HttpClient httpClient;
         protected abstract string GetBaseUri();
 
-        protected abstract string GetPrompt(string userInput);
+        protected abstract string GetPrompt(string userInput); //converts the userinput in the accepted format for the given provider
         protected abstract string GetModelName();
 
         protected virtual string GetFormatKeyName() => "format";
@@ -37,11 +37,12 @@ namespace Conda_AI
 
             if (options.ExtraOptions.Any() == true)
             {
-                body = options.ExtraOptions.Concat(body.Where(kvp => !options.ExtraOptions.ContainsKey(kvp.Key)))
-                                              .ToDictionary(Kvp => Kvp.Key, kvp => kvp.Value);
+                body = options.ExtraOptions.Concat(body.Where(kvp => !options.ExtraOptions.ContainsKey(kvp.Key)))  //filters out all elements of body that are already
+                                                                                                                   //in extraoptions and concatenates the rest to extraoptions
+                                              .ToDictionary(Kvp => Kvp.Key, kvp => kvp.Value);                          
             }
 
-            if (!string.IsNullOrWhiteSpace(options?.Apikey))
+            if (!string.IsNullOrWhiteSpace(options?.Apikey)) //check for validity of the key
             {
                 httpClient.DefaultRequestHeaders.Authorization =
                     new AuthenticationHeaderValue("Bearer", options.Apikey);
@@ -52,13 +53,13 @@ namespace Conda_AI
 
             var response = await httpClient.PostAsync(endpoint ?? GetBaseUri(), content);
 
-            if (!response.IsSuccessStatusCode)
+            if (!response.IsSuccessStatusCode) //handle the case where an error occurs
             {
                 var falseContent = await response.Content.ReadAsStringAsync();
                 throw new Exception($"Request failed with status code {response.StatusCode}");
             }
 
-            var rawResult = await response.Content.ReadAsStringAsync();
+            var rawResult = await response.Content.ReadAsStringAsync(); // undeserialised content of the response
 
             return ParseResponse(rawResult);
 

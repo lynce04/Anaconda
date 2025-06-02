@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace Conda_AI
 {
+
     public class ApiRequestOptions
     {
         public string? Apikey { get; set; }
