@@ -81,7 +81,7 @@ namespace Tests.DatabaseTests.RepositoryTests
         }
 
         [Fact]
-        public async Task AssertThrowsErrorOnDuplicateUniquePropertyAsync()
+        public async Task AssertThrowsErrorOnDuplicateUniqueProperty()
         {
             TestsUtils.CleanUpDatabase();
             var newModel = new ExampleModel { Name = "UniqueName" };
@@ -94,7 +94,7 @@ namespace Tests.DatabaseTests.RepositoryTests
         }
 
         [Fact]
-        public async Task AssertThrowsErrorOnMaxLengthNonRespectAsync()
+        public async Task AssertThrowsErrorOnMaxLengthNonRespect()
         {
             TestsUtils.CleanUpDatabase();
             var newModel = new ExampleModel { Name = new string('A', 101) }; // Exceeding max length of 100
