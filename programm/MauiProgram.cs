@@ -24,6 +24,15 @@ namespace Conda_AI
 
             builder.Services.AddSingleton<MainPage>();
 
+            // Database 
+            builder.Services.AddSingleton<Database.DatabaseConnection>();
+            builder.Services.AddSingleton<Database.Repositories.TasksRepository>();
+            builder.Services.AddSingleton<Database.Repositories.CategoriesRepository>();
+            builder.Services.AddSingleton<Database.Repositories.MessagesRepository>();
+            builder.Services.AddSingleton<Database.Repositories.RemindersRepository>();
+            builder.Services.AddSingleton<Database.Repositories.ExternalAccountsRepository>();
+
+
             return builder.Build();
         }
     }
