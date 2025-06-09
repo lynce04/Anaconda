@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
+
 <Shell
     x:Class="Conda_AI.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -8,32 +9,34 @@
     Title="Conda_AI">
 
     <TabBar>
-        <ShellContent
-            Title="Home"
-            ContentTemplate="{DataTemplate local:MainPage}"
-            Route="MainPage" />
+        <Tab Title="Home" Icon="home.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate local:MainPage}"
+                Route="MainPage" />
+        </Tab>
 
-        <ShellContent
-        Title="Chat"
-        ContentTemplate="{DataTemplate local:ChatPage}"
-        Route="ChatPage" />
+        <Tab Title="Chat" Icon="chat.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate local:ChatPage}"
+                Route="ChatPage" />
+        </Tab>
 
-        <ShellContent
-        Title="Kalender"
-        ContentTemplate="{DataTemplate local:CalendarPage}"
-        Route="CalendarPage" />
+        <Tab Title="Kalendar" Icon="calendar.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate local:CalendarPage}"
+                Route="CalendarPage" />
+        </Tab>
 
-        <ShellContent
-        Title="To-Do"
-        ContentTemplate="{DataTemplate local:TasksListsPage}"
-        Route="TaskListPage" />
+        <Tab Title="To-Do" Icon="bullet_list.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate local:TasksListsPage}"
+                Route="TaskListPage" />
+        </Tab>
 
-        <ShellContent
-        Title="Einstellungen"
-        ContentTemplate="{DataTemplate local:SettingsPage}"
-        Route="SettingsPage" />
-        
+        <Tab Title="Einstellungen" Icon="settings.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate local:SettingsPage}"
+                Route="SettingsPage" />
+        </Tab>
     </TabBar>
-
-
 </Shell>
