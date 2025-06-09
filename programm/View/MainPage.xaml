@@ -55,6 +55,7 @@
                                FontSize="12"
                                HorizontalOptions="Center"
                                VerticalOptions="Center"
+                               HorizontalTextAlignment="Center"
                                TextColor="Black"
                                LineBreakMode="WordWrap" />
                     </StackLayout>
@@ -80,10 +81,11 @@
                                HorizontalOptions="Center"
                                VerticalOptions="Center" />
 
-                        <Label Text="Termine Machen"
+                        <Label Text="Kalendar öffnen"
                                FontSize="12"
                                HorizontalOptions="Center"
                                VerticalOptions="Center"
+                               HorizontalTextAlignment="Center"
                                TextColor="Black"
                                LineBreakMode="WordWrap" />
                     </StackLayout>
@@ -106,10 +108,11 @@
                                HorizontalOptions="Center"
                                VerticalOptions="Center" />
 
-                        <Label Text="Einkaufsliste?"
+                        <Label Text="Einkaufsliste ansehen"
                                FontSize="12"
-                               HorizontalOptions="Center"
+                               HorizontalOptions="Center" 
                                VerticalOptions="Center"
+                               HorizontalTextAlignment="Center"
                                TextColor="Black"
                                LineBreakMode="WordWrap" />
                     </StackLayout>
