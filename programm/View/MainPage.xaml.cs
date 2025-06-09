@@ -1,10 +1,8 @@
-﻿using Conda_AI.Database.Repositories;
-using Conda_AI.ViewModel;
-using System.Text.Json;
+﻿using Conda_AI.ViewModel;
 
 namespace Conda_AI.View;
 
-public partial class MainPage : ContentPage
+public partial class MainPage
 {
     public MainPage(MainViewModel viewModel)
     {
