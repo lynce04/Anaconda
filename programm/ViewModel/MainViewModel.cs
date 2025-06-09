@@ -14,13 +14,6 @@ namespace Conda_AI.ViewModel
         public TaskListViewModel TaskListVM;
         public SettingsViewModel SettingsVM;
         public ChatViewModel ChatVM;
-
-        public Action[] Actions { get; set; } =
-        [
-            new("Neue Aufgabe", "plus"),
-            new("Termine Machen", "calendar"),
-            new("Einkaufsliste", "bullet_list")
-        ];
         
         public List<string> Todos { get; set;  } =
         [
@@ -28,10 +21,6 @@ namespace Conda_AI.ViewModel
             "Walk the dog",
             "Finish homework",
             "Call mom",
-            "Clean the house",
-            "Prepare dinner",
-            "Read a book",
-            "Exercise for 30 minutes"
         ];
 
         public MainViewModel()
