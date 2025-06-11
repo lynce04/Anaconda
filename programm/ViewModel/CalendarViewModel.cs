@@ -1,71 +1,49 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Globalization;
-using Plugin.Maui.Calendar;
-using System.Windows.Input;
-using CommunityToolkit.Mvvm.ComponentModel;
-using Conda_AI.Service;
-using Plugin.Maui.Calendar.Models;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Conda_AI.Model;
+using Conda_AI.ViewModel;
+using Plugin.Maui.Calendar.Models;
+using System.Collections.ObjectModel;
 
-namespace Conda_AI.ViewModel
+public partial class CalendarViewModel : BaseViewModel
 {
+    [ObservableProperty]
+    DateTime selectedDate;
 
-    public partial class CalendarViewModel : BaseViewModel
+    [ObservableProperty]
+    private ObservableCollection<TaskModel> allEvents = new();
+
+    [ObservableProperty]
+    private ObservableCollection<TaskModel> filteredEvents = new();
+
+    public CalendarViewModel()
     {
-        [ObservableProperty]
-        DateTime selectedDate = DateTime.Now;
-
-        public EventCollection CalendarEntries { get; set; }
-
-
-
-        public CalendarViewModel()
+        this.Title = "Kalendar";
+        this.SelectedDate=DateTime.Today;
+        AllEvents.Add(new TaskModel
         {
-            this.Title = "Kalendar";
+            Name = "Mental gehen",
+            DueDate = DateTime.Today.AddDays(1)
+        });
+    }
 
-            this.CalendarEntries = new EventCollection
-            {
-                [DateTime.Now] = new List<TaskModel>
-                {
-                    new TaskModel {
-                        Name = "Meeting with team",
-                        DueDate = DateTime.Now.AddHours(2),
-                        Location = "Office",
-                        EstimatedEffort = 60,
-                        Status = Model.Enums.TaskStatusConda.ToDo,
-                        Priority = Model.Enums.TaskPriority.Hoch
-                    },
+    partial void OnSelectedDateChanged(DateTime value)
+    {
+        FilteredEvents = new ObservableCollection<TaskModel>(
+            AllEvents.Where(e => e.DueDate.Date == value.Date)
+        );
+    }
 
-                    new TaskModel {
-                        Name = "Doctor's appointment",
-                        DueDate = DateTime.Now.AddDays(1).AddHours(10),
-                        Location = "Clinic",
-                        EstimatedEffort = 30,
-                        Status = Model.Enums.TaskStatusConda.ToDo,
-                        Priority = Model.Enums.TaskPriority.Gering
-                    }
-                },
-
-                [new DateTime(2025, 6, 16)] = new List<TaskModel>
-                {
-                    new TaskModel {
-                        Name = "Project deadline",
-                        DueDate = DateTime.Today.AddDays(1).AddHours(9),
-                        Location = "Home Office",
-                        EstimatedEffort = 120,
-                        Status = Model.Enums.TaskStatusConda.ToDo,
-                        Priority = Model.Enums.TaskPriority.Mittel
-                    }
-                }
-            };
-
-        }
-
-        public ICommand LoadTasksCommand()
+    [RelayCommand]
+    private void AddEvent()
+    {
+        var newEvent = new TaskModel
         {
-            return null;
-        }
+            Name = "Neuer Termin",
+            DueDate = SelectedDate.Date.AddHours(12)
+        };
+
+        AllEvents.Add(newEvent);
+        OnSelectedDateChanged(SelectedDate); // Filter aktualisieren
     }
 }

@@ -1,36 +1,49 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"  
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"  
-             xmlns:calendar="clr-namespace:Plugin.Maui.Calendar.Controls;assembly=Plugin.Maui.Calendar"
+             xmlns:model="clr:namespace:Conda_AI.Model"
              x:Class="Conda_AI.View.CalendarPage"  
              Title="{Binding Title}">
 
-    <Grid RowDefinitions="auto, *, auto"
-          ColumnDefinitions="auto, *, auto"
-          Padding="20">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Datumsauswahl -->
+        <DatePicker
+            Grid.Row="0"
+            Date="{Binding SelectedDate}"
+            Format="dd.MM.yyyy"
+            HorizontalOptions="Center"
+            Margin="0,10" />
 
-        <Image Grid.Column="0"
-               Grid.Row="0"
-               Source="bullet_list.png"/>
+        <CollectionView
+            Grid.Row="1"
+            ItemsSource="{Binding FilteredEvents}"
+            EmptyView="Keine Termine an diesem Tag">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="10">
+                        <Frame BorderColor="LightGray" Padding="10">
+                            <Grid ColumnDefinitions="Auto,*">
+                                <Label 
+                                    Text="{Binding Name}" 
+                                    FontAttributes="Bold"
+                                    Grid.Column="0"/>
+                                <Label 
+                                    Text="{Binding DueDate}" 
+                                    Grid.Column="1"/>
+                            </Grid>
+                        </Frame>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
 
-        <Border Grid.Column="2"
-                Grid.Row="0"
-                Padding="5"
-                Style="{StaticResource CardBorderStyle}">
-            <Label Text="{Binding SelectedDate}"/>
-        </Border>
-
-        <calendar:Calendar Grid.Column="0"
-                           Grid.ColumnSpan="3"
-                           Grid.Row="1"
-                           Margin="0,20"
-                           VerticalOptions="Fill"
-                           HorizontalOptions="Fill"
-                           FirstDayOfWeek="Monday" 
-                           Events="{Binding CalendarEntries}"
-                           EventsScrollViewVisible="True">
-            
-                           
-        </calendar:Calendar>
+        <!-- Hinzufügen-Button -->
+        <Button
+            Grid.Row="2"
+            Text="Termin hinzufügen"
+            Command="{Binding AddEventCommand}"
+            IsEnabled="{Binding SelectedDate, Converter={StaticResource NotNullConverter}}"
+            Margin="20"
+            HorizontalOptions="Fill"/>
     </Grid>
 </ContentPage> 
