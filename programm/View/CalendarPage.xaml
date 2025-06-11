@@ -1,12 +1,36 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Conda_AI.View.CalendarPage"
-             Title="CalendarPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
-</ContentPage>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"  
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"  
+             xmlns:calendar="clr-namespace:Plugin.Maui.Calendar.Controls;assembly=Plugin.Maui.Calendar"
+             x:Class="Conda_AI.View.CalendarPage"  
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="auto, *, auto"
+          ColumnDefinitions="auto, *, auto"
+          Padding="20">
+
+        <Image Grid.Column="0"
+               Grid.Row="0"
+               Source="bullet_list.png"/>
+
+        <Border Grid.Column="2"
+                Grid.Row="0"
+                Padding="5"
+                Style="{StaticResource CardBorderStyle}">
+            <Label Text="{Binding SelectedDate}"/>
+        </Border>
+
+        <calendar:Calendar Grid.Column="0"
+                           Grid.ColumnSpan="3"
+                           Grid.Row="1"
+                           Margin="0,20"
+                           VerticalOptions="Fill"
+                           HorizontalOptions="Fill"
+                           FirstDayOfWeek="Monday" 
+                           Events="{Binding CalendarEntries}"
+                           EventsScrollViewVisible="True">
+            
+                           
+        </calendar:Calendar>
+    </Grid>
+</ContentPage> 

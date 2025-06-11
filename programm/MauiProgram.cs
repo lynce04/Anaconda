@@ -20,9 +20,17 @@ namespace Conda_AI
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
+            // ViewModels
             builder.Services.AddSingleton<MainViewModel>();
+            builder.Services.AddSingleton<ChatViewModel>();
+            builder.Services.AddSingleton<CalendarViewModel>();
+            builder.Services.AddSingleton<TaskListViewModel>();
 
-            builder.Services.AddSingleton<MainPage>();
+            // Views
+            builder.Services.AddTransient<MainPage>();
+            builder.Services.AddTransient<ChatPage>();
+            builder.Services.AddTransient<CalendarPage>();
+            builder.Services.AddTransient<TasksListsPage>();
 
             // Database 
             builder.Services.AddSingleton<Database.DatabaseConnection>();
