@@ -3,6 +3,7 @@ using CommunityToolkit.Maui.Markup;
 using Conda_AI.View;
 using Conda_AI.ViewModel;
 using Microsoft.Extensions.Logging;
+using Syncfusion.Maui.Core.Hosting;
 
 namespace Conda_AI
 {
@@ -15,6 +16,7 @@ namespace Conda_AI
                 .UseMauiApp<App>()
                 .UseMauiCommunityToolkit()
                 .UseMauiCommunityToolkitMarkup()
+                .ConfigureSyncfusionCore()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

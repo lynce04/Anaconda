@@ -2,48 +2,15 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"  
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"  
              xmlns:model="clr:namespace:Conda_AI.Model"
+             xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler"
+             xmlns:local="clr-namespace:Conda_AI.View"
              x:Class="Conda_AI.View.CalendarPage"  
              Title="{Binding Title}">
 
-    <Grid RowDefinitions="Auto,*,Auto">
-        <!-- Datumsauswahl -->
-        <DatePicker
-            Grid.Row="0"
-            Date="{Binding SelectedDate}"
-            Format="dd.MM.yyyy"
-            HorizontalOptions="Center"
-            Margin="0,10" />
-
-        <CollectionView
-            Grid.Row="1"
-            ItemsSource="{Binding FilteredEvents}"
-            EmptyView="Keine Termine an diesem Tag">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Grid Padding="10">
-                        <Frame BorderColor="LightGray" Padding="10">
-                            <Grid ColumnDefinitions="Auto,*">
-                                <Label 
-                                    Text="{Binding Name}" 
-                                    FontAttributes="Bold"
-                                    Grid.Column="0"/>
-                                <Label 
-                                    Text="{Binding DueDate}" 
-                                    Grid.Column="1"/>
-                            </Grid>
-                        </Frame>
-                    </Grid>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-
-        <!-- Hinzufügen-Button -->
-        <Button
-            Grid.Row="2"
-            Text="Termin hinzufügen"
-            Command="{Binding AddEventCommand}"
-            IsEnabled="{Binding SelectedDate, Converter={StaticResource NotNullConverter}}"
-            Margin="20"
-            HorizontalOptions="Fill"/>
-    </Grid>
+    <scheduler:SfScheduler View="Week"
+                           AllowedViews="Day,Week,Month,TimelineDay,TimelineWeek,TimelineMonth,Agenda"
+                           AppointmentsSource="{Binding CalendarEntries}">
+        
+    </scheduler:SfScheduler>
+    
 </ContentPage> 

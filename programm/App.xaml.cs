@@ -4,6 +4,8 @@
     {
         public App()
         {
+            Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("Ngo9BigBOggjHTQxAR8/V1NNaF1cWWhPYVJ/WmFZfVtgdVRMZVRbRnRPMyBoS35Rc0VlWH1fcXFdRGJeU0B2VEBU");
+
             InitializeComponent();
         }
 

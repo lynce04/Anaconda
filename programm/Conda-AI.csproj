@@ -68,6 +68,7 @@
 		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="9.0.70" />
 		<PackageReference Include="Plugin.Maui.Calendar" Version="2.0.6" />
 		<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+		<PackageReference Include="Syncfusion.Maui.Scheduler" Version="29.2.10" />
 		<PackageReference Include="xunit" Version="2.9.3" />
 	</ItemGroup>
 

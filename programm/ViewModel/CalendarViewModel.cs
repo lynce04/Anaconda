@@ -3,47 +3,35 @@ using CommunityToolkit.Mvvm.Input;
 using Conda_AI.Model;
 using Conda_AI.ViewModel;
 using Plugin.Maui.Calendar.Models;
+using Syncfusion.Maui.Scheduler;
 using System.Collections.ObjectModel;
+using System.Security.Cryptography.X509Certificates;
 
 public partial class CalendarViewModel : BaseViewModel
 {
-    [ObservableProperty]
-    DateTime selectedDate;
-
-    [ObservableProperty]
-    private ObservableCollection<TaskModel> allEvents = new();
-
-    [ObservableProperty]
-    private ObservableCollection<TaskModel> filteredEvents = new();
-
+    public ObservableCollection<SchedulerAppointment> CalendarEntries { get; set; }
     public CalendarViewModel()
     {
         this.Title = "Kalendar";
-        this.SelectedDate=DateTime.Today;
-        AllEvents.Add(new TaskModel
-        {
-            Name = "Mental gehen",
-            DueDate = DateTime.Today.AddDays(1)
-        });
-    }
+        this.CalendarEntries = new ObservableCollection<SchedulerAppointment>() {
 
-    partial void OnSelectedDateChanged(DateTime value)
-    {
-        FilteredEvents = new ObservableCollection<TaskModel>(
-            AllEvents.Where(e => e.DueDate.Date == value.Date)
-        );
-    }
+           new SchedulerAppointment             {
+                StartTime = DateTime.Now.AddDays(1),
+                EndTime = DateTime.Now.AddDays(1).AddHours(1),
+                Subject = "Test Appointment",
+                Location = "Test Location",
+                Notes = "This is a test appointment for the calendar view model.",
+            },
+            new SchedulerAppointment
+            {
+                StartTime = DateTime.Now.AddDays(2),
+                EndTime = DateTime.Now.AddDays(2).AddHours(2),
+                Subject = "Another Appointment",
+                Location = "Another Location",
+                Notes = "This is another test appointment for the calendar view model.",
+                Background= Colors.Green
+            }
 
-    [RelayCommand]
-    private void AddEvent()
-    {
-        var newEvent = new TaskModel
-        {
-            Name = "Neuer Termin",
-            DueDate = SelectedDate.Date.AddHours(12)
         };
-
-        AllEvents.Add(newEvent);
-        OnSelectedDateChanged(SelectedDate); // Filter aktualisieren
     }
 }
