@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using Conda_AI.Model;
 using Conda_AI.ViewModel;
+using Conda_AI.Model.Enums;
 using Plugin.Maui.Calendar.Models;
 using Syncfusion.Maui.Scheduler;
 using System.Collections.ObjectModel;
@@ -9,29 +10,66 @@ using System.Security.Cryptography.X509Certificates;
 
 public partial class CalendarViewModel : BaseViewModel
 {
+    private List<TaskModel> taskModels = new List<TaskModel>();
     public ObservableCollection<SchedulerAppointment> CalendarEntries { get; set; }
     public CalendarViewModel()
     {
         this.Title = "Kalendar";
-        this.CalendarEntries = new ObservableCollection<SchedulerAppointment>() {
-
-           new SchedulerAppointment             {
-                StartTime = DateTime.Now.AddDays(1),
-                EndTime = DateTime.Now.AddDays(1).AddHours(1),
-                Subject = "Test Appointment",
-                Location = "Test Location",
-                Notes = "This is a test appointment for the calendar view model.",
-            },
-            new SchedulerAppointment
-            {
-                StartTime = DateTime.Now.AddDays(2),
-                EndTime = DateTime.Now.AddDays(2).AddHours(2),
-                Subject = "Another Appointment",
-                Location = "Another Location",
-                Notes = "This is another test appointment for the calendar view model.",
-                Background= Colors.Green
-            }
-
-        };
+        this.CalendarEntries = new ObservableCollection<SchedulerAppointment>();
+        LoadMockAppointments();
     }
+    private List<TaskModel> GetMockTasks()
+    {
+        return new List<TaskModel>
+    {
+        new TaskModel
+        {
+            Name = "Mathe lernen",
+            DueDate = DateTime.Now.AddDays(1).AddHours(10),
+            Location = "Zuhause",
+            EstimatedEffort = 2  
+        },
+        new TaskModel
+        {
+            Name = "Projektbesprechung",
+            DueDate = DateTime.Now.AddDays(2).AddHours(14),
+            Location = "HTW Gebäude A",
+            EstimatedEffort = 1
+        },
+        new TaskModel
+        {
+            Name = "Mental gehen",
+            DueDate = DateTime.Now.AddDays(3).AddHours(14),
+            Location = "Die Kluft",
+            EstimatedEffort = 1
+        }
+    };
+    }
+
+    private void LoadMockAppointments()
+    {
+        CalendarEntries.Clear();
+
+        var tasks = GetMockTasks();
+
+        foreach (var task in tasks)
+        {
+            CalendarEntries.Add(new SchedulerAppointment
+            {
+                Subject = task.Name,
+                StartTime = task.DueDate,
+                EndTime = task.DueDate.AddHours(task.EstimatedEffort > 0 ? task.EstimatedEffort : 1),
+                Location = task.Location,
+                Notes = $"Task mit Priorität: {task.Priority}",
+                Background = task.Priority switch
+                {
+                    TaskPriority.Hoch => Colors.Red,
+                    TaskPriority.Mittel => Colors.Orange,
+                    TaskPriority.Gering => Colors.Green,
+                    _ => Colors.Gray
+                },
+            });
+        }
+    }
+
 }
