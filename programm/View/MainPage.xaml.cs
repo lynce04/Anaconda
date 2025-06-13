@@ -9,4 +9,7 @@ public partial class MainPage
         InitializeComponent();
         BindingContext = viewModel;
     }
+
+    
+
 }
