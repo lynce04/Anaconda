@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace Conda_AI
+namespace Conda_AI.Service
 {
     public class OllamaApi : ApiRequestClient<ApiResponse>
     {
@@ -17,6 +17,7 @@ namespace Conda_AI
         protected virtual string GetFormatKeyName() => "format";
 
         protected override ApiResponse ParseResponse(string rawResult) // deserialises the Response into a custom response syntax
+
         {
             var convertedResult = JsonSerializer.Deserialize<OllamaRawResponse>(rawResult);
 

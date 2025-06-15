@@ -6,7 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace Conda_AI
+namespace Conda_AI.Service
 {
     public abstract class ApiRequestClient<TResponse>
     {
@@ -25,11 +25,11 @@ namespace Conda_AI
 
         public ApiRequestClient(HttpClient? Client = null)
         {
-            this.httpClient = Client ?? new HttpClient();
+            httpClient = Client ?? new HttpClient();
         }
         public async Task<TResponse> PostRequest(string userInput, ApiRequestOptions options, string endpoint)
         {
-            var body = new Dictionary<string, Object>();
+            var body = new Dictionary<string, object>();
 
             body.Add("model", GetModelName());
             body.Add("prompt", GetPrompt(userInput));
