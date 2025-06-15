@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Conda_AI.Service
+namespace Conda_AI.Service.ApiService
 {
     public class ApiResponse
     {

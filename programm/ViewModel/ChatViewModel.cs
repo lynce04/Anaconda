@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Conda_AI.Model;
 using System.Windows.Input;
+using Conda_AI.Service.ApiService;
 
 namespace Conda_AI.ViewModel
 {

@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace Conda_AI.Service
+namespace Conda_AI.Service.ApiService
 {
     public class OllamaApi : ApiRequestClient<ApiResponse>
     {
