@@ -1,4 +1,5 @@
-﻿using Conda_AI.Model;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Conda_AI.Model;
 using Conda_AI.Model.Enums;
 using System;
 using System.Collections.Generic;
@@ -9,17 +10,19 @@ using System.Windows.Input;
 
 namespace Conda_AI.ViewModel
 {
-    public class TaskViewModel
+    public partial class TaskViewModel : ObservableObject
     {
         private TaskModel _taskModel;
-        public string Name;
-        public string Description;
-        public DateTime DueDate;
-        public TaskStatus Status;
-        public TaskPriority Priority;
-        public Location Location;
-        public int EstimatedEfford;
-        public List<Reminder> Reminders;
+        [ObservableProperty] public string name;
+        [ObservableProperty] public string description;
+        [ObservableProperty] public DateTime dueDate;
+        [ObservableProperty] public TaskStatus status;
+        [ObservableProperty] public TaskPriority priority;
+        [ObservableProperty] public string location;
+        [ObservableProperty] public int estimatedEfford;
+        [ObservableProperty] public List<Reminder> reminders;
+        [ObservableProperty] public TaskCategory category;
+        [ObservableProperty] private TaskCategory selectedCategory;
 
         public ICommand EditCommand()
         {
