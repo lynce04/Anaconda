@@ -21,8 +21,10 @@ namespace Conda_AI
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
-            // configure Syncfusion
+
+            DotNetEnv.Env.TraversePath().Load();
             builder.ConfigureSyncfusionCore();
+            
             // ViewModels
             builder.Services.AddSingleton<MainViewModel>();
             builder.Services.AddSingleton<ChatViewModel>();
