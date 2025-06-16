@@ -11,25 +11,26 @@ namespace Conda_AI.ViewModel
 {
     public class TaskViewModel
     {
-        private TaskModel _taskModel;
+        public TaskModel CurrentTaskModel { get; }
         public string Name;
         public string Description;
         public DateTime DueDate;
-        public TaskStatus Status;
+        public TaskStatusConda Status;
         public TaskPriority Priority;
-        public Location Location;
+        public string Location;
         public int EstimatedEfford;
-        public List<Reminder> Reminders;
-
-        public ICommand EditCommand()
+        public TaskCategory Category;
+        
+        public TaskViewModel(TaskModel taskModel)
         {
-            return null;
-        }
-
-
-        public ICommand SaveCommand()
-        {
-            return null;
+            CurrentTaskModel = taskModel;
+            Name = taskModel.Name;
+            DueDate = taskModel.DueDate;
+            Status = taskModel.Status;
+            Priority = taskModel.Priority;
+            Location = taskModel.Location;
+            EstimatedEfford = taskModel.EstimatedEffort;
+            Category = taskModel.Category ?? new TaskCategory(); // Ensure Category is not null
         }
     }
 }
