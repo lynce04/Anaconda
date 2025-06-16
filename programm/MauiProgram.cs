@@ -2,6 +2,7 @@
 using Conda_AI.View;
 using Conda_AI.ViewModel;
 using CommunityToolkit.Maui;
+using Syncfusion.Maui.Core.Hosting;
 
 namespace Conda_AI
 {
@@ -20,6 +21,8 @@ namespace Conda_AI
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
+            // configure Syncfusion
+            builder.ConfigureSyncfusionCore();
             // ViewModels
             builder.Services.AddSingleton<MainViewModel>();
             builder.Services.AddSingleton<ChatViewModel>();
