@@ -20,6 +20,9 @@ namespace Conda_AI
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
+
+            DotNetEnv.Env.TraversePath().Load();
+            
             // ViewModels
             builder.Services.AddSingleton<MainViewModel>();
             builder.Services.AddSingleton<ChatViewModel>();

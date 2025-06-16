@@ -4,7 +4,8 @@
     {
         public App()
         {
-            Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("Ngo9BigBOggjHTQxAR8/V1NNaF1cWWhPYVJ/WmFZfVtgdVRMZVRbRnRPMyBoS35Rc0VlWH1fcXFdRGJeU0B2VEBU");
+            var syncFusionKey = Environment.GetEnvironmentVariable("SYNC_FUSION_KEY");
+            if (syncFusionKey != null) Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense(syncFusionKey);
 
             InitializeComponent();
         }
