@@ -1,4 +1,5 @@
-﻿using Conda_AI.Model;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Conda_AI.Model;
 using Conda_AI.Model.Enums;
 using System;
 using System.Collections.Generic;
@@ -9,17 +10,30 @@ using System.Windows.Input;
 
 namespace Conda_AI.ViewModel
 {
-    public class TaskViewModel
+    public partial class TaskViewModel : BaseViewModel
     {
         public TaskModel CurrentTaskModel { get; }
-        public string Name;
-        public string Description;
-        public DateTime DueDate;
-        public TaskStatusConda Status;
-        public TaskPriority Priority;
-        public string Location;
-        public int EstimatedEfford;
-        public TaskCategory Category;
+
+        [ObservableProperty]
+        public string name;
+
+        [ObservableProperty]
+        public DateTime dueDate;
+
+        [ObservableProperty]
+        public TaskStatusConda status;
+
+        [ObservableProperty]
+        public TaskPriority priority;
+
+        [ObservableProperty]
+        public string location;
+
+        [ObservableProperty]
+        public int estimatedEfford;
+
+        [ObservableProperty]
+        public TaskCategory category;
         
         public TaskViewModel(TaskModel taskModel)
         {
@@ -32,5 +46,15 @@ namespace Conda_AI.ViewModel
             EstimatedEfford = taskModel.EstimatedEffort;
             Category = taskModel.Category ?? new TaskCategory(); // Ensure Category is not null
         }
+
+        public TaskModel ToTaskModel() => new TaskModel
+        {
+            Name = Name,
+            DueDate = DueDate,
+            Location = Location,
+            EstimatedEffort = EstimatedEfford,
+            Priority = Priority,
+            Status = Status
+        };
     }
 }

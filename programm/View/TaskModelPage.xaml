@@ -1,13 +1,38 @@
-<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Conda_AI.View.TaskModelPage"
-             Title="{Binding Name}">
-    
-    <VerticalStackLayout>
-        <Label 
-            Text="ICH BIN EINE AUFGABE!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             xmlns:model="clr-namespace:Conda_AI.Model.Enums"
+             x:Class="Conda_AI.View.TaskModelPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Entry Placeholder="Name" Text="{Binding Name}"/>
+            <DatePicker Date="{Binding DueDate}" />
+            <Entry Placeholder="Ort" Text="{Binding Location}" />
+            <Entry Placeholder="Dauer (h)" Keyboard="Numeric" Text="{Binding EstimatedEffort}" />
+
+            <Picker Title="Priorität" SelectedItem="{Binding Priority}">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type model:TaskPriority}">
+                        <model:TaskPriority>Gering</model:TaskPriority>
+                        <model:TaskPriority>Mittel</model:TaskPriority>
+                        <model:TaskPriority>Hoch</model:TaskPriority>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Picker Title="Status" SelectedItem="{Binding Status}">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type model:TaskStatusConda}">
+                        <model:TaskStatusConda>ToDo</model:TaskStatusConda>
+                        <model:TaskStatusConda>InProgress</model:TaskStatusConda>
+                        <model:TaskStatusConda>Done</model:TaskStatusConda>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Button Text="Speichern"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
