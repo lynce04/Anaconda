@@ -4,7 +4,7 @@
     {
         public App()
         {
-            var syncFusionKey = Environment.GetEnvironmentVariable("SYNC_FUSION_KEY");
+            var syncFusionKey = DotNetEnv.Env.GetString("SYNC_FUSION_KEY");
             if (syncFusionKey != null) Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense(syncFusionKey);
 
             InitializeComponent();
