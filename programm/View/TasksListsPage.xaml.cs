@@ -5,5 +5,6 @@ public partial class TasksListsPage : ContentPage
 	public TasksListsPage()
 	{
 		InitializeComponent();
-	}
+		BindingContext = new ViewModel.TaskListViewModel();
+    }
 }

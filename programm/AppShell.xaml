@@ -27,7 +27,7 @@
                 Route="CalendarPage" />
         </Tab>
 
-        <Tab Title="To-Do" Icon="bullet_list.png">
+        <Tab Title="To-Do" Icon="check_circle.png">
             <ShellContent
                 ContentTemplate="{DataTemplate local:TasksListsPage}"
                 Route="TaskListPage" />
