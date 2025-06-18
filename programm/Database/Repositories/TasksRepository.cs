@@ -18,12 +18,15 @@ namespace Conda_AI.Database.Repositories
         /// <param name="id">The unique identifier of the task to retrieve. Must be a positive integer.</param>
         /// <returns>A <see cref="TaskModel"/> representing the task with its associated category populated,  or <see
         /// langword="null"/> if the task does not exist.</returns>
-        public async Task<TaskModel> GetByIdWithCategoryAsync(int id)
+        public async Task<TaskModel?> GetByIdWithCategoryAsync(int id)
         {
             var task = await this.GetByIdAsync(id);
+            
+            if (task == null) return null;
+            
             var category = task.Category_Id > 0 ? 
                 await categoryRepository.GetByIdAsync(task.Category_Id) : null;
-
+            
             if (category != null) task.Category = category;
             return task;
         }
