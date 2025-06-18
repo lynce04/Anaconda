@@ -9,7 +9,8 @@
 
     <scheduler:SfScheduler View="Week"
                            AllowedViews="Day,Week,Month,TimelineDay,TimelineWeek,TimelineMonth,Agenda"
-                           AppointmentsSource="{Binding CalendarEntries}">
+                           AppointmentsSource="{Binding CalendarEntries}"
+                           Tapped="Scheduler_Tapped">
 
     </scheduler:SfScheduler>
 </ContentPage> 

@@ -10,29 +10,51 @@ using System.Windows.Input;
 
 namespace Conda_AI.ViewModel
 {
-    public partial class TaskViewModel : ObservableObject
+    public partial class TaskViewModel : BaseViewModel
     {
-        private TaskModel _taskModel;
-        [ObservableProperty] public string name;
-        [ObservableProperty] public string description;
-        [ObservableProperty] public DateTime dueDate;
-        [ObservableProperty] public TaskStatus status;
-        [ObservableProperty] public TaskPriority priority;
-        [ObservableProperty] public string location;
-        [ObservableProperty] public int estimatedEfford;
-        [ObservableProperty] public List<Reminder> reminders;
-        [ObservableProperty] public TaskCategory category;
-        [ObservableProperty] private TaskCategory selectedCategory;
+        public TaskModel CurrentTaskModel { get; }
 
-        public ICommand EditCommand()
+        [ObservableProperty]
+        public string name;
+
+        [ObservableProperty]
+        public DateTime dueDate;
+
+        [ObservableProperty]
+        public TaskStatusConda status;
+
+        [ObservableProperty]
+        public TaskPriority priority;
+
+        [ObservableProperty]
+        public string location;
+
+        [ObservableProperty]
+        public int estimatedEfford;
+
+        [ObservableProperty]
+        public TaskCategory category;
+        
+        public TaskViewModel(TaskModel taskModel)
         {
-            return null;
+            CurrentTaskModel = taskModel;
+            Name = taskModel.Name;
+            DueDate = taskModel.DueDate;
+            Status = taskModel.Status;
+            Priority = taskModel.Priority;
+            Location = taskModel.Location;
+            EstimatedEfford = taskModel.EstimatedEffort;
+            Category = taskModel.Category ?? new TaskCategory(); // Ensure Category is not null
         }
 
-
-        public ICommand SaveCommand()
+        public TaskModel ToTaskModel() => new TaskModel
         {
-            return null;
-        }
+            Name = Name,
+            DueDate = DueDate,
+            Location = Location,
+            EstimatedEffort = EstimatedEfford,
+            Priority = Priority,
+            Status = Status
+        };
     }
 }

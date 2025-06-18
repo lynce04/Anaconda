@@ -7,6 +7,7 @@ using Plugin.Maui.Calendar.Models;
 using Syncfusion.Maui.Scheduler;
 using System.Collections.ObjectModel;
 using System.Security.Cryptography.X509Certificates;
+using System.Windows.Input;
 
 public partial class CalendarViewModel : BaseViewModel
 {
@@ -68,8 +69,15 @@ public partial class CalendarViewModel : BaseViewModel
                     TaskPriority.Gering => Colors.Green,
                     _ => Colors.Gray
                 },
+                Id = task
             });
         }
     }
+
+    public ICommand OpenTaskCommand => new Command<TaskModel>(async (task) =>
+    {
+        await Shell.Current.GoToAsync($"taskmodelpage?taskId={task.TaskModel_Id}");
+    });
+
 
 }
