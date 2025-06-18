@@ -35,6 +35,7 @@ namespace Conda_AI
             builder.Services.AddTransient<ChatPage>();
             builder.Services.AddTransient<CalendarPage>();
             builder.Services.AddTransient<TasksListsPage>();
+            builder.Services.AddTransient<OnBoardingPage>();
             // Database 
             builder.Services.AddSingleton<Database.DatabaseConnection>();
             builder.Services.AddSingleton<Database.Repositories.TasksRepository>();

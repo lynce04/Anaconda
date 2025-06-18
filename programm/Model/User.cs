@@ -7,14 +7,9 @@ using System.Threading.Tasks;
 
 namespace Conda_AI.Model
 {
-    [Table(name: "User")]
-    public class User
+    public class User(string name)
     {
-        [NotNull]
-        public string Name { get; set; }
-        [NotNull]
-        public string Preferences { get; set; } = "{}"; // Default to an empty JSON object
-        [Ignore]
-        public List<ExternalAccount> ExternalAccounts { get; set; }
+        public string Name { get; set; } = name;
+        public Dictionary<string, object> Settings { get; set; } = new();
     }
 }
