@@ -10,6 +10,10 @@ namespace Conda_AI.Model
         public int TaskModel_Id { get; set; }
         [NotNull]
         public string Name { get; set; }
+        
+        [NotNull]
+        public string Description { get; set; }
+        
         [NotNull]
         public TaskStatusConda Status { get; set; } = TaskStatusConda.ToDo;
         [NotNull]

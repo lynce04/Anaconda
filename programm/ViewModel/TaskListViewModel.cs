@@ -2,17 +2,9 @@
 using CommunityToolkit.Mvvm.Input;
 using Conda_AI.Model;
 using Conda_AI.Service;
-using Microsoft.Maui.Devices.Sensors;
-using Microsoft.VisualBasic;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Input;
-using System.Xml.Linq;
-using static Microsoft.Maui.ApplicationModel.Permissions;
+using Conda_AI.Model.Enums;
 
 namespace Conda_AI.ViewModel
 {
@@ -20,21 +12,16 @@ namespace Conda_AI.ViewModel
     {
         private TaskService _taskService;
         private readonly CategoryService _categoryService;
-
         
-        
-        public ObservableCollection<TaskViewModel> Tasks { get; } = new();
-        public ObservableCollection<TaskCategory> Category { get; } = new();           // A list of TaskCategory will be handed in by the database
-        public ObservableCollection<string> Attribute { get; } = new()
-        {
-            "Name", "Priority", "Status", "DueDate"
-        };
+        public ObservableCollection<TaskModel> Tasks { get; } = [];
+        public ObservableCollection<TaskCategory> Category { get; } = [];           // A list of TaskCategory will be handed in by the database
+        public ObservableCollection<string> Attribute { get; } = ["Name", "Priority", "Status", "DueDate"];
        
         
-        [ObservableProperty] private TaskCategory selectedCategory;
-        [ObservableProperty] private string selectedAttribute;      //maybe change Type into TaskModel?
-        [ObservableProperty] private ObservableCollection<TaskViewModel> filteredTasks = new();
-        [ObservableProperty] private bool isRefreshing;      
+        [ObservableProperty] private TaskCategory _selectedCategory;
+        [ObservableProperty] private string _selectedAttribute;      //maybe change Type into TaskModel?
+        [ObservableProperty] private ObservableCollection<TaskModel> _filteredTasks = new();
+        [ObservableProperty] private bool _isRefreshing;      
         
         public ICommand AddTaskCommand { get; }
         public ICommand DeleteTaskCommand { get; }
@@ -57,34 +44,32 @@ namespace Conda_AI.ViewModel
             var privateCategory = Category.FirstOrDefault(c => c.Name == "Privat");
             var einkaufenCategory = Category.FirstOrDefault(c => c.Name == "Einkauf");
 
-            Tasks.Add(new TaskViewModel
+            Tasks.Add(new TaskModel
             {
-                name = "Test Task",
-                description = "This is a test task",
-                dueDate = DateTime.Now.AddDays(2).Date,
-                status = TaskStatus.Created,
-                priority = Model.Enums.TaskPriority.Mittel,
-                location = "zuhause",
-                estimatedEfford = 3,
-                reminders = new List<Reminder>(),
-                category = null,
+                Name= "Test Task",
+                Description = "This is a test task",
+                DueDate = DateTime.Now.AddDays(2).Date,
+                Status = TaskStatusConda.ToDo,
+                Priority = Model.Enums.TaskPriority.Mittel,
+                Location = "zuhause",
+                EstimatedEffort = 3,
+                Category = null,
             });
-            Tasks.Add(new TaskViewModel
+            Tasks.Add(new TaskModel
             {
-                name = "Einkaufen",
-                description = "Milch, Brot und Eier besorgen",
-                dueDate = DateTime.Now.AddDays(1).Date,
-                status = TaskStatus.Created,
-                priority = Model.Enums.TaskPriority.Hoch,
-                location = "Supermarkt",
-                estimatedEfford = 1,
-                reminders = new List<Reminder>(),
-                category = null,         
+                Name = "Einkaufen",
+                Description = "Milch, Brot und Eier besorgen",
+                DueDate = DateTime.Now.AddDays(1).Date,
+                Status = TaskStatusConda.Done,
+                Priority = Model.Enums.TaskPriority.Hoch,
+                Location = "Supermarkt",
+                EstimatedEffort = 1,
+                Category = null,         
             });
 
             // Fix for CS0029 and CS8601
-            selectedCategory = Category.FirstOrDefault();         
-            selectedAttribute = Attribute.FirstOrDefault();
+            _selectedCategory = Category.FirstOrDefault();         
+            _selectedAttribute = Attribute.FirstOrDefault();
             UpdateFilteredTasks();
             Tasks.CollectionChanged += (s, e) => UpdateFilteredTasks();
 
@@ -96,8 +81,8 @@ namespace Conda_AI.ViewModel
             await LoadCategoryAsync();
             await RefreshTasksAsync();
 
-            selectedCategory = Category.FirstOrDefault();
-            selectedAttribute = Attribute.FirstOrDefault();
+            _selectedCategory = Category.FirstOrDefault();
+            _selectedAttribute = Attribute.FirstOrDefault();
             UpdateFilteredTasks();
         }
 
@@ -127,15 +112,15 @@ namespace Conda_AI.ViewModel
             {
                 filtered = SelectedAttribute switch
                 {
-                    "Name" => filtered.OrderBy(t => t.name),
-                    "Priority" => filtered.OrderBy(t => t.priority),
-                    "Status" => filtered.OrderBy(t => t.status),
-                    "DueDate" => filtered.OrderBy(t => t.dueDate),
+                    "Name" => filtered.OrderBy(t => t.Name),
+                    "Priority" => filtered.OrderBy(t => t.Priority),
+                    "Status" => filtered.OrderBy(t => t.Status),
+                    "DueDate" => filtered.OrderBy(t => t.DueDate),
                     _ => filtered
                 };
             }
 
-            FilteredTasks = new ObservableCollection<TaskViewModel>(filtered);
+            FilteredTasks = new ObservableCollection<TaskModel>(filtered);
         }
 
         private void AddTask()      // probably in another Class wich does the Popup when the + Button is pressed
