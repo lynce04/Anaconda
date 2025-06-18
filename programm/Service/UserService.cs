@@ -1,22 +1,24 @@
-﻿using Conda_AI.Model;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Conda_AI.Database;
+using Conda_AI.Model;
+using Newtonsoft.Json;
 
-namespace Conda_AI.Service
+namespace Conda_AI.Service;
+
+public class UserService
 {
-    internal class UserService
+    public async Task<User> GetUserAsync()
     {
-        public async Task<UserPreferences> GetPreferencesAsync()
-        {
-            return null;
-        }
+        var filePath = Constants.GetUserFilePath();
+        var json = await File.ReadAllTextAsync(filePath);
+        return JsonConvert.DeserializeObject<User>(json);
+    }
 
-        public async Task SavePreferencesAsync(UserPreferences prefs)
-        {
+    public async Task<UserPreferences> GetPreferencesAsync()
+    {
+        return null;
+    }
 
-        }
+    public async Task SavePreferencesAsync(UserPreferences prefs)
+    {
     }
 }

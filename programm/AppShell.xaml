@@ -8,12 +8,6 @@
     xmlns:local="clr-namespace:Conda_AI.View"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <ShellContent
-        ContentTemplate="{DataTemplate local:OnBoardingPage}"
-        Route="OnBoarding"
-        Shell.TabBarIsVisible="False"
-        x:Name="OnboardingContent" />
-
     <TabBar x:Name="MainTabBar">
         <Tab Icon="home.png" Title="Home">
             <ShellContent ContentTemplate="{DataTemplate local:MainPage}" Route="MainPage" />
@@ -35,4 +29,10 @@
             <ShellContent ContentTemplate="{DataTemplate local:SettingsPage}" Route="SettingsPage" />
         </Tab>
     </TabBar>
+
+    <!--  <ShellContent  -->
+    <!--  ContentTemplate="{DataTemplate local:OnBoardingPage}"  -->
+    <!--  Route="OnBoarding"  -->
+    <!--  Shell.TabBarIsVisible="False"  -->
+    <!--  x:Name="OnboardingContent" />  -->
 </Shell>

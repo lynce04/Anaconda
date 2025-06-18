@@ -1,4 +1,5 @@
-﻿using Conda_AI.View;
+﻿using Conda_AI.Database;
+using Conda_AI.View;
 
 namespace Conda_AI;
 
@@ -21,7 +22,6 @@ public partial class AppShell : Shell
 
     private static async Task SetupRouting()
     {
-        var userFilePath = Path.Combine(FileSystem.AppDataDirectory, "user.json");
-        if (!File.Exists(userFilePath)) await Current.GoToAsync(nameof(OnBoardingPage), animate: false);
+        if (!File.Exists(Constants.GetUserFilePath())) await Current.GoToAsync(nameof(OnBoardingPage), animate: false);
     }
 }

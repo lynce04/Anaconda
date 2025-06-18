@@ -1,36 +1,40 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Conda_AI.View;
+﻿using Conda_AI.Service;
 
-namespace Conda_AI.ViewModel
+namespace Conda_AI.ViewModel;
+
+public class MainViewModel : BaseViewModel
 {
-    public class MainViewModel : BaseViewModel
+    private readonly UserService _userService;
+    public CalendarViewModel CalendarVM;
+    public ChatViewModel ChatVM;
+    public SettingsViewModel SettingsVM;
+    public TaskListViewModel TaskListVM;
+
+    public MainViewModel(UserService userService)
     {
-        public CalendarViewModel CalendarVM;
-        public TaskListViewModel TaskListVM;
-        public SettingsViewModel SettingsVM;
-        public ChatViewModel ChatVM;
-        
-        public List<string> Todos { get; set;  } =
-        [
-            "Buy groceries",
-            "Walk the dog",
-            "Finish homework",
-            "Call mom",
-        ];
+        Title = "Conda Assistant";
+        CalendarVM = new CalendarViewModel();
+        _userService = userService;
+        SetWelcomeTitle();
+    }
 
-        public MainViewModel()
-        {
-            this.Title = "Conda Assistant";
-            this.CalendarVM = new CalendarViewModel();
-        }
-        
+    public string WelcomeTitle { get; set; }
 
-        public async Task InitializeAsync()
-        {
-        }
+    public List<string> Todos { get; set; } =
+    [
+        "Buy groceries",
+        "Walk the dog",
+        "Finish homework",
+        "Call mom"
+    ];
+
+    public async void SetWelcomeTitle()
+    {
+        WelcomeTitle = $"Hallo, {(await _userService.GetUserAsync()).Name}";
+    }
+
+
+    public async Task InitializeAsync()
+    {
     }
 }
