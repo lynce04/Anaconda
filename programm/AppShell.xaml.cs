@@ -8,7 +8,7 @@ namespace Conda_AI
         {
             InitializeComponent();
 
-            Routing.RegisterRoute("taskmodelpage", typeof(TaskModelPage));
+            Routing.RegisterRoute(nameof(TaskModelPage), typeof(TaskModelPage));
         }
     }
 }

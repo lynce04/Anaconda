@@ -8,6 +8,7 @@ using Syncfusion.Maui.Scheduler;
 using System.Collections.ObjectModel;
 using System.Security.Cryptography.X509Certificates;
 using System.Windows.Input;
+using Conda_AI.View;
 
 public partial class CalendarViewModel : BaseViewModel
 {
@@ -74,9 +75,12 @@ public partial class CalendarViewModel : BaseViewModel
         }
     }
 
-    public ICommand OpenTaskCommand => new Command<TaskModel>(async (task) =>
+    public ICommand OpenTaskPageCommand => new Command<TaskModel>(async (task) =>
     {
-        await Shell.Current.GoToAsync($"taskmodelpage?taskId={task.TaskModel_Id}");
+        await Shell.Current.GoToAsync(nameof(TaskModelPage), true, new Dictionary<string, object>
+        {
+            {"TaskModel", task }
+        });
     });
 
 

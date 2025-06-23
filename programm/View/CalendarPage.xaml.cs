@@ -1,6 +1,7 @@
 using Conda_AI.ViewModel;
 using Conda_AI.Model;
 using Syncfusion.Maui.Scheduler;
+using Conda_AI.Converters;
 
 namespace Conda_AI.View;
 
@@ -12,18 +13,20 @@ public partial class CalendarPage : ContentPage
 		BindingContext = viewModel;
 	}
 
-    private void Scheduler_Tapped(object sender, SchedulerTappedEventArgs e)
+    private async void OnSchedulerTapped(object sender, SchedulerTappedEventArgs e)
     {
-        if (e.Element == SchedulerElement.Appointment && e.Appointments?.FirstOrDefault() is SchedulerAppointment appt)
+        // Prüfen, ob ein Termin (Appointment) getroffen wurde
+        if (e.Element == SchedulerElement.Appointment && e.Appointments[0] is SchedulerAppointment appointment)
         {
-            if (appt.Id is TaskModel task)
+            AppointmentTaskConverter converter = new AppointmentTaskConverter();
+            TaskModel task = converter.Convert(appointment, typeof(SchedulerAppointment), null, null);
+
+
+            await Shell.Current.GoToAsync(nameof(TaskModelPage), true, new Dictionary<string, object>
             {
-                if (BindingContext is CalendarViewModel vm && vm.OpenTaskCommand.CanExecute(task))
-                {
-                    vm.OpenTaskCommand.Execute(task);
-                }
+                { "TaskModel", task }
+            });
             }
         }
     }
-
 }

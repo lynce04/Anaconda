@@ -30,11 +30,13 @@ namespace Conda_AI
             builder.Services.AddSingleton<ChatViewModel>();
             builder.Services.AddSingleton<CalendarViewModel>();
             builder.Services.AddSingleton<TaskListViewModel>();
+            builder.Services.AddTransient<TaskViewModel>();
             // Views
             builder.Services.AddTransient<MainPage>();
             builder.Services.AddTransient<ChatPage>();
             builder.Services.AddTransient<CalendarPage>();
             builder.Services.AddTransient<TasksListsPage>();
+            builder.Services.AddTransient<TaskModelPage>();
             // Database 
             builder.Services.AddSingleton<Database.DatabaseConnection>();
             builder.Services.AddSingleton<Database.Repositories.TasksRepository>();
