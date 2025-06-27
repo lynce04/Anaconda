@@ -6,10 +6,10 @@ namespace Conda_AI.Service;
 
 public class UserService
 {
-    public async Task<User> GetUserAsync()
+    public User GetUser()
     {
         var filePath = Constants.GetUserFilePath();
-        var json = await File.ReadAllTextAsync(filePath);
+        var json = File.ReadAllText(filePath);
         return JsonConvert.DeserializeObject<User>(json);
     }
 

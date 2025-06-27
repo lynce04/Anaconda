@@ -19,6 +19,12 @@ namespace Conda_AI.ViewModel
         private ChatService _chatService;
         private AiApiService _aiService;
         private string _currentMessage;
+        public string WelcomeText { get; set; }
+
+        public ChatViewModel(UserService userService)
+        {
+            WelcomeText = $"Hallo {userService.GetUser().Name}";
+        }
 
         public string CurrentMessage
         {

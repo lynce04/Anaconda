@@ -4,7 +4,6 @@ namespace Conda_AI.ViewModel;
 
 public class MainViewModel : BaseViewModel
 {
-    private readonly UserService _userService;
     public CalendarViewModel CalendarVM;
     public ChatViewModel ChatVM;
     public SettingsViewModel SettingsVM;
@@ -14,8 +13,7 @@ public class MainViewModel : BaseViewModel
     {
         Title = "Conda Assistant";
         CalendarVM = new CalendarViewModel();
-        _userService = userService;
-        SetWelcomeTitle();
+        WelcomeTitle = $"Hello {userService.GetUser().Name}";
     }
 
     public string WelcomeTitle { get; set; }
@@ -27,13 +25,7 @@ public class MainViewModel : BaseViewModel
         "Finish homework",
         "Call mom"
     ];
-
-    public async void SetWelcomeTitle()
-    {
-        WelcomeTitle = $"Hallo, {(await _userService.GetUserAsync()).Name}";
-    }
-
-
+    
     public async Task InitializeAsync()
     {
     }
