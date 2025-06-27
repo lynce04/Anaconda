@@ -19,7 +19,7 @@ namespace Tests.DatabaseTests.RepositoryTests
         }
 
         [Fact]
-        public async Task AssertTaskIsFetchedWithItsCorresponsingCategory()
+        public async Task AssertTaskIsFetchedWithItsCorrespondingCategory()
         {
             TestsUtils.CleanUpDatabase();
 
@@ -31,7 +31,7 @@ namespace Tests.DatabaseTests.RepositoryTests
             });
 
             var task = await _tasksRepository.GetByIdWithCategoryAsync(taskIndex);
-            Assert.Equal(task?.Category.Name, "Test Category");
+            Assert.Equal("Test Category", task?.Category?.Name);
         }
     }
 }
