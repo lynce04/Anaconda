@@ -13,7 +13,7 @@ public class MainViewModel : BaseViewModel
     {
         Title = "Conda Assistant";
         CalendarVM = new CalendarViewModel();
-        WelcomeTitle = $"Hello {userService.GetUser().Name}";
+        WelcomeTitle = $"Hallo {userService.GetUser().Name}";
     }
 
     public string WelcomeTitle { get; set; }
