@@ -10,9 +10,10 @@ namespace Conda_AI.ViewModel
 {
     public partial class TaskListViewModel : ObservableObject
     {
-        private TaskService _taskService;
-        private readonly CategoryService _categoryService;
+        private readonly TaskService _taskService = new();
+        private readonly CategoryService _categoryService = new();
         
+        private List<TaskModel> taskModels = new List<TaskModel>();
         public ObservableCollection<TaskModel> Tasks { get; } = [];
         public ObservableCollection<TaskCategory> Category { get; } = [];           // A list of TaskCategory will be handed in by the database
         public ObservableCollection<string> Attribute { get; } = ["Name", "Priority", "Status", "DueDate"];
@@ -23,27 +24,16 @@ namespace Conda_AI.ViewModel
         [ObservableProperty] private ObservableCollection<TaskModel> _filteredTasks = new();
         [ObservableProperty] private bool _isRefreshing;      
         
-        public ICommand AddTaskCommand { get; }
-        public ICommand DeleteTaskCommand { get; }
-        public ICommand RefreshTasksCommand { get; }
         public ICommand IsDone { get; }
 
 
         public TaskListViewModel()
         {
-            _taskService = new TaskService();
-            _categoryService = new CategoryService();
-
-            AddTaskCommand = new RelayCommand(AddTask);
-            DeleteTaskCommand = new RelayCommand<int>(DeleteTask);
-            RefreshTasksCommand = new AsyncRelayCommand(RefreshTasksAsync);
 
             // Kategorien laden (asynchron)
             _ = InitializeAsync();
 
-            var privateCategory = Category.FirstOrDefault(c => c.Name == "Privat");
-            var einkaufenCategory = Category.FirstOrDefault(c => c.Name == "Einkauf");
-
+            // Beispielaufgabe (kann später entfernt werden)
             Tasks.Add(new TaskModel
             {
                 Name= "Test Task",
@@ -53,24 +43,20 @@ namespace Conda_AI.ViewModel
                 Priority = Model.Enums.TaskPriority.Mittel,
                 Location = "zuhause",
                 EstimatedEffort = 3,
-                Category = null,
+                Category = _categoryService.GetCategoryByName("Privat"),
             });
             Tasks.Add(new TaskModel
             {
                 Name = "Einkaufen",
                 Description = "Milch, Brot und Eier besorgen",
                 DueDate = DateTime.Now.AddDays(1).Date,
-                Status = TaskStatusConda.Done,
+                Status = TaskStatusConda.ToDo,
                 Priority = Model.Enums.TaskPriority.Hoch,
                 Location = "Supermarkt",
                 EstimatedEffort = 1,
-                Category = null,         
+                Category = _categoryService.GetCategoryByName("Einkaufen"),         
             });
 
-            // Fix for CS0029 and CS8601
-            _selectedCategory = Category.FirstOrDefault();         
-            _selectedAttribute = Attribute.FirstOrDefault();
-            UpdateFilteredTasks();
             Tasks.CollectionChanged += (s, e) => UpdateFilteredTasks();
 
         }
@@ -79,7 +65,7 @@ namespace Conda_AI.ViewModel
         public async Task InitializeAsync()
         {
             await LoadCategoryAsync();
-            await RefreshTasksAsync();
+            await LoadTasksAsync();
 
             _selectedCategory = Category.FirstOrDefault();
             _selectedAttribute = Attribute.FirstOrDefault();
@@ -102,9 +88,7 @@ namespace Conda_AI.ViewModel
             var filtered = Tasks.Where(t =>
                 SelectedCategory == null ||
                 SelectedCategory.Name == "Alle" ||
-                (t.Category != null && t.Category.Name == SelectedCategory.Name) ||
-                t.Name == "Test Task" ||
-                t.Name == "Einkaufen"
+                (t.Category != null && t.Category.Name == SelectedCategory.Name) || t.Status != TaskStatusConda.Done  //Reminder, passt so?
             );
 
             // Optional: Sortierung nach Attribut
@@ -123,19 +107,37 @@ namespace Conda_AI.ViewModel
             FilteredTasks = new ObservableCollection<TaskModel>(filtered);
         }
 
-        private void AddTask()      // probably in another Class wich does the Popup when the + Button is pressed
-        {
-            //Logic for adding a task
-        }
 
-        private void DeleteTask(int taskId)      // probably in another Class wich does the Popup when you click on a Task
-        {
-            //Logic for deleting a task
-        }
-
+        [RelayCommand]
         private async Task RefreshTasksAsync()
         {
             //Logic for refreshing a task
+            IsRefreshing = true;    
+            try
+            {
+                await LoadTasksAsync();
+                await LoadCategoryAsync();
+                UpdateFilteredTasks();
+            }
+            finally
+            {
+                IsRefreshing = false;
+            }
+        }
+
+        private async Task LoadTasksAsync()
+        {
+            //var allTasks = await _taskService.GetAllTasksAsync(); //GetAllTasksAsync als Plsatzhalter für die tatsächliche Implementierung
+            //taskModels = allTasks ?? new List<TaskModel>();  // ?? -> wenn allTasks null ist, dann leere Liste verwenden
+            UpdateTasksFromModel();
+        }
+        private void UpdateTasksFromModel()
+        {
+            Tasks.Clear();
+            foreach (var task in taskModels)
+            {
+                Tasks.Add(task);
+            }
         }
 
         private async Task LoadTasksByDateAsync()
