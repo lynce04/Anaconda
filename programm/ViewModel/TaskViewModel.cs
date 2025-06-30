@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Conda_AI.Model;
 using Conda_AI.Model.Enums;
+using Conda_AI.Service;
 using Conda_AI.View;
 using System;
 using System.Collections.Generic;
@@ -14,11 +15,29 @@ namespace Conda_AI.ViewModel
 {
     public partial class TaskViewModel : BaseViewModel
     {
-        public TaskModel CurrentTaskModel { get; }
-        
-        public TaskViewModel(TaskModel taskModel)
+        private DatabaseService _databaseService;
+        private int taskId;
+
+        [ObservableProperty]
+        private TaskModel currentTaskModel;
+
+        public TaskViewModel(DatabaseService databaseService)
         {
-            CurrentTaskModel = taskModel;
+            _databaseService = databaseService;
+            CurrentTaskModel = new TaskModel();
+        }
+
+        public int TaskModel_Id
+        {
+            get => taskId;
+            set
+            {
+                if (taskId != value)
+                {
+                    taskId = value;
+                    _ = LoadTaskAsync(); // Async Task laden, wenn ID gesetzt wird
+                }
+            }
         }
 
         public string Name
@@ -112,15 +131,11 @@ namespace Conda_AI.ViewModel
             }
         }
 
-        public ICommand OpenTaskCommand => new Command<TaskModel>(async (task) =>
+        private async Task LoadTaskAsync()
         {
-            var viewModel = new TaskViewModel(task); // ViewModel erzeugen
-
-            await Shell.Current.GoToAsync(nameof(TaskModelPage), true,
-                new Dictionary<string, object>
-                {
-                    { "TaskViewModel", viewModel }
-                });
-        });
+            var task = await _databaseService.Tasks.GetByIdAsync(taskId);
+            if (task != null)
+                CurrentTaskModel = task;
+        }
     }
 }

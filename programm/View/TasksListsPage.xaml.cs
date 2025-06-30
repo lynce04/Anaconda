@@ -1,8 +1,9 @@
 namespace Conda_AI.View;
+using Conda_AI.ViewModel;
 
 public partial class TasksListsPage : ContentPage
 {
-	public TasksListsPage(ViewModel.TaskListViewModel viewModel)
+	public TasksListsPage(TaskListViewModel viewModel)
 	{
 		InitializeComponent();
 		BindingContext = viewModel;

@@ -31,6 +31,8 @@ namespace Conda_AI.ViewModel
         private bool _isRefreshing;      
         
         public ICommand IsDone { get; }
+        public IRelayCommand RefreshTasksCommand { get; }
+        public IRelayCommand<TaskModel> GoToTaskPageCommand { get; }
 
 
         public TaskListViewModel(DatabaseService databaseService)
@@ -39,6 +41,10 @@ namespace Conda_AI.ViewModel
 
             // Kategorien laden (asynchron)  
             _ = InitializeAsync();
+
+            // Commands
+            RefreshTasksCommand = new AsyncRelayCommand(RefreshTasksAsync);
+            GoToTaskPageCommand = new AsyncRelayCommand<TaskModel>(GoToTaskPageAsync);
 
             Tasks.CollectionChanged += (s, e) => UpdateFilteredTasks();
 
@@ -66,6 +72,9 @@ namespace Conda_AI.ViewModel
             UpdateFilteredTasks();
         }
 
+        /// <summary>
+        /// updates the FilteredTasks collection based on the selected category and attribute
+        /// </summary>
         private void UpdateFilteredTasks()
         {
             var filtered = Tasks.Where(t =>
@@ -91,8 +100,10 @@ namespace Conda_AI.ViewModel
             FilteredTasks = new ObservableCollection<TaskModel>(filtered);
         }
 
-
-        [RelayCommand]
+        /// <summary>
+        /// refreshes the tasks and categories from the database
+        /// </summary>
+        /// <returns></returns>
         private async Task RefreshTasksAsync()
         {
             //Logic for refreshing a task
@@ -109,6 +120,10 @@ namespace Conda_AI.ViewModel
             }
         }
 
+        /// <summary>
+        /// fetches all tasks from the database and updates the local taskModels list
+        /// </summary>
+        /// <returns></returns>
         private async Task LoadTasksAsync()
         {
             var allTasks = await _databaseService.Tasks.GetAllAsync();
@@ -124,6 +139,10 @@ namespace Conda_AI.ViewModel
             }
         }
 
+        /// <summary>
+        /// loads all categories from the database and adds them to the Category collection
+        /// </summary>
+        /// <returns></returns>
         private async Task LoadCategoryAsync()
         {
             var categories = await _databaseService.Categories.GetAllAsync();
@@ -134,6 +153,19 @@ namespace Conda_AI.ViewModel
             
             foreach (var cat in categories)
                 Category.Add(cat);
+        }
+
+        /// <summary>
+        /// goes to the TaskModelPage for the selected task
+        /// </summary>
+        /// <param name="task"></param>
+        /// <returns></returns>
+        private async Task GoToTaskPageAsync(TaskModel task)
+        {
+            if (task == null)
+                return;
+
+            await Shell.Current.GoToAsync($"taskmodelpage?taskId={task.TaskModel_Id}");
         }
     }
 }
