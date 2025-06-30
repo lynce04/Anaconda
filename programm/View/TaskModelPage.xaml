@@ -6,12 +6,12 @@
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="16">
 
-            <Entry Placeholder="Name" Text="{Binding Name}"/>
-            <DatePicker Date="{Binding DueDate}" />
-            <Entry Placeholder="Ort" Text="{Binding Location}" />
-            <Entry Placeholder="Dauer (h)" Keyboard="Numeric" Text="{Binding EstimatedEffort}" />
+            <Entry Placeholder="Name" Text="{Binding CurrentTaskModel.Name}"/>
+            <DatePicker Date="{Binding CurrentTaskModel.DueDate}" />
+            <Entry Placeholder="Ort" Text="{Binding CurrentTaskModel.Location}" />
+            <Entry Placeholder="Dauer (h)" Keyboard="Numeric" Text="{Binding CurrentTaskModel.EstimatedEffort}" />
 
-            <Picker Title="Priorität" SelectedItem="{Binding Priority}">
+            <Picker Title="Priorität" SelectedItem="{Binding CurrentTaskModel.Priority}">
                 <Picker.ItemsSource>
                     <x:Array Type="{x:Type model:TaskPriority}">
                         <model:TaskPriority>Gering</model:TaskPriority>
@@ -21,7 +21,7 @@
                 </Picker.ItemsSource>
             </Picker>
 
-            <Picker Title="Status" SelectedItem="{Binding Status}">
+            <Picker Title="Status" SelectedItem="{Binding CurrentTaskModel.Status}">
                 <Picker.ItemsSource>
                     <x:Array Type="{x:Type model:TaskStatusConda}">
                         <model:TaskStatusConda>ToDo</model:TaskStatusConda>
@@ -31,8 +31,8 @@
                 </Picker.ItemsSource>
             </Picker>
 
-            <Button Text="Speichern"/>
-
+            <Button Text="Speichern"
+                    Command="{Binding SaveCommand}"/>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

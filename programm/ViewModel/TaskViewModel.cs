@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Conda_AI.Model;
 using Conda_AI.Model.Enums;
 using Conda_AI.Service;
@@ -21,10 +22,18 @@ namespace Conda_AI.ViewModel
         [ObservableProperty]
         private TaskModel currentTaskModel;
 
+        public IRelayCommand SaveCommand { get; }
+
+        public IRelayCommand LoadTaskCommand { get; }
+
         public TaskViewModel(DatabaseService databaseService)
         {
             _databaseService = databaseService;
-            CurrentTaskModel = new TaskModel();
+
+            SaveCommand = new AsyncRelayCommand(SaveTaskAsync);
+            LoadTaskCommand = new AsyncRelayCommand(LoadTaskAsync);
+
+            CurrentTaskModel = new TaskModel(); 
         }
 
         public int TaskModel_Id
@@ -136,6 +145,23 @@ namespace Conda_AI.ViewModel
             var task = await _databaseService.Tasks.GetByIdAsync(taskId);
             if (task != null)
                 CurrentTaskModel = task;
+        }
+
+        private async Task SaveTaskAsync()
+        {
+            if (CurrentTaskModel == null)
+                return;
+
+            if (CurrentTaskModel.TaskModel_Id > 0)
+            {
+                await _databaseService.Tasks.UpdateAsync(CurrentTaskModel);
+            } else
+            {
+                await _databaseService.Tasks.CreateAsync(CurrentTaskModel);
+            }
+
+            await Shell.Current.DisplayAlert("Gespeichert", "Änderungen wurden gespeichert.", "OK");
+            await Shell.Current.GoToAsync(".."); 
         }
     }
 }

@@ -20,4 +20,10 @@ public partial class TaskModelPage : ContentPage
 		InitializeComponent();
 		BindingContext = viewModel;
     }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        ViewModel.LoadTaskCommand.Execute(null);
+    }
 }
