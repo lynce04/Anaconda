@@ -10,7 +10,6 @@ namespace Conda_AI.ViewModel
 {
     public partial class TaskListViewModel : ObservableObject
     {
-        private readonly TaskService _taskService;
         private readonly DatabaseService _databaseService;
         
         private List<TaskModel> taskModels = new List<TaskModel>();
@@ -19,10 +18,17 @@ namespace Conda_AI.ViewModel
         public ObservableCollection<string> Attribute { get; } = ["Name", "Priority", "Status", "DueDate", "Effort"];
        
         
-        [ObservableProperty] private TaskCategory _selectedCategory;
-        [ObservableProperty] private string _selectedAttribute;      //maybe change Type into TaskModel?
-        [ObservableProperty] private ObservableCollection<TaskModel> _filteredTasks = new();
-        [ObservableProperty] private bool _isRefreshing;      
+        [ObservableProperty] 
+        private TaskCategory _selectedCategory;
+
+        [ObservableProperty] 
+        private string _selectedAttribute;      //maybe change Type into TaskModel?
+
+        [ObservableProperty] 
+        private ObservableCollection<TaskModel> _filteredTasks = new();
+
+        [ObservableProperty] 
+        private bool _isRefreshing;      
         
         public ICommand IsDone { get; }
 
@@ -30,34 +36,9 @@ namespace Conda_AI.ViewModel
         public TaskListViewModel(DatabaseService databaseService)
         {
             _databaseService = databaseService;
-            _taskService = new TaskService(); // Assuming TaskService is accessible and instantiable  
 
             // Kategorien laden (asynchron)  
             _ = InitializeAsync();
-
-            // Beispielaufgabe (kann später entfernt werden)  
-            Tasks.Add(new TaskModel
-            {
-                Name = "Test Task",
-                Description = "This is a test task",
-                DueDate = DateTime.Now.AddDays(2).Date,
-                Status = TaskStatusConda.ToDo,
-                Priority = Model.Enums.TaskPriority.Mittel,
-                Location = "zuhause",
-                EstimatedEffort = 3,
-                Category = null
-            });
-            Tasks.Add(new TaskModel
-            {
-                Name = "Einkaufen",
-                Description = "Milch, Brot und Eier besorgen",
-                DueDate = DateTime.Now.AddDays(1).Date,
-                Status = TaskStatusConda.ToDo,
-                Priority = Model.Enums.TaskPriority.Hoch,
-                Location = "Supermarkt",
-                EstimatedEffort = 1,
-                Category = null,         //noch keine Kategorien verfügbar
-            });
 
             Tasks.CollectionChanged += (s, e) => UpdateFilteredTasks();
 
@@ -153,10 +134,6 @@ namespace Conda_AI.ViewModel
             
             foreach (var cat in categories)
                 Category.Add(cat);
-        }
-        private async Task LoadTasksByDateAsync()
-        {
-
         }
     }
 }
