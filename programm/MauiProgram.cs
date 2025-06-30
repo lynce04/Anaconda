@@ -42,6 +42,8 @@ namespace Conda_AI
             builder.Services.AddSingleton<Database.Repositories.MessagesRepository>();
             builder.Services.AddSingleton<Database.Repositories.RemindersRepository>();
             builder.Services.AddSingleton<Database.Repositories.ExternalAccountsRepository>();
+            // Services
+            builder.Services.AddSingleton<Service.DatabaseService>();
             return builder.Build();
         }
     }

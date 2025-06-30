@@ -10,13 +10,13 @@ namespace Conda_AI.ViewModel
 {
     public partial class TaskListViewModel : ObservableObject
     {
-        private readonly TaskService _taskService = new();
-        private readonly CategoryService _categoryService = new();
+        private readonly TaskService _taskService;
+        private readonly DatabaseService _databaseService;
         
         private List<TaskModel> taskModels = new List<TaskModel>();
         public ObservableCollection<TaskModel> Tasks { get; } = [];
         public ObservableCollection<TaskCategory> Category { get; } = [];           // A list of TaskCategory will be handed in by the database
-        public ObservableCollection<string> Attribute { get; } = ["Name", "Priority", "Status", "DueDate"];
+        public ObservableCollection<string> Attribute { get; } = ["Name", "Priority", "Status", "DueDate", "Effort"];
        
         
         [ObservableProperty] private TaskCategory _selectedCategory;
@@ -27,23 +27,25 @@ namespace Conda_AI.ViewModel
         public ICommand IsDone { get; }
 
 
-        public TaskListViewModel()
+        public TaskListViewModel(DatabaseService databaseService)
         {
+            _databaseService = databaseService;
+            _taskService = new TaskService(); // Assuming TaskService is accessible and instantiable  
 
-            // Kategorien laden (asynchron)
+            // Kategorien laden (asynchron)  
             _ = InitializeAsync();
 
-            // Beispielaufgabe (kann später entfernt werden)
+            // Beispielaufgabe (kann später entfernt werden)  
             Tasks.Add(new TaskModel
             {
-                Name= "Test Task",
+                Name = "Test Task",
                 Description = "This is a test task",
                 DueDate = DateTime.Now.AddDays(2).Date,
                 Status = TaskStatusConda.ToDo,
                 Priority = Model.Enums.TaskPriority.Mittel,
                 Location = "zuhause",
                 EstimatedEffort = 3,
-                Category = _categoryService.GetCategoryByName("Privat"),
+                Category = null
             });
             Tasks.Add(new TaskModel
             {
@@ -54,7 +56,7 @@ namespace Conda_AI.ViewModel
                 Priority = Model.Enums.TaskPriority.Hoch,
                 Location = "Supermarkt",
                 EstimatedEffort = 1,
-                Category = _categoryService.GetCategoryByName("Einkaufen"),         
+                Category = null,         //noch keine Kategorien verfügbar
             });
 
             Tasks.CollectionChanged += (s, e) => UpdateFilteredTasks();
@@ -67,8 +69,8 @@ namespace Conda_AI.ViewModel
             await LoadCategoryAsync();
             await LoadTasksAsync();
 
-            _selectedCategory = Category.FirstOrDefault();
-            _selectedAttribute = Attribute.FirstOrDefault();
+            _selectedCategory = Category.FirstOrDefault(c => c.Name == "Alle");
+            _selectedAttribute = Attribute.FirstOrDefault() ?? "Name";
             UpdateFilteredTasks();
         }
 
@@ -100,6 +102,7 @@ namespace Conda_AI.ViewModel
                     "Priority" => filtered.OrderBy(t => t.Priority),
                     "Status" => filtered.OrderBy(t => t.Status),
                     "DueDate" => filtered.OrderBy(t => t.DueDate),
+                    "Effort" => filtered.OrderBy(t => t.EstimatedEffort),
                     _ => filtered
                 };
             }
@@ -127,8 +130,8 @@ namespace Conda_AI.ViewModel
 
         private async Task LoadTasksAsync()
         {
-            //var allTasks = await _taskService.GetAllTasksAsync(); //GetAllTasksAsync als Plsatzhalter für die tatsächliche Implementierung
-            //taskModels = allTasks ?? new List<TaskModel>();  // ?? -> wenn allTasks null ist, dann leere Liste verwenden
+            var allTasks = await _databaseService.Tasks.GetAllAsync();
+            taskModels = allTasks ?? new List<TaskModel>();  // ?? -> wenn allTasks null ist, dann leere Liste verwenden
             UpdateTasksFromModel();
         }
         private void UpdateTasksFromModel()
@@ -140,16 +143,20 @@ namespace Conda_AI.ViewModel
             }
         }
 
+        private async Task LoadCategoryAsync()
+        {
+            var categories = await _databaseService.Categories.GetAllAsync();
+            Category.Clear();
+
+            if (!categories.Any(c => c.Name == "Alle"))
+                Category.Add(new TaskCategory { Name = "Alle", ColorCode = "#FFFFF" });
+            
+            foreach (var cat in categories)
+                Category.Add(cat);
+        }
         private async Task LoadTasksByDateAsync()
         {
 
-        }
-        private async Task LoadCategoryAsync()
-        {
-            var categories = await _categoryService.GetAllCategories();
-            Category.Clear();
-            foreach (var cat in categories)
-                Category.Add(cat);
         }
     }
 }
