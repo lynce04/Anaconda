@@ -25,9 +25,11 @@ public static class MauiProgram
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
+        
+        builder.ConfigureSyncfusionCore();
 
-            DotNetEnv.Env.TraversePath().Load();
-            builder.ConfigureSyncfusionCore();
+        // Environment Variables Loading
+            Env.TraversePath().Load();
             
             // ViewModels
             builder.Services.AddSingleton<MainViewModel>();
@@ -49,7 +51,8 @@ public static class MauiProgram
             builder.Services.AddSingleton<Database.Repositories.RemindersRepository>();
             builder.Services.AddSingleton<Database.Repositories.ExternalAccountsRepository>();
             // Services
-            builder.Services.AddSingleton<Service.DatabaseService>();
+            builder.Services.AddSingleton<DatabaseService>();
+            builder.Services.AddSingleton<UserService>();
             return builder.Build();
         }
 }
