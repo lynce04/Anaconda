@@ -1,31 +1,29 @@
 using System.Threading.Tasks;
 using Conda_AI.Model;
 using Conda_AI.ViewModel;
+//using HomeKit;
 
 namespace Conda_AI.View;
 
 [QueryProperty(nameof(TaskModel_Id), "taskId")]
 public partial class TaskModelPage : ContentPage
 {
-	public int TaskModel_Id { get; set; }
-    public TaskModelPage()
-	{
-		InitializeComponent();
+	public int TaskModel_Id 
+	{ 
+		get => ViewModel.TaskModel_Id;
+		set => ViewModel.TaskModel_Id = value; 
 	}
 
-	protected override void OnAppearing()
+	public TaskViewModel ViewModel => BindingContext as TaskViewModel;
+    public TaskModelPage(TaskViewModel viewModel)
 	{
-		base.OnAppearing();
+		InitializeComponent();
+		BindingContext = viewModel;
+    }
 
-        var mockTask = new TaskModel
-        {
-            TaskModel_Id = this.TaskModel_Id,
-            Name = "Mock Aufgabe",
-            Status = Model.Enums.TaskStatusConda.ToDo,
-            Priority = Model.Enums.TaskPriority.Mittel,
-            DueDate = DateTime.Now.AddDays(1),
-        };
-
-        BindingContext = new TaskViewModel(mockTask);
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        ViewModel.LoadTaskCommand.Execute(null);
     }
 }

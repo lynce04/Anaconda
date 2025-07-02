@@ -1,8 +1,12 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Conda_AI.Model;
 using Conda_AI.Model.Enums;
+using Conda_AI.Service;
+using Conda_AI.View;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,49 +16,152 @@ namespace Conda_AI.ViewModel
 {
     public partial class TaskViewModel : BaseViewModel
     {
-        public TaskModel CurrentTaskModel { get; }
+        private DatabaseService _databaseService;
+        private int taskId;
 
         [ObservableProperty]
-        public string name;
+        private TaskModel currentTaskModel;
 
-        [ObservableProperty]
-        public DateTime dueDate;
+        public IRelayCommand SaveCommand { get; }
 
-        [ObservableProperty]
-        public TaskStatusConda status;
+        public IRelayCommand LoadTaskCommand { get; }
 
-        [ObservableProperty]
-        public TaskPriority priority;
-
-        [ObservableProperty]
-        public string location;
-
-        [ObservableProperty]
-        public int estimatedEfford;
-
-        [ObservableProperty]
-        public TaskCategory category;
-        
-        public TaskViewModel(TaskModel taskModel)
+        public TaskViewModel(DatabaseService databaseService)
         {
-            CurrentTaskModel = taskModel;
-            Name = taskModel.Name;
-            DueDate = taskModel.DueDate;
-            Status = taskModel.Status;
-            Priority = taskModel.Priority;
-            Location = taskModel.Location;
-            EstimatedEfford = taskModel.EstimatedEffort;
-            Category = taskModel.Category ?? new TaskCategory(); // Ensure Category is not null
+            _databaseService = databaseService;
+
+            SaveCommand = new AsyncRelayCommand(SaveTaskAsync);
+            LoadTaskCommand = new AsyncRelayCommand(LoadTaskAsync);
+
+            CurrentTaskModel = new TaskModel(); 
         }
 
-        public TaskModel ToTaskModel() => new TaskModel
+        public int TaskModel_Id
         {
-            Name = Name,
-            DueDate = DueDate,
-            Location = Location,
-            EstimatedEffort = EstimatedEfford,
-            Priority = Priority,
-            Status = Status
-        };
+            get => taskId;
+            set
+            {
+                if (taskId != value)
+                {
+                    taskId = value;
+                    _ = LoadTaskAsync(); // Async Task laden, wenn ID gesetzt wird
+                }
+            }
+        }
+
+        public string Name
+        {
+            get => CurrentTaskModel.Name;
+            set
+            {
+                if (CurrentTaskModel.Name != value)
+                {
+                    CurrentTaskModel.Name = value;
+                    OnPropertyChanged(nameof(Name));
+                }
+            }
+        }
+
+        public string Description
+        {
+            get => CurrentTaskModel.Description;
+            set
+            {
+                if (CurrentTaskModel.Description != value)
+                {
+                    CurrentTaskModel.Description = value;
+                    OnPropertyChanged(nameof(Description));
+                }
+            }
+        }
+      
+        public TaskStatusConda Status
+        {
+            get => CurrentTaskModel.Status;
+            set
+            {
+                if (CurrentTaskModel.Status != value)
+                {
+                    CurrentTaskModel.Status = value;
+                    OnPropertyChanged(nameof(Status));
+                }
+            }
+        }
+
+        public TaskPriority Priority
+        {
+            get => CurrentTaskModel.Priority;
+            set
+            {
+                if (CurrentTaskModel.Priority != value)
+                {
+                    CurrentTaskModel.Priority = value;
+                    OnPropertyChanged(nameof(Priority));
+                }
+            }
+        }
+
+        public DateTime DueDate
+        {
+            get => CurrentTaskModel.DueDate;
+            set
+            {
+                if (CurrentTaskModel.DueDate != value)
+                {
+                    CurrentTaskModel.DueDate = value;
+                    OnPropertyChanged(nameof(DueDate));
+                }
+            }
+        }
+
+        public string Location
+        {
+            get => CurrentTaskModel.Location;
+            set
+            {
+                if (CurrentTaskModel.Location != value)
+                {
+                    CurrentTaskModel.Location = value;
+                    OnPropertyChanged(nameof(Location));
+                }
+            }
+        }
+
+        public int EstimatedEffort
+        {
+            get => CurrentTaskModel.EstimatedEffort;
+            set
+            {
+                if (CurrentTaskModel.EstimatedEffort != value)
+                {
+                    CurrentTaskModel.EstimatedEffort = value;
+                    OnPropertyChanged(nameof(EstimatedEffort));
+                }
+            }
+        }
+
+        private async Task LoadTaskAsync()
+        {
+            var task = await _databaseService.Tasks.GetByIdAsync(taskId);
+            if (task != null)
+                CurrentTaskModel = task;
+        }
+
+        private async Task SaveTaskAsync()
+        {
+            if (CurrentTaskModel == null)
+                return;
+
+            if (CurrentTaskModel.TaskModel_Id > 0)
+            {
+                await _databaseService.Tasks.UpdateAsync(CurrentTaskModel);
+            } else
+            {
+                await _databaseService.Tasks.CreateAsync(CurrentTaskModel);
+            }
+
+            await Shell.Current.DisplayAlert("Gespeichert", "Änderungen wurden gespeichert.", "OK");
+            await Shell.Current.GoToAsync(".."); 
+        }
     }
 }
