@@ -51,7 +51,8 @@ namespace Conda_AI.Service.ApiService
 
             var content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
 
-            var response = await httpClient.PostAsync(endpoint ?? GetBaseUri(), content);
+            var fullUri = new Uri(new Uri(GetBaseUri()), endpoint ?? "");
+            var response = await httpClient.PostAsync(fullUri, content);
 
             if (!response.IsSuccessStatusCode) //handle the case where an error occurs
             {
