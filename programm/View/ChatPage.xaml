@@ -36,7 +36,7 @@
                 HorizontalTextAlignment="Center"
                 Margin="0,20,0,10"
                 Padding="0"
-                Text="Hallo, [user]" />
+                Text="{Binding WelcomeText}" />
             <Label
                 FontSize="18"
                 HorizontalOptions="Center"

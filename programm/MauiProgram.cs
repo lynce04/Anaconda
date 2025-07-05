@@ -1,29 +1,35 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using CommunityToolkit.Maui;
+using Conda_AI.Database;
+using Conda_AI.Database.Repositories;
+using Conda_AI.Service;
 using Conda_AI.View;
 using Conda_AI.ViewModel;
-using CommunityToolkit.Maui;
+using DotNetEnv;
+using Microsoft.Extensions.Logging;
 using Syncfusion.Maui.Core.Hosting;
 
-namespace Conda_AI
-{
-    public static class MauiProgram
-    {
-        public static MauiApp CreateMauiApp()
-        {
-            var builder = MauiApp.CreateBuilder();
-            builder
-                .UseMauiApp<App>()
-                .ConfigureFonts(fonts =>
-                {
-                    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                    fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-                }).UseMauiCommunityToolkit();
-#if DEBUG
-            builder.Logging.AddDebug();
-#endif
+namespace Conda_AI;
 
-            DotNetEnv.Env.TraversePath().Load();
-            builder.ConfigureSyncfusionCore();
+public static class MauiProgram
+{
+    public static MauiApp CreateMauiApp()
+    {
+        var builder = MauiApp.CreateBuilder();
+        builder
+            .UseMauiApp<App>()
+            .ConfigureFonts(fonts =>
+            {
+                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+            }).UseMauiCommunityToolkit();
+#if DEBUG
+        builder.Logging.AddDebug();
+#endif
+        
+        builder.ConfigureSyncfusionCore();
+
+        // Environment Variables Loading
+            Env.TraversePath().Load();
             
             // ViewModels
             builder.Services.AddSingleton<MainViewModel>();
@@ -45,8 +51,8 @@ namespace Conda_AI
             builder.Services.AddSingleton<Database.Repositories.RemindersRepository>();
             builder.Services.AddSingleton<Database.Repositories.ExternalAccountsRepository>();
             // Services
-            builder.Services.AddSingleton<Service.DatabaseService>();
+            builder.Services.AddSingleton<DatabaseService>();
+            builder.Services.AddSingleton<UserService>();
             return builder.Build();
         }
-    }
 }

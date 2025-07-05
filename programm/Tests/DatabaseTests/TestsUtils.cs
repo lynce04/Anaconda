@@ -4,7 +4,7 @@ namespace Tests.DatabaseTests
 {
     public static class TestsUtils
     {
-        public static string DatabasePath = DatabaseConstants.GetDatabasePath(Environment.CurrentDirectory);
+        public static string DatabasePath = Constants.GetDatabasePath(Environment.CurrentDirectory);
         static DatabaseConnection _connection;
 
         public static DatabaseConnection GetDatabaseConnection()

@@ -17,7 +17,7 @@ namespace Tests.DatabaseTests
             // Get the connection to force the creation of the database file
             var c = dbConnection.Database.GetConnection(); 
 
-            var databasePath = DatabaseConstants.GetDatabasePath(folderPath);
+            var databasePath = Constants.GetDatabasePath(folderPath);
             // Assert: Check if the database file exists
             Assert.True(File.Exists(databasePath));
         }
