@@ -6,10 +6,23 @@ namespace Conda_AI.Service.ApiService
 {
     public class OllamaApi : ApiRequestClient<ApiResponse>
     {
+        private readonly string _customPrompt;// for a flexiber prompt to be set by frank before storing
+
+        public OllamaApi(string customPrompt = null)
+        {
+            _customPrompt = customPrompt;
+        }
         protected override string GetBaseUri() => "https://f2ki-h100-1.f2.htw-berlin.de:11435";
 
-        protected override string GetPrompt(string userInput) =>
-            $"Extract intent, Location and date from this:\n\"{userInput}\"\nReturn JSON";
+        protected override string GetPrompt(string userInput)
+        {
+            if (!string.IsNullOrWhiteSpace(_customPrompt))
+            {
+                return _customPrompt.Replace("{input}", userInput);
+            }
+
+            return $"Extract intent, Location and date from this:\n\"{userInput}\"\nReturn JSON";
+        }
 
         protected override string GetModelName() => "deepseek-r1:8b";
 
@@ -43,7 +56,7 @@ namespace Conda_AI.Service.ApiService
                     message = new ApiMessage
                     {
                         role = "error",
-                        content = $" An Error occured when parsing response: {ex.Message}"
+                        content = $" An error occured when parsing response: {ex.Message}"
                     }
                 };
             }
