@@ -37,9 +37,10 @@ namespace Conda_AI.Service.ApiService
 
             if (options.ExtraOptions.Any() == true)
             {
-                body = options.ExtraOptions.Concat(body.Where(kvp => !options.ExtraOptions.ContainsKey(kvp.Key)))  //filters out all elements of body that are already
+                body = options.ExtraOptions
+                              .Concat(body.Where(kvp => !options.ExtraOptions.ContainsKey(kvp.Key)))  //filters out all elements of body that are already
                                                                                                                    //in extraoptions and concatenates the rest to extraoptions
-                                              .ToDictionary(Kvp => Kvp.Key, kvp => kvp.Value);                          
+                              .ToDictionary(Kvp => Kvp.Key, kvp => kvp.Value);                          
             }
 
             if (!string.IsNullOrWhiteSpace(options?.Apikey)) //check for validity of the key
