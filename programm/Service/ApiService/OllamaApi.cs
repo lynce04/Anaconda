@@ -1,9 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
+using System.Text.Json.Serialization;
 
 namespace Conda_AI.Service.ApiService
 {
@@ -12,31 +9,44 @@ namespace Conda_AI.Service.ApiService
         protected override string GetBaseUri() => "https://f2ki-h100-1.f2.htw-berlin.de:11435";
 
         protected override string GetPrompt(string userInput) =>
-            $"Extract intent,Location and date from this:\n\"{userInput}\"\nReturn Json";
+            $"Extract intent, Location and date from this:\n\"{userInput}\"\nReturn JSON";
+
         protected override string GetModelName() => "deepseek-r1:8b";
+
         protected virtual string GetFormatKeyName() => "format";
 
-        protected override ApiResponse ParseResponse(string rawResult) // deserialises the Response into a custom response syntax
-
+        protected override ApiResponse ParseResponse(string rawResult)
         {
-            var convertedResult = JsonSerializer.Deserialize<OllamaRawResponse>(rawResult);
+            try
+            {
+                var options = new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                };
 
-            if (convertedResult == null)
+                var result = JsonSerializer.Deserialize<ApiResponse>(rawResult, options);
+
+                if (result == null)
+                {
+                    throw new Exception("Deserialized object is null");
+                }
+
+                return result;
+            }
+            catch (Exception ex)
             {
                 return new ApiResponse
                 {
-                    Success = false,
-                    ErrorMessage = " Failed to Deserialize the raw Result"
+                    model = null,
+                    created_at = DateTime.MinValue,
+                    done = false,
+                    message = new ApiMessage
+                    {
+                        role = "error",
+                        content = $" An Error occured when parsing response: {ex.Message}"
+                    }
                 };
             }
-            return new ApiResponse
-            {
-                response = convertedResult.response,
-                Model = convertedResult.Model,
-                CreatedAt = DateTime.TryParse(convertedResult.CreatedAt, out var dateTime) ? dateTime : null,
-                Success = true
-            };
-
         }
     }
 }
