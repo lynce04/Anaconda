@@ -16,20 +16,26 @@
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <Grid
-        ColumnDefinitions="*"
-        Padding="10"
-        RowDefinitions="Auto,*,Auto">
 
-        <!--  Header Banner  -->
-        <VerticalStackLayout
+    <Grid
+        ColumnDefinitions="Auto,*"
+        RowDefinitions="*">
+        <!-- Chat Content -->
+        <Grid
+            Grid.Column="1"
+            ColumnDefinitions="*"
+            Padding="10"
+            RowDefinitions="Auto,*,Auto">
+
+            <!--  Header Banner  -->
+            <VerticalStackLayout
             Grid.Row="0"
             Grid.RowSpan="2"
             HorizontalOptions="Center"
             IsVisible="{Binding IsWelcomeTextVisible}"
             Padding="0"
             VerticalOptions="Center">
-            <Label
+                <Label
                 FontAttributes="Bold"
                 FontSize="32"
                 HorizontalOptions="Center"
@@ -37,52 +43,58 @@
                 Margin="0,20,0,10"
                 Padding="0"
                 Text="{Binding WelcomeText}" />
-            <Label
+                <Label
                 FontSize="18"
                 HorizontalOptions="Center"
                 HorizontalTextAlignment="Center"
                 Margin="0"
                 Text="Wie kann ich dir helfen?" />
-        </VerticalStackLayout>
+            </VerticalStackLayout>
 
-        <!--  Chat area with messages  -->
-        <Grid Grid.Row="1" IsVisible="{Binding isWelcomeTextNotVisible}">
-            <CollectionView ItemsSource="{Binding Messages}" VerticalOptions="FillAndExpand">
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="model:Message">
-                        <Grid Padding="5">
-                            <Border
+            <!--  Chat area with messages  -->
+            <Grid Grid.Row="1" IsVisible="{Binding isWelcomeTextNotVisible}">
+                <CollectionView ItemsSource="{Binding Messages}" VerticalOptions="FillAndExpand">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="model:Message">
+                            <Grid Padding="5">
+                                <Border
                                 Background="{Binding Author, Converter={StaticResource MessageBackgroundConverter}}"
                                 HorizontalOptions="{Binding Author, Converter={StaticResource MessageAlignmentConverter}}"
                                 Margin="0,2"
                                 Padding="10"
                                 Stroke="Transparent"
                                 StrokeShape="RoundRectangle 10">
-                                <Label
+                                    <Label
                                     MaximumWidthRequest="300"
                                     Text="{Binding Content}"
                                     TextColor="{Binding Author, Converter={StaticResource MessageTextColorConverter}}" />
-                            </Border>
-                        </Grid>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
-        </Grid>
+                                </Border>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+                <ActivityIndicator 
+                IsVisible="{Binding IsBusy}"
+                IsRunning="{Binding IsBusy}"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
 
-        <!--  Input bar  -->
-        <StackLayout
+            </Grid>
+
+            <!--  Input bar  -->
+            <StackLayout
             Grid.Row="2"
             Orientation="Horizontal"
             Padding="10"
             Spacing="5"
             VerticalOptions="End">
-            <Entry
+                <Entry
                 HorizontalOptions="FillAndExpand"
                 Placeholder="Schreibe etwas..."
                 Text="{Binding CurrentMessage, Mode=TwoWay}" />
 
-            <Border Padding="0" Style="{StaticResource CardBorderStyle}">
-                <Button
+                <Border Padding="0" Style="{StaticResource CardBorderStyle}">
+                    <Button
                     Background="Transparent"
                     BackgroundColor="#007bff"
                     Command="{Binding SendMessageCommand}"
@@ -91,7 +103,8 @@
                     HorizontalOptions="End"
                     ImageSource="paper_plane.png"
                     TextColor="White" />
-            </Border>
-        </StackLayout>
+                </Border>
+            </StackLayout>
+        </Grid>
     </Grid>
 </ContentPage>

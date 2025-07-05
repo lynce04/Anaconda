@@ -23,6 +23,13 @@ namespace Conda_AI.Model
         public DateTime DueDate { get; set; }
         public string Location { get; set; }
         public int EstimatedEffort { get; set; }
+        
+        // Name in lower case letters for search
+        public string NormalizedName { get; set; }
+
+        // Description in lower case letters for search
+        public string NormalizedDescription { get; set; }
+        
         private TaskCategory? _category;
 
         [Ignore]
