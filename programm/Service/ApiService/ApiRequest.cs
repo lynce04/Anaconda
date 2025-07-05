@@ -53,11 +53,10 @@ namespace Conda_AI.Service.ApiService
 
             var fullUri = new Uri(new Uri(GetBaseUri()), endpoint ?? "");
             var response = await httpClient.PostAsync(fullUri, content);
-
-            if (!response.IsSuccessStatusCode) //handle the case where an error occurs
+            if (!response.IsSuccessStatusCode)
             {
-                var falseContent = await response.Content.ReadAsStringAsync();
-                throw new Exception($"Request failed with status code {response.StatusCode}");
+                var errorContent = await response.Content.ReadAsStringAsync();
+                throw new Exception($"Request failed with status code {response.StatusCode}. Response: {errorContent}");
             }
 
             var rawResult = await response.Content.ReadAsStringAsync(); // undeserialised content of the response
