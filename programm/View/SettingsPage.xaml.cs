@@ -1,9 +1,9 @@
 namespace Conda_AI.View;
 
-	public partial class SettingsPage : ContentPage
+public partial class SettingsPage : ContentPage
+{
+	public SettingsPage()
 	{
-		public SettingsPage()
-        {
-			InitializeComponent();
-		}
+		InitializeComponent();
 	}
+}

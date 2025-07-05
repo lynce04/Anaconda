@@ -1,74 +1,160 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8"?>
+
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:model="clr-namespace:Conda_AI.Model"
-             xmlns:viewModel="clr-namespace:Conda_AI.ViewModel"
              x:Class="Conda_AI.View.MainPage"
              Title="{Binding Title}">
 
+    <ScrollView Padding="10">
+        <Grid RowSpacing="20" Padding="0" ColumnDefinitions="*,*,*"
+              RowDefinitions="auto, auto, auto">
 
-    <Grid ColumnDefinitions="*,*,*"
-          RowDefinitions="auto, auto, *">
-        
-        <!--Header Banner-->
-        <VerticalStackLayout Grid.ColumnSpan="3"
-                             Grid.Row="0"
-                             Padding="10">
-            <Label
-                Text="Hallo, [user]"
-                FontSize="32"
-                HorizontalOptions="Fill"
-                Margin="10,20,0,10"/>
-            <Label 
-                Text="Was möchtest du erledigen?"
-                FontSize="18"
-                HorizontalOptions="Fill"
-                Margin="10,0,0,0"/>
-        </VerticalStackLayout>
-        
-        <!--The three Buttons-->
-        <HorizontalStackLayout Grid.ColumnSpan="3"
-                               Grid.Row="1"
-                               Margin="20,20,0,0"
-                               HorizontalOptions="Center">
-            <Border Grid.Column="0"
-                    Style="{StaticResource CardBorderStyle}">
-                <Button BackgroundColor="Transparent"
-                        Text="Neue Aufgabe"
-                        TextColor="Black"
-                        HeightRequest="100"
-                        WidthRequest="80"/>
-            </Border>
-
-            <Border Grid.Column="1"
-                    Style="{StaticResource CardBorderStyle}">
-                <Button BackgroundColor="Transparent"
-                        Text="Termin machen"
-                        TextColor="Black"
-                        HeightRequest="100"
-                        WidthRequest="80"/>
-            </Border>
-
-            <Border Grid.Column="2"
-                    Style="{StaticResource CardBorderStyle}">
-                <Button BackgroundColor="Transparent"
-                        Text="Einkaufsliste?"
-                        TextColor="Black"
-                        HeightRequest="100"
-                        WidthRequest="80"/>
-            </Border>
-        </HorizontalStackLayout>
-
-        <Border Grid.Row="2"
-                Grid.ColumnSpan="3"
-                HeightRequest="300"
-                Margin="30,0"
-                Style="{StaticResource ToolCard}"
-                BackgroundColor="{StaticResource AccentColor}">
-            <VerticalStackLayout>
-                <Label Text="Offene To-Do´s:" FontSize="30"/>
+            <!--Header Banner-->
+            <VerticalStackLayout Grid.ColumnSpan="3"
+                                 Grid.Row="0"
+                                 Padding="0">
+                <Label
+                    Padding="0"
+                    Text="Hallo, [user]"
+                    FontSize="32"
+                    HorizontalOptions="Fill"
+                    Margin="10,20,0,10" />
+                <Label
+                    Text="Was möchtest du erledigen?"
+                    FontSize="18"
+                    HorizontalOptions="Fill"
+                    Margin="10,0,0,0" />
             </VerticalStackLayout>
-        </Border>
-    </Grid>
+
+            <!-- The three Buttons -->
+            <Grid Grid.ColumnSpan="3"
+                  Grid.Row="1"
+                  Padding="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Padding="0, 10" Style="{StaticResource CardBorderStyle}"
+                        Grid.Column="0">
+                    <StackLayout Orientation="Vertical"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center"
+                                 Spacing="10">
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer />
+                        </StackLayout.GestureRecognizers>
+                        <Image Source="plus.png"
+                               HeightRequest="30"
+                               WidthRequest="30"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+
+                        <Label Text="Neue Aufgabe"
+                               FontSize="12"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               HorizontalTextAlignment="Center"
+                               TextColor="Black"
+                               LineBreakMode="WordWrap" />
+                    </StackLayout>
+                    <!-- <Button ImageSource="calendar.svg" FontSize="12" BackgroundColor="Transparent"   -->
+                    <!--         Text="Neue Aufgabe"   -->
+                    <!--         TextColor="Black"   -->
+                    <!--         HeightRequest="100"   -->
+                    <!--         LineBreakMode="WordWrap" /> -->
+                </Border>
+
+                <Border Padding="0, 10" Style="{StaticResource CardBorderStyle}"
+                        Grid.Column="1">
+                    <StackLayout Orientation="Vertical"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center"
+                                 Spacing="10">
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer />
+                        </StackLayout.GestureRecognizers>
+                        <Image Source="calendar.png"
+                               HeightRequest="30"
+                               WidthRequest="30"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+
+                        <Label Text="Kalendar öffnen"
+                               FontSize="12"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               HorizontalTextAlignment="Center"
+                               TextColor="Black"
+                               LineBreakMode="WordWrap" />
+                    </StackLayout>
+                </Border>
+
+                <Border Padding="0, 10" Style="{StaticResource CardBorderStyle}"
+                        Grid.Column="2">
+                    <StackLayout
+                        HeightRequest="85"
+                        Orientation="Vertical"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Spacing="10">
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer />
+                        </StackLayout.GestureRecognizers>
+                        <Image Source="bullet_list.png"
+                               HeightRequest="30"
+                               WidthRequest="30"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+
+                        <Label Text="Einkaufsliste ansehen"
+                               FontSize="12"
+                               HorizontalOptions="Center" 
+                               VerticalOptions="Center"
+                               HorizontalTextAlignment="Center"
+                               TextColor="Black"
+                               LineBreakMode="WordWrap" />
+                    </StackLayout>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="2"
+                    Grid.ColumnSpan="3"
+                    HeightRequest="300"
+                    Style="{StaticResource ToolCard}"
+                    BackgroundColor="{StaticResource AccentColor}">
+                <VerticalStackLayout>
+
+                    <Label HorizontalOptions="Fill"
+                           Text="Offene To-Do's:"
+                           FontSize="25"
+                           Margin="0,0,0,10" />
+
+                    <ListView ItemsSource="{Binding Todos}"
+                              HasUnevenRows="True"
+                              SeparatorVisibility="Default">
+
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <ViewCell>
+                                    <HorizontalStackLayout Padding="10,10" Spacing="10">
+                                        <Label Text="•"
+                                               FontSize="20"
+                                               TextColor="Black"
+                                               VerticalOptions="Center" />
+                                        <Label Text="{Binding .}"
+                                               FontSize="16"
+                                               TextColor="Black"
+                                               VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </ViewCell>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
 
 </ContentPage>

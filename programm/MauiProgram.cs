@@ -1,6 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
 using Conda_AI.View;
 using Conda_AI.ViewModel;
+using CommunityToolkit.Maui;
+using Syncfusion.Maui.Core.Hosting;
 
 namespace Conda_AI
 {
@@ -15,15 +17,35 @@ namespace Conda_AI
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-                });
-
+                }).UseMauiCommunityToolkit();
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
+
+            DotNetEnv.Env.TraversePath().Load();
+            builder.ConfigureSyncfusionCore();
+            
+            // ViewModels
             builder.Services.AddSingleton<MainViewModel>();
-
-            builder.Services.AddSingleton<MainPage>();
-
+            builder.Services.AddSingleton<ChatViewModel>();
+            builder.Services.AddSingleton<CalendarViewModel>();
+            builder.Services.AddSingleton<TaskListViewModel>();
+            builder.Services.AddTransient<TaskViewModel>();
+            // Views
+            builder.Services.AddTransient<MainPage>();
+            builder.Services.AddTransient<ChatPage>();
+            builder.Services.AddTransient<CalendarPage>();
+            builder.Services.AddTransient<TasksListsPage>();
+            builder.Services.AddTransient<TaskModelPage>();
+            // Database 
+            builder.Services.AddSingleton<Database.DatabaseConnection>();
+            builder.Services.AddSingleton<Database.Repositories.TasksRepository>();
+            builder.Services.AddSingleton<Database.Repositories.CategoriesRepository>();
+            builder.Services.AddSingleton<Database.Repositories.MessagesRepository>();
+            builder.Services.AddSingleton<Database.Repositories.RemindersRepository>();
+            builder.Services.AddSingleton<Database.Repositories.ExternalAccountsRepository>();
+            // Services
+            builder.Services.AddSingleton<Service.DatabaseService>();
             return builder.Build();
         }
     }

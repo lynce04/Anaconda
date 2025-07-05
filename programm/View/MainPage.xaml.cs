@@ -2,11 +2,14 @@
 
 namespace Conda_AI.View;
 
-public partial class MainPage : ContentPage
+public partial class MainPage
 {
     public MainPage(MainViewModel viewModel)
     {
         InitializeComponent();
         BindingContext = viewModel;
     }
+
+    
+
 }
