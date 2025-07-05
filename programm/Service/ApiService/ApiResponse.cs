@@ -9,7 +9,7 @@ namespace Conda_AI.Service.ApiService
     public class ApiResponse
     {
            
-       public string? Model { get; set; }
+       public string? model { get; set; }
         public DateTime created_at { get; set; }
         
         public ApiMessage message { get; set; }
