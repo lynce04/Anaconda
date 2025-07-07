@@ -13,7 +13,7 @@ namespace Conda_AI.ViewModel
         private bool notificationsEnabled;
         private bool isDarkMode;
 
-    
+        // The AI model name is fixed for the app
         public string ModelName => "llama3";
 
       
