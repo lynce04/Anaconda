@@ -16,13 +16,13 @@ namespace Conda_AI.ViewModel
         // The AI model name is fixed for the app
         public string ModelName => "llama3";
 
-      
+        //available languages 
         public ObservableCollection<string> Languages { get; } = new()
         {
             "Deutsch", "Englisch"
         };
 
-      
+        //binding of the selected language
         public string SelectedLanguage
         {
             get => selectedLanguage;
@@ -37,7 +37,7 @@ namespace Conda_AI.ViewModel
             }
         }
 
-        
+        //binding of the notification toggle although...
         public bool NotificationsEnabled
         {
             get => notificationsEnabled;
@@ -53,7 +53,7 @@ namespace Conda_AI.ViewModel
         }
 
 
-
+        //binding of the Dark mode toggle
         public bool IsDarkMode
         {
             get => isDarkMode;
@@ -72,14 +72,14 @@ namespace Conda_AI.ViewModel
 
 
 
-
+        //this how all the properties are cleared
         public ICommand ClearCacheCommand => new Command(() =>
         {
             Preferences.Clear();
             Application.Current.MainPage.DisplayAlert("Info", "Cache geleert", "OK");
         });
 
-      
+      // command that resets props to default
         public ICommand ResetAppCommand => new Command(() =>
         {
             Preferences.Clear();
@@ -89,7 +89,7 @@ namespace Conda_AI.ViewModel
             Application.Current.MainPage.DisplayAlert("Info", "App zurückgesetzt", "OK");
         });
 
-       
+       //preferences storage by initialisation
         public SettingsViewModel()
         {
             SelectedLanguage = Preferences.Get("Language", "Deutsch");
