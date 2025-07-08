@@ -54,10 +54,25 @@ namespace Conda_AI.ViewModel
 
 
 
-    
-      
+        public bool IsDarkMode
+        {
+            get => isDarkMode;
+            set
+            {
+                if (isDarkMode != value)
+                {
+                    isDarkMode = value;
+                    Preferences.Set("IsDarkMode", value);
+                    // Apply theme change immediately
+                    App.Current.UserAppTheme = value ? AppTheme.Dark : AppTheme.Light;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
-      
+
+
+
         public ICommand ClearCacheCommand => new Command(() =>
         {
             Preferences.Clear();
