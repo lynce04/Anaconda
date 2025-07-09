@@ -9,87 +9,141 @@ using Conda_AI.Model;
 using System.Windows.Input;
 using Conda_AI.Model.Enums;
 using System.ComponentModel;
+using System.Text.Json;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Conda_AI.AIAPI.Ollama;
 
-namespace Conda_AI.ViewModel
+namespace Conda_AI.ViewModel;
+
+public partial class ChatViewModel : BaseViewModel
 {
-    public partial class ChatViewModel : BaseViewModel
+    private string _currentMessage;
+    public string WelcomeText { get; set; }
+
+    private readonly ChatService _chatService;
+    private readonly DatabaseService _databaseService;
+
+    public ChatViewModel(UserService userService, ChatService chatService, DatabaseService databaseService)
     {
-        private TaskService _taskService;
-        private ChatService _chatService;
-        private AiApiService _aiService;
-        private string _currentMessage;
-        public string WelcomeText { get; set; }
-
-        public ChatViewModel(UserService userService)
-        {
-            WelcomeText = $"Hallo {userService.GetUser().Name}";
-        }
-
-        public string CurrentMessage
-        {
-            get => _currentMessage;
-            set
-            {
-                if (_currentMessage != value)
-                {
-                    _currentMessage = value;
-                    OnPropertyChanged(nameof(CurrentMessage));
-                }
-            }
-        }
+        WelcomeText = $"Hallo {userService.GetUser()?.Name}";
+        _chatService = chatService;
+        _databaseService = databaseService;
         
-        [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(isWelcomeTextNotVisible))]
-        private bool _isWelcomeTextVisible = true;
-
-        public bool isWelcomeTextNotVisible => !IsWelcomeTextVisible;
-
-        public ObservableCollection<Message> Messages { get; set; } =
-        [
-            new() { Content = "Hello, how can I assist you today?", Author = MessageAuthor.AI },
-            new() { Content = "I need help with my project.", Author = MessageAuthor.User },
-            new() { Content = "Sure, what specific help do you need?", Author = MessageAuthor.AI },
-            new() { Content = "I am having trouble with the implementation.", Author = MessageAuthor.User },
-            new() { Content = "Let's break it down step by step.", Author = MessageAuthor.AI },
-            new() { Content = "That sounds good, where should I start?", Author = MessageAuthor.User },
-        ];
-
-        public ICommand SendMessageCommand => new Command<string>(async (content) => 
+        LoadMessagesAsync();
+        
+        _chatService.OnMessageReceived += async (_, message) =>
         {
-            IsWelcomeTextVisible = false;
-            
-            if (string.IsNullOrWhiteSpace(content))
-                return;
-
-            // Add user message
-            var userMessage = new Message
+            var aiMessage = new Message
             {
-                Content = content,
-                Author = MessageAuthor.User
-            };
-            Messages.Add(userMessage);
-
-            // Clear the input field
-            CurrentMessage = string.Empty;
-
-            // Simulate AI response (replace with actual API call later)
-            await Task.Delay(1000); // Simulate processing time
-
-            var aiResponse = new Message
-            {
-                Content = "This is a simulated AI response to: " + content,
+                Content = message,
                 Author = MessageAuthor.AI
             };
-            Messages.Add(aiResponse);
-        });
+            aiMessage.MessageId = await databaseService.Messages.CreateAsync(aiMessage);
+            Messages.Add(aiMessage);
+            IsBusy = false;
+        };
 
-        private async Task ProcessAiResponse(string userInput)
+        _chatService.OnTaskCreated += async (_, task) =>
         {
-            // TODO: Implement actual AI API call
-            // For now, just a placeholder
-            await Task.Delay(500);
-            return;
+            IsBusy = true;
+            await Task.Delay(1000);
+            await Shell.Current.GoToAsync($"taskmodelpage?taskId={task.TaskModel_Id}");
+            IsBusy = false;       
+        };
+
+        _chatService.OnTaskUpdated += async (_, task) =>
+        {
+            IsBusy = true;
+            await Task.Delay(1000);
+            await Shell.Current.GoToAsync($"taskmodelpage?taskId={task.TaskModel_Id}");
+            IsBusy = false;
+        };
+    }
+    
+    private async void LoadMessagesAsync()
+    {
+        IsBusy = true;
+        try
+        {
+            var savedMessages = await _databaseService.Messages.GetAllAsync();
+            foreach (var message in savedMessages)
+            {
+                Messages.Add(message);
+            }
         }
+        catch (Exception ex)
+        {
+            // Handle any potential errors loading messages
+            System.Diagnostics.Debug.WriteLine($"Error loading messages: {ex.Message}");
+        }
+        finally
+        {
+            IsBusy = false;       
+        }
+    }
+
+
+    public string CurrentMessage
+    {
+        get => _currentMessage;
+        set
+        {
+            if (_currentMessage != value)
+            {
+                _currentMessage = value;
+                OnPropertyChanged(nameof(CurrentMessage));
+            }
+        }
+    }
+
+    [ObservableProperty] [NotifyPropertyChangedFor(nameof(isWelcomeTextNotVisible))]
+    private bool _isWelcomeTextVisible = true;
+
+    public bool isWelcomeTextNotVisible => !IsWelcomeTextVisible;
+
+    private ObservableCollection<Message> _messages = new();
+
+    public ObservableCollection<Message> Messages
+    {
+        get => _messages;
+        set
+        {
+            _messages = value;
+            OnPropertyChanged(nameof(Messages));
+        }
+    }
+
+    public ICommand SendMessageCommand => new Command<string>(async (content) =>
+    {
+        IsWelcomeTextVisible = false;
+
+        if (string.IsNullOrWhiteSpace(content))
+            return;
+
+        // Add user message
+        var userMessage = new Message
+        {
+            Content = content,
+            Author = MessageAuthor.User
+        };
+        
+        userMessage.MessageId = await _databaseService.Messages.CreateAsync(userMessage);
+        Messages.Add(userMessage);
+
+        // Clear the input field
+        CurrentMessage = string.Empty;
+        await ProcessAiResponse();
+    });
+
+    private async Task ProcessAiResponse()
+    {
+        IsBusy = true;
+
+        await _chatService.GetAiResponse(Messages.Select(m => new OllamaApiMessage
+            {
+                Role = m.Author == MessageAuthor.User ? "user" : "assistant",
+                Content = m.Content
+            }).ToList()
+        );
     }
 }

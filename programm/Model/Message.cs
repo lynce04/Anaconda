@@ -17,5 +17,8 @@ namespace Conda_AI.Model
         public string Content { get; set; }
         [NotNull]
         public MessageAuthor Author { get; set; }
+        
+        [NotNull]
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
     }
 }

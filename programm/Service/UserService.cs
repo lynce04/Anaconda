@@ -6,9 +6,10 @@ namespace Conda_AI.Service;
 
 public class UserService
 {
-    public User GetUser()
+    public User? GetUser()
     {
         var filePath = Constants.GetUserFilePath();
+        if (!File.Exists(filePath)) return null;
         var json = File.ReadAllText(filePath);
         return JsonConvert.DeserializeObject<User>(json);
     }
