@@ -9,10 +9,21 @@ public class MainViewModel : BaseViewModel
     public SettingsViewModel SettingsVM;
     public TaskListViewModel TaskListVM;
 
+    private string _username;
+    public string Username
+    {
+        get => _username;
+        set
+        {
+            _username = value;
+            OnPropertyChanged(nameof(WelcomeTitle));
+        }
+    }
+
     public MainViewModel(UserService userService)
     {
         Title = "Conda Assistant";
-        WelcomeTitle = $"Hallo ${userService.GetUser().Name}";
+        WelcomeTitle = $"Hallo {Username ?? userService.GetUser()?.Name}";
         CalendarVM = new CalendarViewModel();
     }
 

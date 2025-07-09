@@ -13,4 +13,7 @@ public class OllamaApiMessageContent
     
     [JsonProperty("task")]
     public TaskModel? Task { get; set; }
+    
+    [JsonProperty("update")]
+    public UpdatePayload Update { get; set; }
 }

@@ -37,6 +37,6 @@ public partial class OnBoardingPage : ContentPage
             return;
         }
 
-        await Shell.Current.GoToAsync($"///{nameof(MainPage)}");
+        await Shell.Current.GoToAsync($"///{nameof(MainPage)}?username={userName}");
     }
 }

@@ -21,22 +21,67 @@ public partial class ChatViewModel : BaseViewModel
     public string WelcomeText { get; set; }
 
     private readonly ChatService _chatService;
+    private readonly DatabaseService _databaseService;
 
-    public ChatViewModel(UserService userService, ChatService chatService)
+    public ChatViewModel(UserService userService, ChatService chatService, DatabaseService databaseService)
     {
-        WelcomeText = $"Hallo {userService.GetUser().Name}";
+        WelcomeText = $"Hallo {userService.GetUser()?.Name}";
         _chatService = chatService;
-        _chatService.OnMessageReceived += (_, message) =>
+        _databaseService = databaseService;
+        
+        LoadMessagesAsync();
+        
+        _chatService.OnMessageReceived += async (_, message) =>
         {
             var aiMessage = new Message
             {
                 Content = message,
                 Author = MessageAuthor.AI
             };
+            aiMessage.MessageId = await databaseService.Messages.CreateAsync(aiMessage);
             Messages.Add(aiMessage);
             IsBusy = false;
         };
+
+        _chatService.OnTaskCreated += async (_, task) =>
+        {
+            IsBusy = true;
+            await Task.Delay(1000);
+            await Shell.Current.GoToAsync($"taskmodelpage?taskId={task.TaskModel_Id}");
+            IsBusy = false;       
+        };
+
+        _chatService.OnTaskUpdated += async (_, task) =>
+        {
+            IsBusy = true;
+            await Task.Delay(1000);
+            await Shell.Current.GoToAsync($"taskmodelpage?taskId={task.TaskModel_Id}");
+            IsBusy = false;
+        };
     }
+    
+    private async void LoadMessagesAsync()
+    {
+        IsBusy = true;
+        try
+        {
+            var savedMessages = await _databaseService.Messages.GetAllAsync();
+            foreach (var message in savedMessages)
+            {
+                Messages.Add(message);
+            }
+        }
+        catch (Exception ex)
+        {
+            // Handle any potential errors loading messages
+            System.Diagnostics.Debug.WriteLine($"Error loading messages: {ex.Message}");
+        }
+        finally
+        {
+            IsBusy = false;       
+        }
+    }
+
 
     public string CurrentMessage
     {
@@ -81,6 +126,8 @@ public partial class ChatViewModel : BaseViewModel
             Content = content,
             Author = MessageAuthor.User
         };
+        
+        userMessage.MessageId = await _databaseService.Messages.CreateAsync(userMessage);
         Messages.Add(userMessage);
 
         // Clear the input field

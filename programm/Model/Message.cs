@@ -19,6 +19,6 @@ namespace Conda_AI.Model
         public MessageAuthor Author { get; set; }
         
         [NotNull]
-        public DateTime CreatedAt { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
     }
 }
