@@ -10,5 +10,15 @@ public partial class TasksListsPage : ContentPage
 		InitializeComponent();
 		BindingContext = viewModel;
     }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (BindingContext is TaskListViewModel vm)
+        {
+            vm.RefreshTasksCommand.Execute(null);
+        }
+    }
 }
 
