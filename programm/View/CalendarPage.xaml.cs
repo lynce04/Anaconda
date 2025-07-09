@@ -13,8 +13,13 @@ public partial class CalendarPage : ContentPage
 		BindingContext = viewModel;
 	}
 
-    private async void OnSchedulerTapped(object sender, SchedulerTappedEventArgs e)
+    protected override async void OnAppearing()
     {
-        
+        base.OnAppearing();
+
+        if (BindingContext is CalendarViewModel vm)
+        {
+            vm.RefreshCalendarCommand.Execute(null);
+        }
     }
 }

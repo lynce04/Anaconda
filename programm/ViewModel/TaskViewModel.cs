@@ -4,6 +4,7 @@ using Conda_AI.Model;
 using Conda_AI.Model.Enums;
 using Conda_AI.Service;
 using Conda_AI.View;
+using Microsoft.Extensions.Logging.Abstractions;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -23,6 +24,7 @@ namespace Conda_AI.ViewModel
         private TaskModel currentTaskModel;
 
         public IRelayCommand SaveCommand { get; }
+        public IRelayCommand DeleteCommand { get; } 
 
         public IRelayCommand LoadTaskCommand { get; }
 
@@ -32,6 +34,7 @@ namespace Conda_AI.ViewModel
 
             SaveCommand = new AsyncRelayCommand(SaveTaskAsync);
             LoadTaskCommand = new AsyncRelayCommand(LoadTaskAsync);
+            DeleteCommand = new AsyncRelayCommand(DeleteTaskAsync);
 
             CurrentTaskModel = new TaskModel(); 
         }
@@ -161,6 +164,24 @@ namespace Conda_AI.ViewModel
             }
 
             await Shell.Current.DisplayAlert("Gespeichert", "Änderungen wurden gespeichert.", "OK");
+            await Shell.Current.GoToAsync(".."); 
+        }
+
+        private async Task DeleteTaskAsync()
+        {
+            if (CurrentTaskModel == null)
+            {
+                return;
+            }
+
+            var confirm = await Shell.Current.DisplayAlert("Löschen", "Möchten Sie diese Aufgabe wirklich löschen?", "Ja", "Nein");
+
+            if (confirm)
+            {
+                await _databaseService.Tasks.DeleteAsync(CurrentTaskModel);
+            }
+
+            await Shell.Current.DisplayAlert("Gelöscht", "Aufgabe wurde gelöscht.", "OK");
             await Shell.Current.GoToAsync(".."); 
         }
     }

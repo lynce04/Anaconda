@@ -59,7 +59,7 @@
                               VerticalOptions="Center"
                               HorizontalOptions="Start"
                               Grid.RowSpan="2"
-                              Grid.Column="1"/>
+                              Grid.Column="0"/>
                                 <Label Text="{Binding Name}"  
                                FontSize="18"  
                                Grid.Row="0"  
@@ -70,15 +70,14 @@
                                 <Label Text="{Binding Priority}"  
                                FontSize="10"  
                                Grid.Row="0"  
-                               Grid.Column="3"  
+                               Grid.Column="2"  
                                VerticalOptions="Center"  
                                HorizontalOptions="Center"/>
 
-                                <Grid Grid.Row="1"
-                              Grid.Column="2"
-                              Grid.ColumnSpan="2"  
-                              ColumnDefinitions="*,Auto"  
-                              Margin="0,5,0,0">
+                                <Grid   Grid.Row="1"
+                                        Grid.Column="3"
+                                        ColumnDefinitions="*,Auto"  
+                                        Margin="0,5,0,0">
                                     <VerticalStackLayout Grid.Column="0"   
                                                  Spacing="2"  
                                                  HorizontalOptions="Start">

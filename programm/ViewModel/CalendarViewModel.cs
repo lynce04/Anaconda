@@ -9,52 +9,35 @@ using System.Collections.ObjectModel;
 using System.Security.Cryptography.X509Certificates;
 using System.Windows.Input;
 using Conda_AI.View;
+using Conda_AI.Service;
 
 public partial class CalendarViewModel : BaseViewModel
 {
+    private DatabaseService _databaseService;
     private List<TaskModel> taskModels = new List<TaskModel>();
     public ObservableCollection<SchedulerAppointment> CalendarEntries { get; set; }
-    public CalendarViewModel()
+
+    public IRelayCommand RefreshCalendarCommand { get; }
+    public CalendarViewModel(DatabaseService dbService)
     {
         this.Title = "Kalendar";
         this.CalendarEntries = new ObservableCollection<SchedulerAppointment>();
-        LoadMockAppointments();
+        this._databaseService = dbService;
+        this.RefreshCalendarCommand = new AsyncRelayCommand(RefreshCalendarAsync);
+
+        _ = RefreshCalendarAsync();
     }
-    private List<TaskModel> GetMockTasks()
+    private async Task GetTasks()
     {
-        return new List<TaskModel>
-    {
-        new TaskModel
-        {
-            Name = "Mathe lernen",
-            DueDate = DateTime.Now.AddDays(1).AddHours(10),
-            Location = "Zuhause",
-            EstimatedEffort = 2  
-        },
-        new TaskModel
-        {
-            Name = "Projektbesprechung",
-            DueDate = DateTime.Now.AddDays(2).AddHours(14),
-            Location = "HTW Gebäude A",
-            EstimatedEffort = 1
-        },
-        new TaskModel
-        {
-            Name = "Mental gehen",
-            DueDate = DateTime.Now.AddDays(3).AddHours(14),
-            Location = "Die Kluft",
-            EstimatedEffort = 1
-        }
-    };
+        var allTasks = await _databaseService.Tasks.GetAllAsync();
+        taskModels = allTasks.ToList();
     }
 
     private void LoadMockAppointments()
     {
         CalendarEntries.Clear();
 
-        var tasks = GetMockTasks();
-
-        foreach (var task in tasks)
+        foreach (var task in taskModels)
         {
             CalendarEntries.Add(new SchedulerAppointment
             {
@@ -73,6 +56,12 @@ public partial class CalendarViewModel : BaseViewModel
                 Id = task
             });
         }
+    }
+
+    private async Task RefreshCalendarAsync()
+    {
+        await GetTasks();
+        LoadMockAppointments();
     }
 
     public ICommand OpenTaskPageCommand => new Command<TaskModel>(async (task) =>

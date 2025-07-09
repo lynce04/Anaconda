@@ -1,7 +1,8 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:model="clr-namespace:Conda_AI.Model.Enums"
-             x:Class="Conda_AI.View.TaskModelPage">
+             x:Class="Conda_AI.View.TaskModelPage"
+             x:Name="TaskPage">
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="16">
@@ -31,8 +32,14 @@
                 </Picker.ItemsSource>
             </Picker>
 
-            <Button Text="Speichern"
-                    Command="{Binding SaveCommand}"/>
+            <HorizontalStackLayout Margin="20">
+                <Button Text="Speichern"
+                        Command="{Binding SaveCommand}"
+                        Margin="20"/>
+                <Button Text="Löschen"
+                        Margin="20"
+                        Command="{Binding DeleteCommand}"/>
+            </HorizontalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
