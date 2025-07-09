@@ -20,11 +20,11 @@ public class MainViewModel : BaseViewModel
         }
     }
 
-    public MainViewModel(UserService userService)
+    public MainViewModel(UserService userService, CalendarViewModel calendarVM)
     {
         Title = "Conda Assistant";
         WelcomeTitle = $"Hallo {Username ?? userService.GetUser()?.Name}";
-        CalendarVM = new CalendarViewModel();
+        CalendarVM = calendarVM;
     }
 
     public string WelcomeTitle { get; set; }
