@@ -42,7 +42,7 @@
                 ItemsSource="{Binding FilteredTasks}" 
                 VerticalOptions="Fill"  
                 HorizontalOptions="Fill">
-                <!--Tasks nach Tests in TaskModel umwandeln-->
+                <!--Tasks nach Tests in TaskModel umwandeln muss-->
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
