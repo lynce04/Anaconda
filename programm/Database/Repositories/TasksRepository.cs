@@ -27,7 +27,7 @@ namespace Conda_AI.Database.Repositories
             var category = task.Category_Id > 0 ? 
                 await categoryRepository.GetByIdAsync(task.Category_Id) : null;
             
-            if (category != null) task.Category = category;
+            //if (category != null) task.Category = category;
             return task;
         }
     }
