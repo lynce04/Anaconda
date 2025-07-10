@@ -8,6 +8,7 @@ namespace Conda_AI.Model.Enums
 {
     public enum TaskCategoryEnum
     {
+        Alle,
         Privat,
         Arbeit,
         Freunde,

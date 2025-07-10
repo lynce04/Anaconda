@@ -11,7 +11,6 @@ namespace Conda_AI.ViewModel
     public partial class TaskListViewModel : ObservableObject
     {
         private DatabaseService _databaseService;
-        private readonly CategoryService _categoryService;
         
         private List<TaskModel> taskModels = new List<TaskModel>();
         public ObservableCollection<TaskModel> Tasks { get; } = [];
@@ -27,6 +26,8 @@ namespace Conda_AI.ViewModel
 
         [ObservableProperty] 
         private ObservableCollection<TaskModel> _filteredTasks = new();
+        public ObservableCollection<TaskCategoryEnum> Categories { get; } =
+            new ObservableCollection<TaskCategoryEnum>(Enum.GetValues(typeof(TaskCategoryEnum)).Cast<TaskCategoryEnum>());
 
         [ObservableProperty] 
         private bool _isRefreshing;      
@@ -37,10 +38,9 @@ namespace Conda_AI.ViewModel
         public IRelayCommand AddTaskCommand { get; }
 
 
-        public TaskListViewModel(DatabaseService databaseService, CategoryService categoryService)
+        public TaskListViewModel(DatabaseService databaseService)
         {
             _databaseService = databaseService;
-            _categoryService = categoryService;
 
             // Kategorien laden (asynchron)  
             _ = InitializeAsync();
@@ -57,19 +57,12 @@ namespace Conda_AI.ViewModel
 
         public async Task InitializeAsync()
         {
-            await LoadCategoryAsync();
             await LoadTasksAsync();
 
-            _selectedCategory = Category.FirstOrDefault(c => c.Name == "Alle");         //UMSCHREIBEN
             _selectedAttribute = Attribute.FirstOrDefault() ?? "Name";
             UpdateFilteredTasks();
         }
 
-
-        partial void OnSelectedCategoryChanged(TaskCategory value)        //fehler bei OnSelectedCategoryChanged
-        {
-            UpdateFilteredTasks();
-        }
 
         partial void OnSelectedAttributeChanged(string value)
         {
@@ -82,9 +75,8 @@ namespace Conda_AI.ViewModel
         private void UpdateFilteredTasks()
         {
             var filtered = Tasks.Where(t =>
-                SelectedCategory == null ||
-                SelectedCategory.Name == "Alle" ||
-                (t.Category != null && t.Category.Name == SelectedCategory.Name) || t.Status != TaskStatusConda.Done  //Reminder, passt so? UMSCHREIBEN
+                SelectedCategory == TaskCategoryEnum.Alle ||
+                (t.Category == SelectedCategory && t.Status != TaskStatusConda.Done)  //Reminder, passt so? UMSCHREIBEN
             );
 
             // Optional: Sortierung nach Attribut
@@ -115,7 +107,6 @@ namespace Conda_AI.ViewModel
             try
             {
                 await LoadTasksAsync();
-                await LoadCategoryAsync();
                 UpdateFilteredTasks();
             }
             finally
@@ -143,21 +134,6 @@ namespace Conda_AI.ViewModel
             }
         }
 
-        /// <summary>
-        /// loads all categories from the database and adds them to the Category collection
-        /// </summary>
-        /// <returns></returns>
-        private async Task LoadCategoryAsync()
-        {
-            var categories = await _databaseService.Categories.GetAllAsync();
-            Category.Clear();
-
-            if (!categories.Any(c => c.Name == "Alle"))
-                Category.Add(new TaskCategory { Name = "Alle", ColorCode = "#FFFFF" });
-            
-            foreach (var cat in categories)
-                Category.Add(cat);
-        }
 
         /// <summary>
         /// goes to the TaskModelPage for the selected task
@@ -178,7 +154,6 @@ namespace Conda_AI.ViewModel
             TaskModel newTask = new TaskModel()
             {
                 Description = "hasi",
-                Category = _categoryService.GetCategoryByName("Privat")
 
             };
             GoToTaskPageAsync(newTask);
