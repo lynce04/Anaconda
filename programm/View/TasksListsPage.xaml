@@ -81,7 +81,7 @@
                                                  Spacing="2"  
                                                  HorizontalOptions="Start">
 
-                                        <Label Text="{Binding Category.Name}"  
+                                        <Label Text="{Binding Category}"  
                                        FontSize="10"  
                                        HorizontalTextAlignment="End"/>
 

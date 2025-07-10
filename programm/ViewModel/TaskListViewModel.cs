@@ -15,12 +15,12 @@ namespace Conda_AI.ViewModel
         
         private List<TaskModel> taskModels = new List<TaskModel>();
         public ObservableCollection<TaskModel> Tasks { get; } = [];
-        public ObservableCollection<TaskCategory> Category { get; } = [];           // A list of TaskCategory will be handed in by the database
+        //public ObservableCollection<TaskCategory> Category { get; } = [];           // A list of TaskCategory will be handed in by the database
         public ObservableCollection<string> Attribute { get; } = ["Name", "Priority", "Status", "DueDate", "Effort"];
        
         
         [ObservableProperty] 
-        private TaskCategory _selectedCategory;
+        private TaskCategoryEnum _selectedCategory;
 
         [ObservableProperty] 
         private string _selectedAttribute;      //maybe change Type into TaskModel?
@@ -60,7 +60,7 @@ namespace Conda_AI.ViewModel
             await LoadCategoryAsync();
             await LoadTasksAsync();
 
-            _selectedCategory = Category.FirstOrDefault(c => c.Name == "Alle");
+            _selectedCategory = Category.FirstOrDefault(c => c.Name == "Alle");         //UMSCHREIBEN
             _selectedAttribute = Attribute.FirstOrDefault() ?? "Name";
             UpdateFilteredTasks();
         }
@@ -84,7 +84,7 @@ namespace Conda_AI.ViewModel
             var filtered = Tasks.Where(t =>
                 SelectedCategory == null ||
                 SelectedCategory.Name == "Alle" ||
-                (t.Category != null && t.Category.Name == SelectedCategory.Name) || t.Status != TaskStatusConda.Done  //Reminder, passt so?
+                (t.Category != null && t.Category.Name == SelectedCategory.Name) || t.Status != TaskStatusConda.Done  //Reminder, passt so? UMSCHREIBEN
             );
 
             // Optional: Sortierung nach Attribut

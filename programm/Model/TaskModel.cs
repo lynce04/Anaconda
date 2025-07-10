@@ -1,4 +1,5 @@
-﻿using Conda_AI.Model.Enums;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Conda_AI.Model.Enums;
 using SQLite;
 
 namespace Conda_AI.Model
@@ -39,7 +40,6 @@ namespace Conda_AI.Model
         [NotNull]
         public TaskPriority Priority { get; set; } = TaskPriority.Mittel;
         public int Category_Id { get; set; }
-
         public DateTime DueDate { get; set; }
         public string Location { get; set; }
         public int EstimatedEffort { get; set; }
@@ -49,19 +49,9 @@ namespace Conda_AI.Model
 
         // Description in lower case letters for search
         public string NormalizedDescription { get; set; }
-        
-        private TaskCategory? _category;
 
-        [Ignore]
-        public TaskCategory? Category
-        {
-            get => _category;
-            set
-            {
-                _category = value;
-                if (value != null)
-                    Category_Id = value.TaskCategory_Id;
-            }
-        }
+        public TaskCategoryEnum Category { get; set; }
+
+
     }
 }
