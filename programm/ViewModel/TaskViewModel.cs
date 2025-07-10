@@ -18,6 +18,7 @@ namespace Conda_AI.ViewModel
     public partial class TaskViewModel : BaseViewModel
     {
         private DatabaseService _databaseService;
+        private CategoryService _categoryService;
         private int taskId;
 
         [ObservableProperty]
@@ -28,15 +29,16 @@ namespace Conda_AI.ViewModel
 
         public IRelayCommand LoadTaskCommand { get; }
 
-        public TaskViewModel(DatabaseService databaseService)
+        public TaskViewModel(DatabaseService databaseService, CategoryService categoryservice)
         {
             _databaseService = databaseService;
+            _categoryService = categoryservice;
 
             SaveCommand = new AsyncRelayCommand(SaveTaskAsync);
             LoadTaskCommand = new AsyncRelayCommand(LoadTaskAsync);
             DeleteCommand = new AsyncRelayCommand(DeleteTaskAsync);
 
-            CurrentTaskModel = new TaskModel(); 
+            CurrentTaskModel = new TaskModel() { Category = _categoryService.GetCategoryByName("Privat")}; 
         }
 
         public int TaskModel_Id

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Conda_AI.Service
 {
-    internal class CategoryService
+    public class CategoryService
     {
         private readonly List<TaskCategory> temporaryDatabaseCategoryList = new List<TaskCategory>
         {

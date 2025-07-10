@@ -35,7 +35,6 @@
         </Grid>
         
         <!--To-Do's-->
-        <Label Text="{Binding SelectedCategory.Name}" FontSize="18"/>
         <!-- Aufgabenliste -->
         <Grid RowDefinitions="Auto" Margin="0,10,0,0">
             <CollectionView Grid.Row="1" 

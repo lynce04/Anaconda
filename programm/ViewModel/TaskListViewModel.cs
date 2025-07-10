@@ -10,7 +10,8 @@ namespace Conda_AI.ViewModel
 {
     public partial class TaskListViewModel : ObservableObject
     {
-        private readonly DatabaseService _databaseService;
+        private DatabaseService _databaseService;
+        private readonly CategoryService _categoryService;
         
         private List<TaskModel> taskModels = new List<TaskModel>();
         public ObservableCollection<TaskModel> Tasks { get; } = [];
@@ -33,11 +34,13 @@ namespace Conda_AI.ViewModel
         public ICommand IsDone { get; }
         public IRelayCommand RefreshTasksCommand { get; }
         public IRelayCommand<TaskModel> GoToTaskPageCommand { get; }
+        public IRelayCommand AddTaskCommand { get; }
 
 
-        public TaskListViewModel(DatabaseService databaseService)
+        public TaskListViewModel(DatabaseService databaseService, CategoryService categoryService)
         {
             _databaseService = databaseService;
+            _categoryService = categoryService;
 
             // Kategorien laden (asynchron)  
             _ = InitializeAsync();
@@ -45,6 +48,7 @@ namespace Conda_AI.ViewModel
             // Commands
             RefreshTasksCommand = new AsyncRelayCommand(RefreshTasksAsync);
             GoToTaskPageCommand = new AsyncRelayCommand<TaskModel>(GoToTaskPageAsync);
+            AddTaskCommand = new AsyncRelayCommand(AddTaskAsync);
 
             Tasks.CollectionChanged += (s, e) => UpdateFilteredTasks();
 
@@ -166,6 +170,18 @@ namespace Conda_AI.ViewModel
                 return;
 
             await Shell.Current.GoToAsync($"taskmodelpage?taskId={task.TaskModel_Id}");
+        }
+
+        
+        private async Task AddTaskAsync()
+        {
+            TaskModel newTask = new TaskModel()
+            {
+                Description = "hasi",
+                Category = _categoryService.GetCategoryByName("Privat")
+
+            };
+            GoToTaskPageAsync(newTask);
         }
     }
 }
