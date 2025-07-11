@@ -1,15 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text;
-using System.Text.Json;
-using System.Threading.Tasks;
-using Conda_AI.AIAPI;
 using Newtonsoft.Json;
 
-namespace Conda_AI.Service.ApiService
+namespace Conda_AI.AIAPI
 {
     public abstract class ApiRequestClient<TResponse>
     {
@@ -21,7 +16,6 @@ namespace Conda_AI.Service.ApiService
         protected ApiRequestClient()
         {
             HttpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-            HttpClient.DefaultRequestHeaders.Add("Accept-Encoding", "gzip, deflate");
         }
 
         protected TResponse ParseResponse(string rawResult)
@@ -56,7 +50,7 @@ namespace Conda_AI.Service.ApiService
                     new AuthenticationHeaderValue("Bearer", options.Apikey);
             }
             
-            var content = new StringContent(JsonConvert.SerializeObject(body), Encoding.UTF8, "application/json");
+            var content = new StringContent(JsonConvert.SerializeObject(body), Encoding.UTF32, "application/json");
 
             var fullUri = new Uri(new Uri(GetBaseUri()), endpoint);
             var response = await HttpClient.PostAsync(fullUri, content);
@@ -67,7 +61,11 @@ namespace Conda_AI.Service.ApiService
                 Clipboard.SetTextAsync(resContent);
             });
 
-            if (response.IsSuccessStatusCode) return ParseResponse(resContent);
+            if (response.IsSuccessStatusCode)
+            {
+                Debug.WriteLine(resContent);
+                return ParseResponse(resContent);
+            }
 
             throw new ApiRequestException(
                 resContent,
