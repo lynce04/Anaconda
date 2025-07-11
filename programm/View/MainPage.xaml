@@ -31,13 +31,12 @@
                     Text="Was möchtest du erledigen?" />
             </VerticalStackLayout>
 
-            <!--  The three Buttons  -->
+            <!--  The two Buttons  -->
             <Grid
-                Grid.ColumnSpan="3"
+                Grid.ColumnSpan="2"
                 Grid.Row="1"
                 Padding="0">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
@@ -52,7 +51,7 @@
                         Spacing="10"
                         VerticalOptions="Center">
                         <StackLayout.GestureRecognizers>
-                            <TapGestureRecognizer />
+                            <TapGestureRecognizer Command="{Binding CreateNewTaskCommand}"/>
                         </StackLayout.GestureRecognizers>
                         <Image
                             HeightRequest="30"
@@ -87,7 +86,7 @@
                         Spacing="10"
                         VerticalOptions="Center">
                         <StackLayout.GestureRecognizers>
-                            <TapGestureRecognizer />
+                            <TapGestureRecognizer Command="{Binding GoToCalendarPageCommand}"/>
                         </StackLayout.GestureRecognizers>
                         <Image
                             HeightRequest="30"
@@ -106,77 +105,72 @@
                             VerticalOptions="Center" />
                     </StackLayout>
                 </Border>
-
-                <Border
-                    Grid.Column="2"
-                    Padding="0,10"
-                    Style="{StaticResource CardBorderStyle}">
-                    <StackLayout
-                        HeightRequest="85"
-                        HorizontalOptions="Center"
-                        Orientation="Vertical"
-                        Spacing="10"
-                        VerticalOptions="Center">
-                        <StackLayout.GestureRecognizers>
-                            <TapGestureRecognizer />
-                        </StackLayout.GestureRecognizers>
-                        <Image
-                            HeightRequest="30"
-                            HorizontalOptions="Center"
-                            Source="bullet_list.png"
-                            VerticalOptions="Center"
-                            WidthRequest="30" />
-
-                        <Label
-                            FontSize="12"
-                            HorizontalOptions="Center"
-                            HorizontalTextAlignment="Center"
-                            LineBreakMode="WordWrap"
-                            Text="Einkaufsliste ansehen"
-                            TextColor="Black"
-                            VerticalOptions="Center" />
-                    </StackLayout>
-                </Border>
             </Grid>
 
             <Border
                 BackgroundColor="{StaticResource AccentColor}"
                 Grid.ColumnSpan="3"
                 Grid.Row="2"
-                HeightRequest="300"
+                MinimumHeightRequest="300"
                 Style="{StaticResource ToolCard}">
                 <VerticalStackLayout>
 
                     <Label
-                        FontSize="25"
+                        FontSize="30"
                         HorizontalOptions="Fill"
                         Margin="0,0,0,10"
                         Text="Offene To-Do's:" />
 
-                    <ListView
-                        HasUnevenRows="True"
-                        ItemsSource="{Binding Todos}"
-                        SeparatorVisibility="Default">
+                    <CollectionView Grid.Row="2"
+                                    Grid.Column="0"
+                                    Grid.ColumnSpan="3"
+                                    ItemsSource="{Binding ToDos}"
+                                    VerticalOptions="Fill"  
+                                    HorizontalOptions="Fill">
 
-                        <ListView.ItemTemplate>
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout  Orientation="Vertical"
+                                                ItemSpacing="10"/>
+                        </CollectionView.ItemsLayout>
+                            
+                        <CollectionView.ItemTemplate>
                             <DataTemplate>
-                                <ViewCell>
-                                    <HorizontalStackLayout Padding="10,10" Spacing="10">
-                                        <Label
-                                            FontSize="20"
-                                            Text="•"
-                                            TextColor="Black"
-                                            VerticalOptions="Center" />
-                                        <Label
-                                            FontSize="16"
-                                            Text="{Binding .}"
-                                            TextColor="Black"
-                                            VerticalOptions="Center" />
-                                    </HorizontalStackLayout>
-                                </ViewCell>
+                                <Grid ColumnDefinitions="180,auto,200,46,auto">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="20"
+                                           Grid.Column="0"
+                                           VerticalOptions="Center"/>
+                                    
+                                    <Border Margin="20,0"
+                                            Stroke="Black"
+                                            Grid.Column="1">
+                                        <HorizontalStackLayout VerticalOptions="Center"
+                                                               Padding="2">
+                                            <Label Text="{Binding DueDate.Day}"/>
+                                            <Label Text="."/>
+                                            <Label Text="{Binding DueDate.Month}"/>
+                                        </HorizontalStackLayout>
+                                    </Border>
+
+                                    <Label Text="{Binding Description}"
+                                           Grid.Column="2"
+                                           VerticalOptions="Center"
+                                           Margin="20,0"/>
+                                    <Border Grid.Column="3"
+                                            Stroke="Red">
+                                        <Label Text="{Binding Priority}"
+                                               Padding="2"
+                                               VerticalOptions="Center"/>
+                                    </Border>
+
+                                    <Button Grid.Column="3"
+                                            Text="→"
+                                            Command="{Binding BindingContext.GoToTaskPageCommand, Source={x:Reference Name=TaksPage}}"/>
+                                </Grid>
                             </DataTemplate>
-                        </ListView.ItemTemplate>
-                    </ListView>
+                        </CollectionView.ItemTemplate>
+                 
+                    </CollectionView>
                 </VerticalStackLayout>
             </Border>
         </Grid>

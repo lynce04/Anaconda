@@ -15,4 +15,14 @@ public partial class MainPage
         InitializeComponent();
         BindingContext = viewModel;
     }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (BindingContext is MainViewModel vm)
+        {
+            vm.RefreshTasksCommand.Execute(null);
+        }
+    }
 }

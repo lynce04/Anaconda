@@ -18,7 +18,6 @@ namespace Conda_AI.ViewModel
     public partial class TaskViewModel : BaseViewModel
     {
         private DatabaseService _databaseService;
-        private CategoryService _categoryService;
         private int taskId;
 
         [ObservableProperty]
@@ -32,7 +31,6 @@ namespace Conda_AI.ViewModel
         public TaskViewModel(DatabaseService databaseService, CategoryService categoryservice)
         {
             _databaseService = databaseService;
-            _categoryService = categoryservice;
 
             SaveCommand = new AsyncRelayCommand(SaveTaskAsync);
             LoadTaskCommand = new AsyncRelayCommand(LoadTaskAsync);
@@ -102,6 +100,19 @@ namespace Conda_AI.ViewModel
                 {
                     CurrentTaskModel.Priority = value;
                     OnPropertyChanged(nameof(Priority));
+                }
+            }
+        }
+
+        public TaskCategoryEnum CategoryEnum
+        {
+            get => CurrentTaskModel.Category;
+            set
+            {
+                if (CurrentTaskModel.Category != value)
+                {
+                    CurrentTaskModel.Category = value;
+                    OnPropertyChanged(nameof(CategoryEnum));
                 }
             }
         }

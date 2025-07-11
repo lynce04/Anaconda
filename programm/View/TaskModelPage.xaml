@@ -33,6 +33,18 @@
                 </Picker.ItemsSource>
             </Picker>
 
+            <Picker Title="Kategorie" SelectedItem="{Binding CurrentTaskModel.Category}">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type model:TaskCategoryEnum}">
+                        <model:TaskCategoryEnum>Privat</model:TaskCategoryEnum>
+                        <model:TaskCategoryEnum>Arbeit</model:TaskCategoryEnum>
+                        <model:TaskCategoryEnum>Freunde</model:TaskCategoryEnum>
+                        <model:TaskCategoryEnum>Projekte</model:TaskCategoryEnum>
+                        <model:TaskCategoryEnum>ToDo</model:TaskCategoryEnum>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
             <HorizontalStackLayout Margin="20">
                 <Button Text="Speichern"
                         Command="{Binding SaveCommand}"
