@@ -22,7 +22,7 @@ namespace Conda_AI.ViewModel
         private TaskCategoryEnum _selectedCategory;
 
         [ObservableProperty] 
-        private string _selectedAttribute;      //maybe change Type into TaskModel?
+        private string _selectedAttribute;      
 
         [ObservableProperty] 
         private ObservableCollection<TaskModel> _filteredTasks = new();
@@ -30,8 +30,10 @@ namespace Conda_AI.ViewModel
             new ObservableCollection<TaskCategoryEnum>(Enum.GetValues(typeof(TaskCategoryEnum)).Cast<TaskCategoryEnum>());
 
         [ObservableProperty] 
-        private bool _isRefreshing;      
-        
+        private bool _isRefreshing;
+        [ObservableProperty]
+        private bool _isDone;
+
         public ICommand IsDone { get; }
         public IRelayCommand RefreshTasksCommand { get; }
         public IRelayCommand<TaskModel> GoToTaskPageCommand { get; }
@@ -74,27 +76,45 @@ namespace Conda_AI.ViewModel
         /// </summary>
         private void UpdateFilteredTasks()
         {
-            var filtered = Tasks.Where(t =>
-                SelectedCategory == TaskCategoryEnum.Alle ||
-                (t.Category == SelectedCategory && t.Status != TaskStatusConda.Done)  //Reminder, passt so? UMSCHREIBEN
-            );
+            //var filtered = Tasks.Where(t =>
+            //    SelectedCategory == TaskCategoryEnum.Alle ||                                  //alter Code noch da als Fallback
+            //    (t.Category == SelectedCategory && t.Status != TaskStatusConda.Done)  
+            //);
 
-            // Optional: Sortierung nach Attribut
-            if (!string.IsNullOrEmpty(SelectedAttribute))
+            IEnumerable<TaskModel> filtered = Tasks;
+
+            // Filterung nach Kategorie
+            if (SelectedCategory != TaskCategoryEnum.Alle)
             {
-                filtered = SelectedAttribute switch
+                if (SelectedCategory == TaskCategoryEnum.Erledigt)
                 {
-                    "Name" => filtered.OrderBy(t => t.Name),
-                    "Priority" => filtered.OrderBy(t => t.Priority),
-                    "Status" => filtered.OrderBy(t => t.Status),
-                    "DueDate" => filtered.OrderBy(t => t.DueDate),
-                    "Effort" => filtered.OrderBy(t => t.EstimatedEffort),
-                    _ => filtered
-                };
-            }
+                    filtered = filtered.Where(t => t.Status == TaskStatusConda.Done);
+                }
+                else
+                {
+                    filtered = filtered.Where(t => t.Category == SelectedCategory && t.Status != TaskStatusConda.Done);
+                }
 
-            FilteredTasks = new ObservableCollection<TaskModel>(filtered);
+
+                //Sortierung nach Attribut
+                if (!string.IsNullOrEmpty(SelectedAttribute))
+                {
+                    filtered = SelectedAttribute switch
+                    {
+                        "Name" => filtered.OrderBy(t => t.Name),
+                        "Priority" => filtered.OrderBy(t => t.Priority),
+                        "Status" => filtered.OrderBy(t => t.Status),
+                        "DueDate" => filtered.OrderBy(t => t.DueDate),
+                        "Effort" => filtered.OrderBy(t => t.EstimatedEffort),
+                        _ => filtered
+                    };
+                }
+
+                FilteredTasks = new ObservableCollection<TaskModel>(filtered);
+            }
         }
+
+
 
         /// <summary>
         /// refreshes the tasks and categories from the database
@@ -125,6 +145,7 @@ namespace Conda_AI.ViewModel
             taskModels = allTasks ?? new List<TaskModel>();  // ?? -> wenn allTasks null ist, dann leere Liste verwenden
             UpdateTasksFromModel();
         }
+
         private void UpdateTasksFromModel()
         {
             Tasks.Clear();
@@ -158,5 +179,8 @@ namespace Conda_AI.ViewModel
             };
             GoToTaskPageAsync(newTask);
         }
+
+
+
     }
 }

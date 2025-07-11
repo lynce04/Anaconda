@@ -14,5 +14,6 @@ namespace Conda_AI.Model.Enums
         Freunde,
         Projekte,
         ToDo,
+        Erledigt,
     }
 }
