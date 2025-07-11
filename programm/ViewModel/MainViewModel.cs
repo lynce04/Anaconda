@@ -23,8 +23,7 @@ public class MainViewModel : BaseViewModel
             OnPropertyChanged(nameof(WelcomeTitle));
         }
     }
-    public ObservableCollection<TaskModel> ToDos { get; } = new ObservableCollection<TaskModel>();
-
+    public ObservableCollection<TaskModel> ToDos { get; }
     // commands
     public IRelayCommand<TaskModel> GoToTaskPageCommand { get; }
     public IRelayCommand CreateNewTaskCommand { get; }
@@ -36,6 +35,7 @@ public class MainViewModel : BaseViewModel
         _databaseService = databaseService;
         Title = "Conda Assistant";
         WelcomeTitle = $"Hallo {Username ?? userService.GetUser()?.Name}";
+        ToDos = new ObservableCollection<TaskModel>();
 
         // commands <
         GoToTaskPageCommand = new AsyncRelayCommand<TaskModel>(GoToTaskPageAsync);
@@ -45,10 +45,6 @@ public class MainViewModel : BaseViewModel
 
         InitializeAsync();
     }
-
-
-
-    
     
     private async Task InitializeAsync()
     {
