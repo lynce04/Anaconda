@@ -36,7 +36,7 @@ namespace Conda_AI.ViewModel
             LoadTaskCommand = new AsyncRelayCommand(LoadTaskAsync);
             DeleteCommand = new AsyncRelayCommand(DeleteTaskAsync);
 
-            //CurrentTaskModel = new TaskModel() { Category = _categoryService.GetCategoryByName("Privat")}; 
+            currentTaskModel = new TaskModel(); 
         }
 
         public int TaskModel_Id
