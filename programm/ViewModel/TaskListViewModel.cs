@@ -11,7 +11,6 @@ namespace Conda_AI.ViewModel
     public partial class TaskListViewModel : ObservableObject
     {
         private DatabaseService _databaseService;
-        private readonly CategoryService _categoryService;
         
         private List<TaskModel> taskModels = new List<TaskModel>();
         public ObservableCollection<TaskModel> Tasks { get; } = [];
@@ -27,6 +26,8 @@ namespace Conda_AI.ViewModel
 
         [ObservableProperty] 
         private ObservableCollection<TaskModel> _filteredTasks = new();
+        public ObservableCollection<TaskCategoryEnum> Categories { get; } =
+            new ObservableCollection<TaskCategoryEnum>(Enum.GetValues(typeof(TaskCategoryEnum)).Cast<TaskCategoryEnum>());
 
         [ObservableProperty] 
         private bool _isRefreshing;      
@@ -37,10 +38,9 @@ namespace Conda_AI.ViewModel
         public IRelayCommand AddTaskCommand { get; }
 
 
-        public TaskListViewModel(DatabaseService databaseService, CategoryService categoryService)
+        public TaskListViewModel(DatabaseService databaseService)
         {
             _databaseService = databaseService;
-            _categoryService = categoryService;
 
             // Kategorien laden (asynchron)  
             _ = InitializeAsync();
@@ -75,8 +75,8 @@ namespace Conda_AI.ViewModel
         private void UpdateFilteredTasks()
         {
             var filtered = Tasks.Where(t =>
-                SelectedCategory == null 
-                || t.Status != TaskStatusConda.Done  //Reminder, passt so? UMSCHREIBEN
+                SelectedCategory == TaskCategoryEnum.Alle ||
+                (t.Category == SelectedCategory && t.Status != TaskStatusConda.Done)  //Reminder, passt so? UMSCHREIBEN
             );
 
             // Optional: Sortierung nach Attribut
@@ -133,6 +133,7 @@ namespace Conda_AI.ViewModel
                 Tasks.Add(task);
             }
         }
+
 
         /// <summary>
         /// goes to the TaskModelPage for the selected task

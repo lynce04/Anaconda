@@ -31,7 +31,7 @@ namespace Tests.DatabaseTests.RepositoryTests
             });
 
             var task = await _tasksRepository.GetByIdWithCategoryAsync(taskIndex);
-           // Assert.Equal("Test Category", task?.Category?.Name);
+            //Assert.Equal("Test Category", task?.Category?.Name);
         }
     }
 }
