@@ -1,10 +1,12 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
+using Conda_AI.ViewModel.Messages;
 using Conda_AI.Model;
+using Conda_AI.Model.Enums;
 using Conda_AI.Service;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
-using Conda_AI.Model.Enums;
 
 namespace Conda_AI.ViewModel
 {
@@ -32,9 +34,8 @@ namespace Conda_AI.ViewModel
         [ObservableProperty] 
         private bool _isRefreshing;
         [ObservableProperty]
-        private bool _isDone;
+        private bool _isDone;                           //für Checkbox funktion
 
-        public ICommand IsDone { get; }
         public IRelayCommand RefreshTasksCommand { get; }
         public IRelayCommand<TaskModel> GoToTaskPageCommand { get; }
         public IRelayCommand AddTaskCommand { get; }
@@ -44,9 +45,6 @@ namespace Conda_AI.ViewModel
         {
             _databaseService = databaseService;
 
-            // Kategorien laden (asynchron)  
-            _ = InitializeAsync();
-
             // Commands
             RefreshTasksCommand = new AsyncRelayCommand(RefreshTasksAsync);
             GoToTaskPageCommand = new AsyncRelayCommand<TaskModel>(GoToTaskPageAsync);
@@ -54,6 +52,11 @@ namespace Conda_AI.ViewModel
 
             Tasks.CollectionChanged += (s, e) => UpdateFilteredTasks();
 
+            WeakReferenceMessenger.Default                           //für Checkbox funktion
+                .Register<TaskStatusChangedMessage>(this, (r, msg) =>{UpdateFilteredTasks();});
+
+            // Kategorien laden (asynchron)  
+            _ = InitializeAsync();
         }
 
 
@@ -61,10 +64,15 @@ namespace Conda_AI.ViewModel
         {
             await LoadTasksAsync();
 
+            _selectedCategory = TaskCategoryEnum.Alle;
             _selectedAttribute = Attribute.FirstOrDefault() ?? "Name";
             UpdateFilteredTasks();
         }
 
+        partial void OnSelectedCategoryChanged(TaskCategoryEnum value)
+        {
+            UpdateFilteredTasks();
+        }
 
         partial void OnSelectedAttributeChanged(string value)
         {
@@ -76,42 +84,59 @@ namespace Conda_AI.ViewModel
         /// </summary>
         private void UpdateFilteredTasks()
         {
-            //var filtered = Tasks.Where(t =>
-            //    SelectedCategory == TaskCategoryEnum.Alle ||                                  //alter Code noch da als Fallback
-            //    (t.Category == SelectedCategory && t.Status != TaskStatusConda.Done)  
-            //);
-
             IEnumerable<TaskModel> filtered = Tasks;
 
             // Filterung nach Kategorie
-            if (SelectedCategory != TaskCategoryEnum.Alle)
+            switch (SelectedCategory)
             {
-                if (SelectedCategory == TaskCategoryEnum.Erledigt)
-                {
+                case TaskCategoryEnum.Erledigt:
                     filtered = filtered.Where(t => t.Status == TaskStatusConda.Done);
-                }
-                else
-                {
-                    filtered = filtered.Where(t => t.Category == SelectedCategory && t.Status != TaskStatusConda.Done);
-                }
+                    break;
 
+                case TaskCategoryEnum.Alle:
+                    // alle, außer erledigte
+                    filtered = filtered.Where(t => t.Status != TaskStatusConda.Done);
+                    break;
 
-                //Sortierung nach Attribut
-                if (!string.IsNullOrEmpty(SelectedAttribute))
-                {
-                    filtered = SelectedAttribute switch
-                    {
-                        "Name" => filtered.OrderBy(t => t.Name),
-                        "Priority" => filtered.OrderBy(t => t.Priority),
-                        "Status" => filtered.OrderBy(t => t.Status),
-                        "DueDate" => filtered.OrderBy(t => t.DueDate),
-                        "Effort" => filtered.OrderBy(t => t.EstimatedEffort),
-                        _ => filtered
-                    };
-                }
-
-                FilteredTasks = new ObservableCollection<TaskModel>(filtered);
+                default:
+                    // nur die ausgewählte Kategorie, außer erledigte
+                    filtered = filtered.Where(t =>
+                        t.Category == SelectedCategory &&
+                        t.Status != TaskStatusConda.Done
+                    );
+                    break;
             }
+
+
+            // Filterung nach Kategorie
+            //if (SelectedCategory != TaskCategoryEnum.Alle)
+            //{
+            //    if (SelectedCategory == TaskCategoryEnum.Erledigt)
+            //    {
+            //        filtered = filtered.Where(t => t.Status == TaskStatusConda.Done);
+            //    }
+            //    else
+            //    {
+            //        filtered = filtered.Where(t => t.Category == SelectedCategory && t.Status != TaskStatusConda.Done);
+            //    }
+            //}
+
+            //Sortierung nach Attribut
+            if (!string.IsNullOrEmpty(SelectedAttribute))
+            {
+                filtered = SelectedAttribute switch
+                {
+                    "Name" => filtered.OrderBy(t => t.Name),
+                    "Priority" => filtered.OrderBy(t => t.Priority),
+                    "Status" => filtered.OrderBy(t => t.Status),
+                    "DueDate" => filtered.OrderBy(t => t.DueDate),
+                    "Effort" => filtered.OrderBy(t => t.EstimatedEffort),
+                    _ => filtered
+                };
+            }
+
+            FilteredTasks = new ObservableCollection<TaskModel>(filtered);
+            
         }
 
 

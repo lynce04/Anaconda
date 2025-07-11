@@ -1,5 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
+using Conda_AI.ViewModel.Messages;
 using Conda_AI.Model;
 using Conda_AI.Model.Enums;
 using Conda_AI.Service;
@@ -9,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -22,10 +25,11 @@ namespace Conda_AI.ViewModel
 
         [ObservableProperty]
         private TaskModel currentTaskModel;
+        [ObservableProperty]
+        private bool isDone;
 
         public IRelayCommand SaveCommand { get; }
-        public IRelayCommand DeleteCommand { get; } 
-
+        public IRelayCommand DeleteCommand { get; }
         public IRelayCommand LoadTaskCommand { get; }
 
         public TaskViewModel(DatabaseService databaseService, CategoryService categoryservice)
@@ -160,6 +164,30 @@ namespace Conda_AI.ViewModel
             }
         }
 
+        partial void OnCurrentTaskModelChanged(TaskModel value)
+        {
+            if (value != null)
+                IsDone = value.Status == TaskStatusConda.Done;
+        }
+
+        partial void OnIsDoneChanged(bool value)                           //für Checkbox funktion
+        {
+            // Enum im Model setzen
+            CurrentTaskModel.Status = value
+                ? TaskStatusConda.Done
+                : TaskStatusConda.ToDo;
+
+            OnPropertyChanged(nameof(Status));
+
+            _ = SaveTaskAsync();
+
+            // Nachricht an TaskListViewModel, damit neu gefiltert wird
+            WeakReferenceMessenger.Default
+                 .Send(new TaskStatusChangedMessage(CurrentTaskModel.TaskModel_Id));
+        }
+
+
+
         private async Task LoadTaskAsync()
         {
             var task = await _databaseService.Tasks.GetByIdAsync(taskId);
@@ -201,5 +229,7 @@ namespace Conda_AI.ViewModel
             await Shell.Current.DisplayAlert("Gelöscht", "Aufgabe wurde gelöscht.", "OK");
             await Shell.Current.GoToAsync(".."); 
         }
+
+
     }
 }

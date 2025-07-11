@@ -51,7 +51,7 @@
   
                             <Grid RowDefinitions="Auto,Auto"    
                                   ColumnDefinitions="40,*,*,60">  
-                                <CheckBox IsChecked="{Binding Status}"  
+                                <CheckBox IsChecked="{Binding IsDone, Mode=TwoWay}"
                               VerticalOptions="Center"  
                               HorizontalOptions="Start"  
                               Grid.RowSpan="2"  
