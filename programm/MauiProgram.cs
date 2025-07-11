@@ -53,6 +53,7 @@ public static class MauiProgram
             builder.Services.AddSingleton<UserService>();
             builder.Services.AddSingleton<ChatService>();
             builder.Services.AddSingleton<OllamaApiService>();
+            builder.Services.AddSingleton<OpenAiService>();
             return builder.Build();
         }
 }
