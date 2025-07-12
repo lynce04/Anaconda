@@ -2,6 +2,7 @@
 using Conda_AI.Database.Repositories;
 using Conda_AI.Model;
 using SQLite;
+using Xunit;
 
 namespace Tests.DatabaseTests.RepositoryTests
 {
