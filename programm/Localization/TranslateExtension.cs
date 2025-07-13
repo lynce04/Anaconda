@@ -3,7 +3,7 @@ using System.Reflection;
 using Microsoft.Maui.Controls;
 using Conda_AI.Resources;
 
-namespace Conda_AI.Markup
+namespace Conda_AI.Localization
 {
     [ContentProperty(nameof(Key))]
     public class TranslateExtension : IMarkupExtension<BindingBase> //to make sure that the localizatinResourceManager exists

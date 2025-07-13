@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Resources;
 using System.Runtime.CompilerServices;
+using Conda_AI.Resources.Localization;
 
 namespace Conda_AI.Resources
 {
@@ -17,7 +18,7 @@ namespace Conda_AI.Resources
 
         private LocalizationResourceManager()
         {
-            _resourceManager = new ResourceManager("Conda_AI.Resources.Resources", typeof(LocalizationResourceManager).Assembly);
+            _resourceManager = new ResourceManager("Conda_AI.Resources.Localization.AppResources", typeof(AppResources).Assembly); 
         }
 
         public string this[string key]
