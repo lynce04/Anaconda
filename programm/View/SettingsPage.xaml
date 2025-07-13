@@ -1,8 +1,10 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Conda_AI.ViewModel"
+             xmlns:loc="clr-namespace:Conda_AI.Resources.Localization"
              x:Class="Conda_AI.View.SettingsPage"
              Title="Einstellungen">
+             
 
     <ContentPage.BindingContext>
         <vm:SettingsViewModel />

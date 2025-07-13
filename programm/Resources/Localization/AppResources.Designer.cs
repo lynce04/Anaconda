@@ -59,5 +59,338 @@ namespace Conda_AI.Resources.Localization {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add event ähnelt.
+        /// </summary>
+        internal static string AddEventButton {
+            get {
+                return ResourceManager.GetString("AddEventButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die AI Response ähnelt.
+        /// </summary>
+        internal static string AiResponseLabel {
+            get {
+                return ResourceManager.GetString("AiResponseLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die App reset ähnelt.
+        /// </summary>
+        internal static string AppResetMessage {
+            get {
+                return ResourceManager.GetString("AppResetMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Cache cleared ähnelt.
+        /// </summary>
+        internal static string CacheClearedMessage {
+            get {
+                return ResourceManager.GetString("CacheClearedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Calendar ähnelt.
+        /// </summary>
+        internal static string CalendarPageTitle {
+            get {
+                return ResourceManager.GetString("CalendarPageTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Category ähnelt.
+        /// </summary>
+        internal static string CategoryLabel {
+            get {
+                return ResourceManager.GetString("CategoryLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Chat ähnelt.
+        /// </summary>
+        internal static string ChatPageTitle {
+            get {
+                return ResourceManager.GetString("ChatPageTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Clear cache ähnelt.
+        /// </summary>
+        internal static string ClearCacheButton {
+            get {
+                return ResourceManager.GetString("ClearCacheButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Completed tasks ähnelt.
+        /// </summary>
+        internal static string CompletedTasks {
+            get {
+                return ResourceManager.GetString("CompletedTasks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Enable dark mode ähnelt.
+        /// </summary>
+        internal static string DarkModeLabel {
+            get {
+                return ResourceManager.GetString("DarkModeLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Delete ähnelt.
+        /// </summary>
+        internal static string DeleteTaskButton {
+            get {
+                return ResourceManager.GetString("DeleteTaskButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Due date ähnelt.
+        /// </summary>
+        internal static string DueDateLabel {
+            get {
+                return ResourceManager.GetString("DueDateLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Edit ähnelt.
+        /// </summary>
+        internal static string EditTaskButton {
+            get {
+                return ResourceManager.GetString("EditTaskButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Estimated effort ähnelt.
+        /// </summary>
+        internal static string EffortLabel {
+            get {
+                return ResourceManager.GetString("EffortLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Hello, [user] ähnelt.
+        /// </summary>
+        internal static string Greeting {
+            get {
+                return ResourceManager.GetString("Greeting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Info ähnelt.
+        /// </summary>
+        internal static string InfoDialogTitle {
+            get {
+                return ResourceManager.GetString("InfoDialogTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Select language ähnelt.
+        /// </summary>
+        internal static string LanguageLabel {
+            get {
+                return ResourceManager.GetString("LanguageLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Home ähnelt.
+        /// </summary>
+        internal static string MainPageTitle {
+            get {
+                return ResourceManager.GetString("MainPageTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die New Task ähnelt.
+        /// </summary>
+        internal static string NewTaskButton {
+            get {
+                return ResourceManager.GetString("NewTaskButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die No events ähnelt.
+        /// </summary>
+        internal static string NoEventsText {
+            get {
+                return ResourceManager.GetString("NoEventsText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Push notifications ähnelt.
+        /// </summary>
+        internal static string NotificationsLabel {
+            get {
+                return ResourceManager.GetString("NotificationsLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die OK ähnelt.
+        /// </summary>
+        internal static string OkButton {
+            get {
+                return ResourceManager.GetString("OkButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Open Calendar ähnelt.
+        /// </summary>
+        internal static string OpenCalendarButton {
+            get {
+                return ResourceManager.GetString("OpenCalendarButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Open To-Do&apos;s: ähnelt.
+        /// </summary>
+        internal static string OpenTodosLabel {
+            get {
+                return ResourceManager.GetString("OpenTodosLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Priority ähnelt.
+        /// </summary>
+        internal static string PriorityLabel {
+            get {
+                return ResourceManager.GetString("PriorityLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die What would you like to do? ähnelt.
+        /// </summary>
+        internal static string PromptTaskIntent {
+            get {
+                return ResourceManager.GetString("PromptTaskIntent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Reset app ähnelt.
+        /// </summary>
+        internal static string ResetAppButton {
+            get {
+                return ResourceManager.GetString("ResetAppButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Save ähnelt.
+        /// </summary>
+        internal static string SaveButton {
+            get {
+                return ResourceManager.GetString("SaveButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Send ähnelt.
+        /// </summary>
+        internal static string SendButton {
+            get {
+                return ResourceManager.GetString("SendButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Settings ähnelt.
+        /// </summary>
+        internal static string SettingsPageTitle {
+            get {
+                return ResourceManager.GetString("SettingsPageTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Start conversation ähnelt.
+        /// </summary>
+        internal static string StartConversation {
+            get {
+                return ResourceManager.GetString("StartConversation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Create New Task ähnelt.
+        /// </summary>
+        internal static string TaskModelPageTitle {
+            get {
+                return ResourceManager.GetString("TaskModelPageTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Task name ähnelt.
+        /// </summary>
+        internal static string TaskNameLabel {
+            get {
+                return ResourceManager.GetString("TaskNameLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Task List ähnelt.
+        /// </summary>
+        internal static string TasksListPageTitle {
+            get {
+                return ResourceManager.GetString("TasksListPageTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Today ähnelt.
+        /// </summary>
+        internal static string TodayLabel {
+            get {
+                return ResourceManager.GetString("TodayLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Type a message... ähnelt.
+        /// </summary>
+        internal static string TypeMessagePlaceholder {
+            get {
+                return ResourceManager.GetString("TypeMessagePlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die View Shopping List ähnelt.
+        /// </summary>
+        internal static string ViewShoppingListButton {
+            get {
+                return ResourceManager.GetString("ViewShoppingListButton", resourceCulture);
+            }
+        }
     }
 }
