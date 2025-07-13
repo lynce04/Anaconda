@@ -61,14 +61,19 @@
 
 	<ItemGroup>
 	  <Compile Remove="Resources\NewFolder1\**" />
+	  <Compile Remove="Resources\NewFolder2\**" />
 	  <Compile Remove="Resources\NewFolder\**" />
 	  <EmbeddedResource Remove="Resources\NewFolder1\**" />
+	  <EmbeddedResource Remove="Resources\NewFolder2\**" />
 	  <EmbeddedResource Remove="Resources\NewFolder\**" />
 	  <MauiCss Remove="Resources\NewFolder1\**" />
+	  <MauiCss Remove="Resources\NewFolder2\**" />
 	  <MauiCss Remove="Resources\NewFolder\**" />
 	  <MauiXaml Remove="Resources\NewFolder1\**" />
+	  <MauiXaml Remove="Resources\NewFolder2\**" />
 	  <MauiXaml Remove="Resources\NewFolder\**" />
 	  <None Remove="Resources\NewFolder1\**" />
+	  <None Remove="Resources\NewFolder2\**" />
 	  <None Remove="Resources\NewFolder\**" />
 	</ItemGroup>
 
@@ -91,17 +96,17 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Compile Update="Resources\NewFolder2\Resources .Designer.cs">
+	  <Compile Update="Resources\Localization\AppResources.Designer.cs">
 	    <DesignTime>True</DesignTime>
 	    <AutoGen>True</AutoGen>
-	    <DependentUpon>Resources .resx</DependentUpon>
+	    <DependentUpon>AppResources.resx</DependentUpon>
 	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
-	  <EmbeddedResource Update="Resources\NewFolder2\Resources .resx">
+	  <EmbeddedResource Update="Resources\Localization\AppResources.resx">
 	    <Generator>ResXFileCodeGenerator</Generator>
-	    <LastGenOutput>Resources .Designer.cs</LastGenOutput>
+	    <LastGenOutput>AppResources.Designer.cs</LastGenOutput>
 	  </EmbeddedResource>
 	</ItemGroup>
 
