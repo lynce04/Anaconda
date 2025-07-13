@@ -60,14 +60,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Compile Remove="Localization\**" />
-	  <EmbeddedResource Remove="Localization\**" />
-	  <MauiCss Remove="Localization\**" />
-	  <MauiXaml Remove="Localization\**" />
-	  <None Remove="Localization\**" />
-	</ItemGroup>
-
-	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Maui" Version="12.0.0" />
 		<PackageReference Include="CommunityToolkit.Maui.Markup" Version="6.0.1" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
