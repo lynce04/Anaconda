@@ -114,6 +114,8 @@
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value>
 	</resheader>
 
+
+	<root>
 	<!-- MainPage -->
 	<data name="MainPageTitle" xml:space="preserve"><value>Home</value></data>
 	<data name="Greeting" xml:space="preserve"><value>Hello, [user]</value></data>
@@ -162,5 +164,6 @@
 	<data name="AppResetMessage" xml:space="preserve"><value>App reset</value></data>
 	<data name="InfoDialogTitle" xml:space="preserve"><value>Info</value></data>
 	<data name="OkButton" xml:space="preserve"><value>OK</value></data>
+	</root>
 </root>
 

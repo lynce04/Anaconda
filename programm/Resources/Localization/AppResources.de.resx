@@ -98,4 +98,72 @@
 	<resheader name="writer">
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
+
+
+
+	
+	<root>
+		<resheader name="resmimetype">
+			<value>text/microsoft-resx</value>
+		</resheader>
+		<resheader name="version">
+			<value>2.0</value>
+		</resheader>
+		<resheader name="reader">
+			<value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value>
+		</resheader>
+		<resheader name="writer">
+			<value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value>
+		</resheader>
+
+		<!-- MainPage -->
+		<data name="MainPageTitle" xml:space="preserve"><value>Startseite</value></data>
+		<data name="Greeting" xml:space="preserve"><value>Hallo, [user]</value></data>
+		<data name="PromptTaskIntent" xml:space="preserve"><value>Was möchtest du erledigen?</value></data>
+		<data name="NewTaskButton" xml:space="preserve"><value>Neue Aufgabe</value></data>
+		<data name="OpenCalendarButton" xml:space="preserve"><value>Kalender öffnen</value></data>
+		<data name="ViewShoppingListButton" xml:space="preserve"><value>Einkaufsliste ansehen</value></data>
+		<data name="OpenTodosLabel" xml:space="preserve"><value>Offene To-Do's:</value></data>
+
+		<!-- ChatPage -->
+		<data name="ChatPageTitle" xml:space="preserve"><value>Chat</value></data>
+		<data name="StartConversation" xml:space="preserve"><value>Unterhaltung beginnen</value></data>
+		<data name="TypeMessagePlaceholder" xml:space="preserve"><value>Nachricht eingeben...</value></data>
+		<data name="SendButton" xml:space="preserve"><value>Senden</value></data>
+		<data name="AiResponseLabel" xml:space="preserve"><value>KI-Antwort</value></data>
+
+		<!-- CalendarPage -->
+		<data name="CalendarPageTitle" xml:space="preserve"><value>Kalender</value></data>
+		<data name="NoEventsText" xml:space="preserve"><value>Keine Termine</value></data>
+		<data name="AddEventButton" xml:space="preserve"><value>Termin hinzufügen</value></data>
+		<data name="TodayLabel" xml:space="preserve"><value>Heute</value></data>
+
+		<!-- TaskModelPage -->
+		<data name="TaskModelPageTitle" xml:space="preserve"><value>Neue Aufgabe erstellen</value></data>
+		<data name="TaskNameLabel" xml:space="preserve"><value>Aufgabenname</value></data>
+		<data name="CategoryLabel" xml:space="preserve"><value>Kategorie</value></data>
+		<data name="PriorityLabel" xml:space="preserve"><value>Priorität</value></data>
+		<data name="DueDateLabel" xml:space="preserve"><value>Fälligkeitsdatum</value></data>
+		<data name="EffortLabel" xml:space="preserve"><value>Geschätzter Aufwand</value></data>
+		<data name="SaveButton" xml:space="preserve"><value>Speichern</value></data>
+
+		<!-- TasksListPage -->
+		<data name="TasksListPageTitle" xml:space="preserve"><value>Aufgabenliste</value></data>
+		<data name="CompletedTasks" xml:space="preserve"><value>Erledigte Aufgaben</value></data>
+		<data name="DeleteTaskButton" xml:space="preserve"><value>Löschen</value></data>
+		<data name="EditTaskButton" xml:space="preserve"><value>Bearbeiten</value></data>
+
+		<!-- SettingsPage -->
+		<data name="SettingsPageTitle" xml:space="preserve"><value>Einstellungen</value></data>
+		<data name="LanguageLabel" xml:space="preserve"><value>Sprache auswählen</value></data>
+		<data name="NotificationsLabel" xml:space="preserve"><value>Push-Benachrichtigungen</value></data>
+		<data name="DarkModeLabel" xml:space="preserve"><value>Dunkles Design aktivieren</value></data>
+		<data name="ClearCacheButton" xml:space="preserve"><value>Cache leeren</value></data>
+		<data name="ResetAppButton" xml:space="preserve"><value>App zurücksetzen</value></data>
+		<data name="CacheClearedMessage" xml:space="preserve"><value>Cache geleert</value></data>
+		<data name="AppResetMessage" xml:space="preserve"><value>App zurückgesetzt</value></data>
+		<data name="InfoDialogTitle" xml:space="preserve"><value>Info</value></data>
+		<data name="OkButton" xml:space="preserve"><value>OK</value></data>
+	</root>
+
 </root>
