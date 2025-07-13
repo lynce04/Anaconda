@@ -1,9 +1,11 @@
 ﻿// SettingsViewModel.cs
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Windows.Input;
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.Storage;
 using Application = Microsoft.Maui.Controls.Application;
+using Conda_AI.Resources;
 
 namespace Conda_AI.ViewModel
 {
@@ -32,6 +34,11 @@ namespace Conda_AI.ViewModel
                 {
                     selectedLanguage = value;
                     Preferences.Set("Language", value);
+
+                    // Switch language dynamically
+                    var culture = value == "Deutsch" ? new CultureInfo("en") : new CultureInfo("de");
+                    LocalizationResourceManager.Instance.SetCulture(culture);
+
                     OnPropertyChanged();
                 }
             }
@@ -93,6 +100,11 @@ namespace Conda_AI.ViewModel
         public SettingsViewModel()
         {
             SelectedLanguage = Preferences.Get("Language", "Deutsch");
+
+            // Ensure culture is set at startup
+            var culture = SelectedLanguage == "Deutsch" ? new CultureInfo("de") : new CultureInfo("en");
+            LocalizationResourceManager.Instance.SetCulture(culture);
+
             NotificationsEnabled = Preferences.Get("Notifications", true);
             IsDarkMode = Preferences.Get("IsDarkMode", false);
             App.Current.UserAppTheme = IsDarkMode ? AppTheme.Dark : AppTheme.Light;
