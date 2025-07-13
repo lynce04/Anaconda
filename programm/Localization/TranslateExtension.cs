@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using System.Globalization;
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.Controls.Xaml;
+using Conda_AI.Resources;
 
 namespace Conda_AI.Localization
 {
