@@ -6,14 +6,14 @@ using Conda_AI.Resources;
 namespace Conda_AI.Markup
 {
     [ContentProperty(nameof(Key))]
-    public class TranslateExtension : IMarkupExtension<BindingBase>
+    public class TranslateExtension : IMarkupExtension<BindingBase> //to make sure that the localizatinResourceManager exists
     {
         public string Key { get; set; }
 
         public BindingBase ProvideValue(IServiceProvider serviceProvider)
         {
             return new Binding($"[{Key}]",  // Important fix: bind to the indexer! 
-                               source: LocalizationResourceManager.Instance,
+                               source: LocalizationResourceManager.Instance,     //because of the "key" present in LocalizationResourceManager
                                mode: BindingMode.OneWay);
         }
 
