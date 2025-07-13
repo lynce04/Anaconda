@@ -98,4 +98,69 @@
 	<resheader name="writer">
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
+
+
+
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value>
+	</resheader>
+
+	<!-- MainPage -->
+	<data name="MainPageTitle" xml:space="preserve"><value>Home</value></data>
+	<data name="Greeting" xml:space="preserve"><value>Hello, [user]</value></data>
+	<data name="PromptTaskIntent" xml:space="preserve"><value>What would you like to do?</value></data>
+	<data name="NewTaskButton" xml:space="preserve"><value>New Task</value></data>
+	<data name="OpenCalendarButton" xml:space="preserve"><value>Open Calendar</value></data>
+	<data name="ViewShoppingListButton" xml:space="preserve"><value>View Shopping List</value></data>
+	<data name="OpenTodosLabel" xml:space="preserve"><value>Open To-Do's:</value></data>
+
+	<!-- ChatPage -->
+	<data name="ChatPageTitle" xml:space="preserve"><value>Chat</value></data>
+	<data name="StartConversation" xml:space="preserve"><value>Start conversation</value></data>
+	<data name="TypeMessagePlaceholder" xml:space="preserve"><value>Type a message...</value></data>
+	<data name="SendButton" xml:space="preserve"><value>Send</value></data>
+	<data name="AiResponseLabel" xml:space="preserve"><value>AI Response</value></data>
+
+	<!-- CalendarPage -->
+	<data name="CalendarPageTitle" xml:space="preserve"><value>Calendar</value></data>
+	<data name="NoEventsText" xml:space="preserve"><value>No events</value></data>
+	<data name="AddEventButton" xml:space="preserve"><value>Add event</value></data>
+	<data name="TodayLabel" xml:space="preserve"><value>Today</value></data>
+
+	<!-- TaskModelPage -->
+	<data name="TaskModelPageTitle" xml:space="preserve"><value>Create New Task</value></data>
+	<data name="TaskNameLabel" xml:space="preserve"><value>Task name</value></data>
+	<data name="CategoryLabel" xml:space="preserve"><value>Category</value></data>
+	<data name="PriorityLabel" xml:space="preserve"><value>Priority</value></data>
+	<data name="DueDateLabel" xml:space="preserve"><value>Due date</value></data>
+	<data name="EffortLabel" xml:space="preserve"><value>Estimated effort</value></data>
+	<data name="SaveButton" xml:space="preserve"><value>Save</value></data>
+
+	<!-- TasksListPage -->
+	<data name="TasksListPageTitle" xml:space="preserve"><value>Task List</value></data>
+	<data name="CompletedTasks" xml:space="preserve"><value>Completed tasks</value></data>
+	<data name="DeleteTaskButton" xml:space="preserve"><value>Delete</value></data>
+	<data name="EditTaskButton" xml:space="preserve"><value>Edit</value></data>
+
+	<!-- SettingsPage -->
+	<data name="SettingsPageTitle" xml:space="preserve"><value>Settings</value></data>
+	<data name="LanguageLabel" xml:space="preserve"><value>Select language</value></data>
+	<data name="NotificationsLabel" xml:space="preserve"><value>Push notifications</value></data>
+	<data name="DarkModeLabel" xml:space="preserve"><value>Enable dark mode</value></data>
+	<data name="ClearCacheButton" xml:space="preserve"><value>Clear cache</value></data>
+	<data name="ResetAppButton" xml:space="preserve"><value>Reset app</value></data>
+	<data name="CacheClearedMessage" xml:space="preserve"><value>Cache cleared</value></data>
+	<data name="AppResetMessage" xml:space="preserve"><value>App reset</value></data>
+	<data name="InfoDialogTitle" xml:space="preserve"><value>Info</value></data>
+	<data name="OkButton" xml:space="preserve"><value>OK</value></data>
 </root>
+
