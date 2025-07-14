@@ -77,7 +77,7 @@ Lets see which requirements we have met:
 |-------------|-------------|---------|----------------|
 | OS Compatibility | The application should run on Windows, Android, IOS and Mac | Yes | The application is built using .NET MAUI, which supports all four platforms |
 | Language | We wanted to use C# and XAML | Yes | The application is built using C# and XAML |
-| Chatting-time | The AI response time should be less tahn 7 second | No | Most of the time the AI takes longer |
+| Chatting-time | The AI response time should be less than 7 second | No | Most of the time the AI takes longer |
 | Chatting-Cost | Using the AI should be free | Yes | The AI is used via the OLLama running at the HTW server or via the OpenAI API Key from Prof. Rodner|
 | Internet Connection | The application should work without an internet connection | Yes | The application can run without an internet connection, but the AI features will not work  |
 | Database | The application should use a database to store tasks | Yes | The application uses SQL to store tasks |
