@@ -74,7 +74,7 @@ public class MainViewModel : BaseViewModel
     {
         ToDos.Clear();
         var allTasks = await _databaseService.Tasks.GetAllAsync();
-        var allTasksSorted = allTasks.OrderByDescending(t => t.DueDate).ToList();
+        var allTasksSorted = allTasks.OrderBy(t => t.DueDate).ToList();
         var allTasksLimited = allTasksSorted.Take(6).ToList<TaskModel>();
         foreach (var task in allTasksLimited)
         {
