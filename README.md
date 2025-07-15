@@ -17,9 +17,14 @@ utilizes the MVVM pattern for a clean separation of code.
 ## Installation Instructions
 
 1. Ensure you have the .NET MAUI workload installed in Visual Studio. If not, you can install it via the Visual Studio Installer.
-2. Go to the [GitLab repository](https://gitlab.rz.htw-berlin.de/programmierprojekt/sose2025/team-anaconda) and clone it.
-1. Get yourself an OpenAI API key from [OpenAI](https://platform.openai.com/signup).
-1. Create a new file called ".env" with a variable called "OPPEN_AI_KEY" and set to your key.
+2. Go to the [GitLab repository](https://gitlab.rz.htw-berlin.de/programmierprojekt/sose2025/team-anaconda) and clone it.  
+	`git clone https://gitlab.rz.htw-berlin.de/programmierprojekt/sose2025/team-anaconda`  
+	`cd team-anaconda`
+
+1. Get yourself an OpenAI API key from [OpenAI](https://platform.openai.com/api-keys) and SyncFusion Key from [SyncFusion](https://www.syncfusion.com/).
+1. Copy the .env.example file to .env and fill the written environments variables with your corresponding keys.  
+	`cp .env.example .env`
+
 3. Open the project in Visual Studio 2022 or later (all dependencies should be automatically restored)
 4. Build the project and enjoy the application!
 
@@ -27,8 +32,10 @@ utilizes the MVVM pattern for a clean separation of code.
 
 Conda AI does not require any additional software to run. The database will be created automatically on the first run and 
 the user will be able to enter his name upon first start.  
-Should there be any issues with the database, it can be deleted manually from the `AppData\Local\Tests` directory, 
-and the application will recreate it on the next start.
+Should there be any issues with the database, when updating the application for example, the user should delete the database file (CondaAIDatabase.db) and the application will recreate it on the next start.
+Also, if the user needs to change its name, he should delete the file CondaAIUser.json and restart the application. He will then be prompted to the onboarding page where he will be asked to enter his name again.
+
+The location of both files is the AppData directory which corresponds to "C:\Users\${User}\AppData\Local\Tests\Tests\Data"
 
 Inside the application, user will be arriving at the main page,
 where they can see the six closest tasks to their deadline. The user can add a new task, edit an existing one by clicking the button
@@ -80,7 +87,7 @@ Lets see which requirements we have met:
 | OS Compatibility | The application should run on Windows, Android, IOS and Mac | Yes | The application is built using .NET MAUI, which supports all four platforms |
 | Language | We wanted to use C# and XAML | Yes | The application is built using C# and XAML |
 | Chatting-time | The AI response time should be less than 7 second | Yes | The OpenAI Key decreased the response time drastically|
-| Chatting-Cost | Using the AI should be free | Yes | The AI is used via the OLLama running at the HTW server or via the OpenAI API Key from Prof. Rodner|
-| Internet Connection | The application should work without an internet connection | Yes | The application can run without an internet connection, but the AI features will not work  |
-| Database | The application should use a database to store tasks | Yes | The application uses SQL to store tasks |
+| Chatting-Cost | The cost of AI usage is the user's responsability | Yes | The Chat depends on the user's own API Key |
+| Internet Connection | The application should work without an internet connection except the chat function which needs a connection with OpenAI API | Yes | The application can run without an internet connection, but the AI features will not work  |
+| Database | The application should use a database to store tasks | Yes | The application uses SQLite to store tasks |
 | Push Notifications | The application should support push notifications | No | Testing with a mobile device turned out to be complicated and time was running out|
