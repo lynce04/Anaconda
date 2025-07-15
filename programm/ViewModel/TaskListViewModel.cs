@@ -16,7 +16,6 @@ namespace Conda_AI.ViewModel
         
         private List<TaskModel> taskModels = new List<TaskModel>();
         public ObservableCollection<TaskModel> Tasks { get; } = [];
-        //public ObservableCollection<TaskCategory> Category { get; } = [];           // A list of TaskCategory will be handed in by the database
         public ObservableCollection<string> Attribute { get; } = ["Name", "Priority", "Status", "DueDate", "Effort"];
        
         
@@ -106,20 +105,6 @@ namespace Conda_AI.ViewModel
                     );
                     break;
             }
-
-
-            // Filterung nach Kategorie
-            //if (SelectedCategory != TaskCategoryEnum.Alle)
-            //{
-            //    if (SelectedCategory == TaskCategoryEnum.Erledigt)
-            //    {
-            //        filtered = filtered.Where(t => t.Status == TaskStatusConda.Done);
-            //    }
-            //    else
-            //    {
-            //        filtered = filtered.Where(t => t.Category == SelectedCategory && t.Status != TaskStatusConda.Done);
-            //    }
-            //}
 
             //Sortierung nach Attribut
             if (!string.IsNullOrEmpty(SelectedAttribute))
