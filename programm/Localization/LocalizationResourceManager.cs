@@ -16,7 +16,7 @@ namespace Conda_AI.Resources
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        private CultureInfo _currentCulture;
+        public CultureInfo _currentCulture;
 
         private LocalizationResourceManager()
         {

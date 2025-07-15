@@ -39,7 +39,7 @@ namespace Conda_AI.ViewModel
                     LocalizationResourceManager.Instance.SetCulture(culture);
 
                     // Refresh the UI for language changes
-                    Application.Current.MainPage = new AppShell(); // Optional: Reload to reflect changes
+                 //   Application.Current.MainPage = new AppShell(); // Optional: Reload to reflect changes
                     OnPropertyChanged();
                 }
             }
@@ -98,6 +98,8 @@ namespace Conda_AI.ViewModel
         // Preferences initialization
         public SettingsViewModel()
         {
+            string resolved = LocalizationResourceManager.Instance["ResetAppButton"];
+            System.Diagnostics.Debug.WriteLine($"Resolved ResetAppButton: {resolved}");
             // Retrieve saved preferences or use defaults
             SelectedLanguage = Preferences.Get("Language", "Deutsch");
             NotificationsEnabled = Preferences.Get("Notifications", true);
