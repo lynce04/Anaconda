@@ -18,8 +18,8 @@ utilizes the MVVM pattern for a clean separation of code.
 
 1. Ensure you have the .NET MAUI workload installed in Visual Studio. If not, you can install it via the Visual Studio Installer.
 2. Go to the [GitLab repository](https://gitlab.rz.htw-berlin.de/programmierprojekt/sose2025/team-anaconda) and clone it.
-1. Install the OpenVPN client on your machine and set it up with the HTW profile. This is necessary to access the OLLama server at HTW Berlin and otherwise
-   the AI features will not work. You can find the OpenVPN client [here](https://openvpn.net/community-downloads/).
+1. Get yourself an OpenAI API key from [OpenAI](https://platform.openai.com/signup).
+1. Create a new file called ".env" with a variable called "OPPEN_AI_KEY" and set to your key.
 3. Open the project in Visual Studio 2022 or later (all dependencies should be automatically restored)
 4. Build the project and enjoy the application!
 
@@ -33,9 +33,9 @@ and the application will recreate it on the next start.
 Inside the application, user will be arriving at the main page,
 where they can see the six closest tasks to their deadline. The user can add a new task, edit an existing one by clicking the button
 next to it or switch the page to:
-
 - Chat: where the user can interact with the AI to create new tasks or edit existing ones
 - Calendar: where the user can see all tasks in a calendar view
+
 - To-Do: where the user can see all tasks in a sortable list view
 - Settings: where the user can adjust some settings
 
@@ -79,7 +79,7 @@ Lets see which requirements we have met:
 |-------------|-------------|---------|----------------|
 | OS Compatibility | The application should run on Windows, Android, IOS and Mac | Yes | The application is built using .NET MAUI, which supports all four platforms |
 | Language | We wanted to use C# and XAML | Yes | The application is built using C# and XAML |
-| Chatting-time | The AI response time should be less than 7 second | No | Most of the time the AI takes longer |
+| Chatting-time | The AI response time should be less than 7 second | Yes | The OpenAI Key decreased the response time drastically|
 | Chatting-Cost | Using the AI should be free | Yes | The AI is used via the OLLama running at the HTW server or via the OpenAI API Key from Prof. Rodner|
 | Internet Connection | The application should work without an internet connection | Yes | The application can run without an internet connection, but the AI features will not work  |
 | Database | The application should use a database to store tasks | Yes | The application uses SQL to store tasks |
