@@ -1,12 +1,13 @@
-﻿using Conda_AI.Model;
+﻿using Conda_AI.AIAPI.Ollama;
+using Conda_AI.Model;
 using Newtonsoft.Json;
 
-namespace Conda_AI.AIAPI.Ollama;
+namespace Conda_AI.AIAPI;
 
-public class OllamaApiMessageContent
+public class ApiMessageContent
 {
     [JsonProperty("intent")]
-    public OllamaApiMessageIntent Intent { get; set; }
+    public ApiResponseIntent Intent { get; set; }
    
     [JsonProperty("answer")]
     public string? Answer { get; set; }

@@ -1,5 +1,5 @@
-﻿using Conda_AI.AIAPI.Ollama;
-using Conda_AI.Service.ApiService;
+﻿using Conda_AI.AIAPI;
+using Conda_AI.AIAPI.Ollama;
 
 namespace Conda_AI.Service;
 
