@@ -16,24 +16,30 @@ namespace Conda_AI.Resources
 
         public event PropertyChangedEventHandler PropertyChanged;
 
+        private CultureInfo _currentCulture;
+
         private LocalizationResourceManager()
         {
-            _resourceManager = new ResourceManager("Conda_AI.Resources.Localization.AppResources", typeof(AppResources).Assembly); 
+            _resourceManager = new ResourceManager("Conda_AI.Resources.Localization.AppResources", typeof(AppResources).Assembly);
+            _currentCulture = CultureInfo.CurrentUICulture;
         }
 
-        public string this[string key]
-        {
-            get => _resourceManager.GetString(key, CultureInfo.CurrentUICulture) ?? $"[[{key}]]";
-        }
+        public string this[string key] =>
+            _resourceManager.GetString(key, _currentCulture) ?? $"[[{key}]]";
 
         public void SetCulture(CultureInfo culture)
         {
             if (culture == null)
                 throw new ArgumentNullException(nameof(culture));
 
+            _currentCulture = culture;
             CultureInfo.CurrentUICulture = culture;
+            CultureInfo.CurrentCulture = culture;
 
-            // UI neu binden
+            // This is important to make AppResources work correctly
+            AppResources.Culture = culture;
+
+            // Trigger UI updates via binding
             OnPropertyChanged(string.Empty);
         }
 
