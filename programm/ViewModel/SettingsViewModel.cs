@@ -8,16 +8,25 @@ using Application = Microsoft.Maui.Controls.Application;
 
 namespace Conda_AI.ViewModel
 {
+    /// <summary>
+    /// ViewModel für die Einstellungsseite der App.
+    /// Verwaltet Benutzerpräferenzen wie Benachrichtigungen, Dark Mode, Benutzername
+    /// sowie zugehörige Befehle zur Änderung und Rücksetzung.
+    /// </summary>
     public class SettingsViewModel : BindableObject
     {
         private bool notificationsEnabled;
         private bool isDarkMode;
         private string userName;
 
-        // Der Pfad zur Datei, die gelöscht werden soll
-        private const string NameFilePath = @"C:\Users\User\AppData\Local\Tests\Tests\Data\CondaAIUser.json";
+        // Der Pfad zur Datei, die gelöscht werden soll genrell für Maui
+        private static readonly string NameFilePath = Path.Combine(FileSystem.AppDataDirectory, "CondaAIUser.json");
 
         // Binding für den Benutzernamen
+        /// <summary>
+        /// Benutzername des aktuell eingeloggten Nutzers.
+        /// Wird in den App-Einstellungen gespeichert und aktualisiert die UI bei Änderung.
+        /// </summary>
         public string UserName
         {
             get => userName;
@@ -33,9 +42,16 @@ namespace Conda_AI.ViewModel
         }
 
         // Der KI-Modellname ist fest
+        /// <summary>
+        /// Gibt den fest definierten Namen des verwendeten KI-Modells zurück.
+        /// </summary>
         public string ModelName => "llama3";
 
         // Binding für Benachrichtigungen
+        /// <summary>
+        /// Gibt an, ob Benachrichtigungen aktiviert sind.
+        /// Änderungen werden automatisch gespeichert und an die UI weitergeleitet.
+        /// </summary>
         public bool NotificationsEnabled
         {
             get => notificationsEnabled;
@@ -51,6 +67,10 @@ namespace Conda_AI.ViewModel
         }
 
         // Binding für den Dark-Mode-Schalter
+        /// <summary>
+        /// Gibt an, ob der Dark Mode aktiv ist.
+        /// Änderungen speichern den Zustand und setzen das App-Theme entsprechend.
+        /// </summary>
         public bool IsDarkMode
         {
             get => isDarkMode;
@@ -69,6 +89,10 @@ namespace Conda_AI.ViewModel
         }
 
         // Befehl zum Löschen des Caches
+        /// <summary>
+        /// Befehl zum Löschen aller gespeicherten Einstellungen (App-Cache).
+        /// Zeigt anschließend eine Bestätigungsmeldung.
+        /// </summary>
         public ICommand ClearCacheCommand => new Command(() =>
         {
             Preferences.Clear();
@@ -76,6 +100,10 @@ namespace Conda_AI.ViewModel
         });
 
         // Befehl zum Zurücksetzen der App-Einstellungen
+        /// <summary>
+        /// Befehl zum Zurücksetzen aller Einstellungen auf die Standardwerte.
+        /// Dark Mode wird deaktiviert, Benachrichtigungen aktiviert.
+        /// </summary>
         public ICommand ResetAppCommand => new Command(() =>
         {
             Preferences.Clear();
@@ -85,9 +113,18 @@ namespace Conda_AI.ViewModel
         });
 
         // Befehl, um den Namen des Benutzers zu ändern
+        /// <summary>
+        /// Befehl zum Löschen der lokalen Namensdatei und Zurücksetzen des Benutzernamens.
+        /// Fragt den Nutzer vorher um Bestätigung.
+        /// </summary>
         public ICommand ChangeNameCommand => new Command(async () => await ChangeNameAsync());
 
-       private async Task ChangeNameAsync()
+        /// <summary>
+        /// Fragt den Nutzer, ob er seinen Benutzernamen zurücksetzen möchte.
+        /// Löscht bei Zustimmung die entsprechende Datei und leert den gespeicherten Namen.
+        /// Zeigt Erfolg oder Fehler via Dialogfenster.
+        /// </summary>
+        private async Task ChangeNameAsync()
         {
             // Frage den Benutzer, ob er seinen Namen ändern möchte
             var result = await Application.Current.MainPage.DisplayAlert(
@@ -134,6 +171,10 @@ namespace Conda_AI.ViewModel
         }
 
         // Initialisierung der Einstellungen
+        /// <summary>
+        /// Konstruktor, der die Benutzereinstellungen aus dem lokalen Speicher lädt.
+        /// Wendet das Theme gemäß Einstellung automatisch an.
+        /// </summary>
         public SettingsViewModel()
         {
             NotificationsEnabled = Preferences.Get("Notifications", true);
