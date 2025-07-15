@@ -87,7 +87,7 @@ namespace Conda_AI.ViewModel
         // Befehl, um den Namen des Benutzers zu ändern
         public ICommand ChangeNameCommand => new Command(async () => await ChangeNameAsync());
 
-      /* private async Task ChangeNameAsync()
+       private async Task ChangeNameAsync()
         {
             // Frage den Benutzer, ob er seinen Namen ändern möchte
             var result = await Application.Current.MainPage.DisplayAlert(
