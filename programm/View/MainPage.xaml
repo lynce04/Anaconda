@@ -119,7 +119,7 @@
                                     Grid.ColumnSpan="3"
                                     ItemsSource="{Binding ToDos}"
                                     VerticalOptions="Fill"  
-                                    HorizontalOptions="Center">
+                                    HorizontalOptions="CenterAndExpand">
 
                 <CollectionView.ItemsLayout>
                     <LinearItemsLayout  Orientation="Vertical"
@@ -132,7 +132,8 @@
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-                        <Grid ColumnDefinitions="180,auto,200,46,auto">
+                        <Grid ColumnDefinitions="240,auto,200,46,auto"
+                              HorizontalOptions="Center">
                             <Label Text="{Binding Name}"
                                            FontSize="20"
                                            Grid.Column="0"

@@ -37,20 +37,15 @@ public class MainViewModel : BaseViewModel
         WelcomeTitle = $"Hallo {Username ?? userService.GetUser()?.Name}";
         ToDos = new ObservableCollection<TaskModel>();
 
-        // commands <
+        // commands
         GoToTaskPageCommand = new AsyncRelayCommand<TaskModel>(GoToTaskPageAsync);
         CreateNewTaskCommand = new AsyncRelayCommand(CreateNewTaskAsync);
         GoToCalendarPageCommand = new AsyncRelayCommand(GoToCalendarPageAsync);
         RefreshTasksCommand = new AsyncRelayCommand(LoadTasksAsync);    
 
-        InitializeAsync();
+
     }
     
-    private async Task InitializeAsync()
-    {
-        LoadTasksAsync();
-    }
-
     private async Task GoToTaskPageAsync(TaskModel task)
     {
         if (task == null)
