@@ -1,6 +1,6 @@
 ﻿using System.Globalization;
 using Microsoft.Maui.Storage;
-using Conda_AI.Resources;
+
 
 namespace Conda_AI
 {
@@ -16,7 +16,7 @@ namespace Conda_AI
             // Set the saved app language (default: de)
             var lang = Preferences.Get("AppLanguage", "de");
             var culture = new CultureInfo(lang);
-            LocalizationResourceManager.Instance.SetCulture(culture);
+          
 
             InitializeComponent();
         }
