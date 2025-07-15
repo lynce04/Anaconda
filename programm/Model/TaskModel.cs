@@ -8,12 +8,32 @@ namespace Conda_AI.Model
     {
         [PrimaryKey, AutoIncrement]
         public int TaskModel_Id { get; set; }
-        [NotNull]
-        public string Name { get; set; }
+
+        private string _name;
+        private string _description;
         
         [NotNull]
-        public string Description { get; set; }
-        
+        public string Name
+        {
+            get => _name;
+            set
+            {
+                _name = value;
+                NormalizedName = value.ToLower();
+            }
+        }
+
+        [NotNull]
+        public string Description
+        {
+            get => _description;
+            set
+            {
+                _description = value;
+                NormalizedDescription = value.ToLower();
+            }
+        }
+
         [NotNull]
         public TaskStatusConda Status { get; set; } = TaskStatusConda.ToDo;
         [NotNull]
@@ -23,6 +43,13 @@ namespace Conda_AI.Model
         public DateTime DueDate { get; set; }
         public string Location { get; set; }
         public int EstimatedEffort { get; set; }
+        
+        // Name in lower case letters for search
+        public string NormalizedName { get; set; }
+
+        // Description in lower case letters for search
+        public string NormalizedDescription { get; set; }
+        
         private TaskCategory? _category;
 
         [Ignore]

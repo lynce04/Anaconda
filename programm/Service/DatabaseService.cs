@@ -1,4 +1,6 @@
-﻿using Conda_AI.Database.Repositories;
+﻿using Conda_AI.Database;
+using Conda_AI.Database.Repositories;
+using SQLite;
 
 namespace Conda_AI.Service;
 
@@ -7,7 +9,8 @@ public class DatabaseService(
     ExternalAccountsRepository externalAccounts,
     MessagesRepository messages,
     TasksRepository tasks,
-    RemindersRepository reminders
+    RemindersRepository reminders,
+    DatabaseConnection connection
 )
 {
     public readonly CategoriesRepository Categories = categories;
@@ -15,4 +18,5 @@ public class DatabaseService(
     public readonly MessagesRepository Messages = messages;
     public readonly TasksRepository Tasks = tasks;
     public readonly RemindersRepository Reminders = reminders;
+    public readonly SQLiteAsyncConnection Connection = connection.Database;
 }

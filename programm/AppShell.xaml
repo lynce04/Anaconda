@@ -1,42 +1,38 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 
 <Shell
+    FlyoutBehavior="Disabled"
+    Title="Conda_AI"
     x:Class="Conda_AI.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:Conda_AI.View"
-    Shell.FlyoutBehavior="Disabled"
-    Title="Conda_AI">
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <TabBar>
-        <Tab Title="Home" Icon="home.png">
-            <ShellContent
-                ContentTemplate="{DataTemplate local:MainPage}"
-                Route="MainPage" />
+    <TabBar x:Name="MainTabBar">
+        <Tab Icon="home.png" Title="Home">
+            <ShellContent ContentTemplate="{DataTemplate local:MainPage}" Route="MainPage" />
         </Tab>
 
-        <Tab Title="Chat" Icon="chat.png">
-            <ShellContent
-                ContentTemplate="{DataTemplate local:ChatPage}"
-                Route="ChatPage" />
+        <Tab Icon="chat.png" Title="Chat">
+            <ShellContent ContentTemplate="{DataTemplate local:ChatPage}" Route="ChatPage" />
         </Tab>
 
-        <Tab Title="Kalendar" Icon="calendar.png">
-            <ShellContent
-                ContentTemplate="{DataTemplate local:CalendarPage}"
-                Route="CalendarPage" />
+        <Tab Icon="calendar.png" Title="Kalendar">
+            <ShellContent ContentTemplate="{DataTemplate local:CalendarPage}" Route="CalendarPage" />
         </Tab>
 
-        <Tab Title="To-Do" Icon="check_circle.png">
-            <ShellContent
-                ContentTemplate="{DataTemplate local:TasksListsPage}"
-                Route="TaskListPage" />
+        <Tab Icon="check_circle.png" Title="To-Do">
+            <ShellContent ContentTemplate="{DataTemplate local:TasksListsPage}" Route="TaskListPage" />
         </Tab>
 
-        <Tab Title="Einstellungen" Icon="settings.png">
-            <ShellContent
-                ContentTemplate="{DataTemplate local:SettingsPage}"
-                Route="SettingsPage" />
+        <Tab Icon="settings.png" Title="Einstellungen">
+            <ShellContent ContentTemplate="{DataTemplate local:SettingsPage}" Route="SettingsPage" />
         </Tab>
     </TabBar>
+
+    <!--  <ShellContent  -->
+    <!--  ContentTemplate="{DataTemplate local:OnBoardingPage}"  -->
+    <!--  Route="OnBoarding"  -->
+    <!--  Shell.TabBarIsVisible="False"  -->
+    <!--  x:Name="OnboardingContent" />  -->
 </Shell>

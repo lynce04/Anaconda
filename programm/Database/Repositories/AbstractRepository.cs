@@ -10,14 +10,10 @@ namespace Conda_AI.Database.Repositories
     /// common functionality for initializing the database table associated with the entity type <typeparamref
     /// name="T"/>.</remarks>
     /// <typeparam name="T">The type of the entity managed by the repository. Must be a reference type with a parameterless constructor.</typeparam>
-    public abstract class AbstractRepository<T> where T : new()
+    public abstract class AbstractRepository<T>(DatabaseConnection databaseConnection)
+        where T : new()
     {
-        protected readonly SQLiteAsyncConnection Connection;
-
-        public AbstractRepository(DatabaseConnection databaseConnection)
-        {
-            Connection = databaseConnection.Database;
-        }
+        protected readonly SQLiteAsyncConnection Connection = databaseConnection.Database;
 
         /// <summary>
         /// Initializes the database table asynchronously for the specified type.
@@ -28,6 +24,21 @@ namespace Conda_AI.Database.Repositories
         public async Task InitAsync()
         {
             await Connection.CreateTableAsync<T>();
+        }
+
+        /// <summary>
+        /// Retrieves the table query for the specified type.
+        /// </summary>
+        /// <remarks>
+        /// This method provides an asynchronous queryable interface for the database table associated with
+        /// the entity type <typeparamref name="T"/>. It allows querying the table without retrieving all data at once.
+        /// </remarks>
+        /// <returns>
+        /// An <see cref="SQLite.AsyncTableQuery{T}"/> instance representing the queryable table.
+        /// </returns>
+        public AsyncTableQuery<T> GetTable()
+        {
+            return Connection.Table<T>();
         }
 
         /// <summary>
