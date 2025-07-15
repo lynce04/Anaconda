@@ -10,6 +10,7 @@ public partial class AppShell : Shell
         InitializeComponent();
 
         Routing.RegisterRoute("taskmodelpage", typeof(TaskModelPage));
+        Routing.RegisterRoute("calendarpage", typeof(CalendarPage));
         Routing.RegisterRoute(nameof(OnBoardingPage), typeof(OnBoardingPage));
         Routing.RegisterRoute(nameof(MainPage), typeof(MainPage));
     }

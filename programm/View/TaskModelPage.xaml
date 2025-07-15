@@ -8,6 +8,7 @@
         <VerticalStackLayout Padding="20" Spacing="16">
 
             <Entry Placeholder="Name" Text="{Binding CurrentTaskModel.Name}"/>
+            <Entry Placeholder="Description" Text="{Binding CurrentTaskModel.Description}"/>
             <DatePicker Date="{Binding CurrentTaskModel.DueDate}" />
             <Entry Placeholder="Ort" Text="{Binding CurrentTaskModel.Location}" />
             <Entry Placeholder="Dauer (h)" Keyboard="Numeric" Text="{Binding CurrentTaskModel.EstimatedEffort}" />
@@ -28,6 +29,18 @@
                         <model:TaskStatusConda>ToDo</model:TaskStatusConda>
                         <model:TaskStatusConda>InProgress</model:TaskStatusConda>
                         <model:TaskStatusConda>Done</model:TaskStatusConda>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Picker Title="Kategorie" SelectedItem="{Binding CurrentTaskModel.Category}">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type model:TaskCategoryEnum}">
+                        <model:TaskCategoryEnum>Privat</model:TaskCategoryEnum>
+                        <model:TaskCategoryEnum>Arbeit</model:TaskCategoryEnum>
+                        <model:TaskCategoryEnum>Freunde</model:TaskCategoryEnum>
+                        <model:TaskCategoryEnum>Projekte</model:TaskCategoryEnum>
+                        <model:TaskCategoryEnum>ToDo</model:TaskCategoryEnum>
                     </x:Array>
                 </Picker.ItemsSource>
             </Picker>

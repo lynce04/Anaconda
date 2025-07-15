@@ -1,68 +1,75 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
+using Conda_AI.ViewModel.Messages;
 using Conda_AI.Model;
+using Conda_AI.Model.Enums;
 using Conda_AI.Service;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
-using Conda_AI.Model.Enums;
 
 namespace Conda_AI.ViewModel
 {
     public partial class TaskListViewModel : ObservableObject
     {
-        private readonly DatabaseService _databaseService;
+        private DatabaseService _databaseService;
         
         private List<TaskModel> taskModels = new List<TaskModel>();
         public ObservableCollection<TaskModel> Tasks { get; } = [];
-        public ObservableCollection<TaskCategory> Category { get; } = [];           // A list of TaskCategory will be handed in by the database
+        //public ObservableCollection<TaskCategory> Category { get; } = [];           // A list of TaskCategory will be handed in by the database
         public ObservableCollection<string> Attribute { get; } = ["Name", "Priority", "Status", "DueDate", "Effort"];
        
         
         [ObservableProperty] 
-        private TaskCategory _selectedCategory;
+        private TaskCategoryEnum _selectedCategory;
 
         [ObservableProperty] 
-        private string _selectedAttribute;      //maybe change Type into TaskModel?
+        private string _selectedAttribute;      
 
         [ObservableProperty] 
         private ObservableCollection<TaskModel> _filteredTasks = new();
+        public ObservableCollection<TaskCategoryEnum> Categories { get; } =
+            new ObservableCollection<TaskCategoryEnum>(Enum.GetValues(typeof(TaskCategoryEnum)).Cast<TaskCategoryEnum>());
 
         [ObservableProperty] 
-        private bool _isRefreshing;      
-        
-        public ICommand IsDone { get; }
+        private bool _isRefreshing;
+        [ObservableProperty]
+        private bool _isDone;                           //für Checkbox funktion
+
         public IRelayCommand RefreshTasksCommand { get; }
         public IRelayCommand<TaskModel> GoToTaskPageCommand { get; }
+        public IRelayCommand AddTaskCommand { get; }
 
 
         public TaskListViewModel(DatabaseService databaseService)
         {
             _databaseService = databaseService;
 
-            // Kategorien laden (asynchron)  
-            _ = InitializeAsync();
-
             // Commands
             RefreshTasksCommand = new AsyncRelayCommand(RefreshTasksAsync);
             GoToTaskPageCommand = new AsyncRelayCommand<TaskModel>(GoToTaskPageAsync);
+            AddTaskCommand = new AsyncRelayCommand(AddTaskAsync);
 
             Tasks.CollectionChanged += (s, e) => UpdateFilteredTasks();
 
+            WeakReferenceMessenger.Default                           //für Checkbox funktion
+                .Register<TaskStatusChangedMessage>(this, (r, msg) =>{UpdateFilteredTasks();});
+
+            // Kategorien laden (asynchron)  
+            _ = InitializeAsync();
         }
 
 
         public async Task InitializeAsync()
         {
-            await LoadCategoryAsync();
             await LoadTasksAsync();
 
-            _selectedCategory = Category.FirstOrDefault(c => c.Name == "Alle");
+            _selectedCategory = TaskCategoryEnum.Alle;
             _selectedAttribute = Attribute.FirstOrDefault() ?? "Name";
             UpdateFilteredTasks();
         }
 
-
-        partial void OnSelectedCategoryChanged(TaskCategory value)        //fehler bei OnSelectedCategoryChanged
+        partial void OnSelectedCategoryChanged(TaskCategoryEnum value)
         {
             UpdateFilteredTasks();
         }
@@ -77,13 +84,44 @@ namespace Conda_AI.ViewModel
         /// </summary>
         private void UpdateFilteredTasks()
         {
-            var filtered = Tasks.Where(t =>
-                SelectedCategory == null ||
-                SelectedCategory.Name == "Alle" ||
-                (t.Category != null && t.Category.Name == SelectedCategory.Name) || t.Status != TaskStatusConda.Done  //Reminder, passt so?
-            );
+            IEnumerable<TaskModel> filtered = Tasks;
 
-            // Optional: Sortierung nach Attribut
+            // Filterung nach Kategorie
+            switch (SelectedCategory)
+            {
+                case TaskCategoryEnum.Erledigt:
+                    filtered = filtered.Where(t => t.Status == TaskStatusConda.Done);
+                    break;
+
+                case TaskCategoryEnum.Alle:
+                    // alle, außer erledigte
+                    filtered = filtered.Where(t => t.Status != TaskStatusConda.Done);
+                    break;
+
+                default:
+                    // nur die ausgewählte Kategorie, außer erledigte
+                    filtered = filtered.Where(t =>
+                        t.Category == SelectedCategory &&
+                        t.Status != TaskStatusConda.Done
+                    );
+                    break;
+            }
+
+
+            // Filterung nach Kategorie
+            //if (SelectedCategory != TaskCategoryEnum.Alle)
+            //{
+            //    if (SelectedCategory == TaskCategoryEnum.Erledigt)
+            //    {
+            //        filtered = filtered.Where(t => t.Status == TaskStatusConda.Done);
+            //    }
+            //    else
+            //    {
+            //        filtered = filtered.Where(t => t.Category == SelectedCategory && t.Status != TaskStatusConda.Done);
+            //    }
+            //}
+
+            //Sortierung nach Attribut
             if (!string.IsNullOrEmpty(SelectedAttribute))
             {
                 filtered = SelectedAttribute switch
@@ -98,7 +136,10 @@ namespace Conda_AI.ViewModel
             }
 
             FilteredTasks = new ObservableCollection<TaskModel>(filtered);
+            
         }
+
+
 
         /// <summary>
         /// refreshes the tasks and categories from the database
@@ -111,7 +152,6 @@ namespace Conda_AI.ViewModel
             try
             {
                 await LoadTasksAsync();
-                await LoadCategoryAsync();
                 UpdateFilteredTasks();
             }
             finally
@@ -130,6 +170,7 @@ namespace Conda_AI.ViewModel
             taskModels = allTasks ?? new List<TaskModel>();  // ?? -> wenn allTasks null ist, dann leere Liste verwenden
             UpdateTasksFromModel();
         }
+
         private void UpdateTasksFromModel()
         {
             Tasks.Clear();
@@ -139,21 +180,6 @@ namespace Conda_AI.ViewModel
             }
         }
 
-        /// <summary>
-        /// loads all categories from the database and adds them to the Category collection
-        /// </summary>
-        /// <returns></returns>
-        private async Task LoadCategoryAsync()
-        {
-            var categories = await _databaseService.Categories.GetAllAsync();
-            Category.Clear();
-
-            if (!categories.Any(c => c.Name == "Alle"))
-                Category.Add(new TaskCategory { Name = "Alle", ColorCode = "#FFFFF" });
-            
-            foreach (var cat in categories)
-                Category.Add(cat);
-        }
 
         /// <summary>
         /// goes to the TaskModelPage for the selected task
@@ -167,5 +193,19 @@ namespace Conda_AI.ViewModel
 
             await Shell.Current.GoToAsync($"taskmodelpage?taskId={task.TaskModel_Id}");
         }
+
+        
+        private async Task AddTaskAsync()
+        {
+            TaskModel newTask = new TaskModel()
+            {
+                Description = "hasi",
+
+            };
+            GoToTaskPageAsync(newTask);
+        }
+
+
+
     }
 }
