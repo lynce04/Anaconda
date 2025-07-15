@@ -1,5 +1,4 @@
-﻿// SettingsViewModel.cs
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Windows.Input;
 using Microsoft.Maui.Controls;
@@ -18,13 +17,13 @@ namespace Conda_AI.ViewModel
         // The AI model name is fixed for the app
         public string ModelName => "llama3";
 
-        //available languages 
+        // Available languages (localized)
         public ObservableCollection<string> Languages { get; } = new()
         {
             "Deutsch", "Englisch"
         };
 
-        //binding of the selected language
+        // Binding of the selected language
         public string SelectedLanguage
         {
             get => selectedLanguage;
@@ -36,15 +35,17 @@ namespace Conda_AI.ViewModel
                     Preferences.Set("Language", value);
 
                     // Switch language dynamically
-                    var culture = value == "Deutsch" ? new CultureInfo("en") : new CultureInfo("de");
+                    var culture = value == "Deutsch" ? new CultureInfo("de") : new CultureInfo("en");
                     LocalizationResourceManager.Instance.SetCulture(culture);
 
+                    // Refresh the UI for language changes
+                    Application.Current.MainPage = new AppShell(); // Optional: Reload to reflect changes
                     OnPropertyChanged();
                 }
             }
         }
 
-        //binding of the notification toggle although...
+        // Binding of the notification toggle
         public bool NotificationsEnabled
         {
             get => notificationsEnabled;
@@ -59,8 +60,7 @@ namespace Conda_AI.ViewModel
             }
         }
 
-
-        //binding of the Dark mode toggle
+        // Binding of the Dark Mode toggle
         public bool IsDarkMode
         {
             get => isDarkMode;
@@ -70,6 +70,7 @@ namespace Conda_AI.ViewModel
                 {
                     isDarkMode = value;
                     Preferences.Set("IsDarkMode", value);
+
                     // Apply theme change immediately
                     App.Current.UserAppTheme = value ? AppTheme.Dark : AppTheme.Light;
                     OnPropertyChanged();
@@ -77,38 +78,37 @@ namespace Conda_AI.ViewModel
             }
         }
 
-
-
-        //this how all the properties are cleared
+        // Clear cache command
         public ICommand ClearCacheCommand => new Command(() =>
         {
             Preferences.Clear();
             Application.Current.MainPage.DisplayAlert("Info", "Cache geleert", "OK");
         });
 
-      // command that resets props to default
+        // Command that resets preferences to default
         public ICommand ResetAppCommand => new Command(() =>
         {
             Preferences.Clear();
-            SelectedLanguage = "Deutsch";
-            NotificationsEnabled = false;
-            IsDarkMode = false;
+            SelectedLanguage = "Deutsch"; // Reset to default language
+            NotificationsEnabled = true;  // Reset to default notification setting
+            IsDarkMode = false;          // Reset to light mode
             Application.Current.MainPage.DisplayAlert("Info", "App zurückgesetzt", "OK");
         });
 
-       //preferences storage by initialisation
+        // Preferences initialization
         public SettingsViewModel()
         {
+            // Retrieve saved preferences or use defaults
             SelectedLanguage = Preferences.Get("Language", "Deutsch");
+            NotificationsEnabled = Preferences.Get("Notifications", true);
+            IsDarkMode = Preferences.Get("IsDarkMode", false);
 
-            // Ensure culture is set at startup
+            // Set culture based on selected language
             var culture = SelectedLanguage == "Deutsch" ? new CultureInfo("de") : new CultureInfo("en");
             LocalizationResourceManager.Instance.SetCulture(culture);
 
-            NotificationsEnabled = Preferences.Get("Notifications", true);
-            IsDarkMode = Preferences.Get("IsDarkMode", false);
+            // Set app theme based on user preference
             App.Current.UserAppTheme = IsDarkMode ? AppTheme.Dark : AppTheme.Light;
         }
     }
 }
-
