@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"  
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"  
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="Conda_AI.View.TasksListsPage"  
              Title="TasksListsPage"  
              x:Name="TasksPage">  
@@ -45,32 +46,41 @@
                 <CollectionView.ItemTemplate>  
                     <DataTemplate>  
                         <Border IsVisible="{Binding IsVisible}"  
-                            Padding="8"   
-                            BackgroundColor="#F5F5F5"    
-                            StrokeShape="RoundRectangle 10">  
-  
+                                Padding="8"   
+                                BackgroundColor="#F5F5F5"    
+                                StrokeShape="RoundRectangle 10">
+
                             <Grid RowDefinitions="Auto,Auto"    
-                                  ColumnDefinitions="40,*,*,60">  
-                                <CheckBox IsChecked="{Binding IsDone, Mode=TwoWay}"
-                              VerticalOptions="Center"  
-                              HorizontalOptions="Start"  
-                              Grid.RowSpan="2"  
-                              Grid.Column="0"/>  
+                                  ColumnDefinitions="40,*,*,60">
+                                <CheckBox
+                                          Grid.RowSpan="2"  
+                                          Grid.Column="0"
+                                          VerticalOptions="Center"  
+                                          HorizontalOptions="Start"  
+                                          IsChecked="{Binding Status, Converter={StaticResource StatusToBoolConverter}, Mode=TwoWay}">
+                                    <CheckBox.Behaviors>
+                                        <toolkit:EventToCommandBehavior
+                                            EventName="CheckedChanged"
+                                            Command="{Binding Source={x:Reference TasksPage}, Path=BindingContext.UpdateTaskStatusCommand}"
+                                            CommandParameter="{Binding .}"
+                                            />
+                                    </CheckBox.Behaviors>
+                                </CheckBox>
                                 <Label Text="{Binding Name}"    
-                                      TextDecorations="Underline"   
-                               FontSize="18"    
-                               Grid.Row="0"    
-                               Grid.Column="1"    
-                               VerticalOptions="Center"    
-                               HorizontalOptions="Center"/>  
+                                       TextDecorations="Underline"   
+                                       FontSize="18"    
+                                       Grid.Row="0"    
+                                       Grid.Column="1"    
+                                       VerticalOptions="Center"    
+                                       HorizontalOptions="Center"/>  
   
                                 <Label   
-                                    Text="{Binding Priority, StringFormat='Priorität: {0}'}"    
-                               FontSize="10"    
-                               Grid.Row="0"    
-                               Grid.Column="2"    
-                               VerticalOptions="Center"    
-                               HorizontalOptions="Start"/>  
+                                       Text="{Binding Priority, StringFormat='Priorität: {0}'}"    
+                                       FontSize="10"    
+                                       Grid.Row="0"    
+                                       Grid.Column="2"    
+                                       VerticalOptions="Center"    
+                                       HorizontalOptions="Start"/>  
   
                                 <Grid Grid.Column="1"    
                                       Grid.Row="1"  

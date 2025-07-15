@@ -1,7 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
-using Conda_AI.ViewModel.Messages;
 using Conda_AI.Model;
 using Conda_AI.Model.Enums;
 using Conda_AI.Service;
@@ -13,6 +12,7 @@ namespace Conda_AI.ViewModel
     public partial class TaskListViewModel : ObservableObject
     {
         private DatabaseService _databaseService;
+
         
         private List<TaskModel> taskModels = new List<TaskModel>();
         public ObservableCollection<TaskModel> Tasks { get; } = [];
@@ -21,23 +21,24 @@ namespace Conda_AI.ViewModel
         
         [ObservableProperty] 
         private TaskCategoryEnum _selectedCategory;
-
         [ObservableProperty] 
         private string _selectedAttribute;      
-
         [ObservableProperty] 
         private ObservableCollection<TaskModel> _filteredTasks = new();
         public ObservableCollection<TaskCategoryEnum> Categories { get; } =
             new ObservableCollection<TaskCategoryEnum>(Enum.GetValues(typeof(TaskCategoryEnum)).Cast<TaskCategoryEnum>());
 
+
         [ObservableProperty] 
-        private bool _isRefreshing;
+        private bool _isRefreshing;                     // für Refresh Button (späteres Feature)
         [ObservableProperty]
-        private bool _isDone;                           //für Checkbox funktion
+        private bool _isDone;                           //für Checkbox funktion (noch nicht funktional)
+
 
         public IRelayCommand RefreshTasksCommand { get; }
         public IRelayCommand<TaskModel> GoToTaskPageCommand { get; }
         public IRelayCommand AddTaskCommand { get; }
+        public IAsyncRelayCommand<TaskModel> UpdateTaskStatusCommand { get; }           //für Checkbox funktion (noch nicht funktional)
 
 
         public TaskListViewModel(DatabaseService databaseService)
@@ -48,11 +49,9 @@ namespace Conda_AI.ViewModel
             RefreshTasksCommand = new AsyncRelayCommand(RefreshTasksAsync);
             GoToTaskPageCommand = new AsyncRelayCommand<TaskModel>(GoToTaskPageAsync);
             AddTaskCommand = new AsyncRelayCommand(AddTaskAsync);
+            UpdateTaskStatusCommand = new AsyncRelayCommand<TaskModel>(UpdateTaskStatusAsync);          //für Checkbox funktion (noch nicht funktional)
 
             Tasks.CollectionChanged += (s, e) => UpdateFilteredTasks();
-
-            WeakReferenceMessenger.Default                           //für Checkbox funktion
-                .Register<TaskStatusChangedMessage>(this, (r, msg) =>{UpdateFilteredTasks();});
 
             // Kategorien laden (asynchron)  
             _ = InitializeAsync();
@@ -77,6 +76,7 @@ namespace Conda_AI.ViewModel
         {
             UpdateFilteredTasks();
         }
+
 
         /// <summary>
         /// updates the FilteredTasks collection based on the selected category and attribute
@@ -124,8 +124,6 @@ namespace Conda_AI.ViewModel
             
         }
 
-
-
         /// <summary>
         /// refreshes the tasks and categories from the database
         /// </summary>
@@ -156,6 +154,9 @@ namespace Conda_AI.ViewModel
             UpdateTasksFromModel();
         }
 
+        /// <summary>
+        /// Updates the Tasks collection from the local taskModels list
+        /// </summary>
         private void UpdateTasksFromModel()
         {
             Tasks.Clear();
@@ -164,7 +165,6 @@ namespace Conda_AI.ViewModel
                 Tasks.Add(task);
             }
         }
-
 
         /// <summary>
         /// goes to the TaskModelPage for the selected task
@@ -179,18 +179,25 @@ namespace Conda_AI.ViewModel
             await Shell.Current.GoToAsync($"taskmodelpage?taskId={task.TaskModel_Id}");
         }
 
-        
+        /// <summary>
+        /// adds a new task and navigates to the TaskModelPage for editing
+        /// </summary>
+        /// <returns></returns>
         private async Task AddTaskAsync()
         {
-            TaskModel newTask = new TaskModel()
-            {
-                Description = "hasi",
-
-            };
+            TaskModel newTask = new TaskModel(){};
             GoToTaskPageAsync(newTask);
         }
 
-
-
+        /// <summary>
+        /// for further implementation of checkbox functionality
+        /// </summary>
+        /// <param name="task"></param>
+        /// <returns></returns>
+        private async Task UpdateTaskStatusAsync(TaskModel task)
+        {
+            await _databaseService.Tasks.UpdateAsync(task);
+            //await LoadTasksAsync(); // Reload tasks after updating status
+        }
     }
 }

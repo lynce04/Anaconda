@@ -170,7 +170,7 @@ namespace Conda_AI.ViewModel
                 IsDone = value.Status == TaskStatusConda.Done;
         }
 
-        partial void OnIsDoneChanged(bool value)                           //für Checkbox funktion
+        partial void OnIsDoneChanged(bool value)                           //für Checkbox funktion (noch nicht funktional)
         {
             // Enum im Model setzen
             CurrentTaskModel.Status = value
