@@ -60,6 +60,24 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Compile Remove="Resources\NewFolder1\**" />
+	  <Compile Remove="Resources\NewFolder2\**" />
+	  <Compile Remove="Resources\NewFolder\**" />
+	  <EmbeddedResource Remove="Resources\NewFolder1\**" />
+	  <EmbeddedResource Remove="Resources\NewFolder2\**" />
+	  <EmbeddedResource Remove="Resources\NewFolder\**" />
+	  <MauiCss Remove="Resources\NewFolder1\**" />
+	  <MauiCss Remove="Resources\NewFolder2\**" />
+	  <MauiCss Remove="Resources\NewFolder\**" />
+	  <MauiXaml Remove="Resources\NewFolder1\**" />
+	  <MauiXaml Remove="Resources\NewFolder2\**" />
+	  <MauiXaml Remove="Resources\NewFolder\**" />
+	  <None Remove="Resources\NewFolder1\**" />
+	  <None Remove="Resources\NewFolder2\**" />
+	  <None Remove="Resources\NewFolder\**" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Maui" Version="12.0.0" />
 		<PackageReference Include="CommunityToolkit.Maui.Markup" Version="6.0.1" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
@@ -72,6 +90,10 @@
 		<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
 		<PackageReference Include="Syncfusion.Maui.Scheduler" Version="29.2.10" />
 		<PackageReference Include="xunit" Version="2.9.3" />
+		<PackageReference Include="xunit.runner.visualstudio" Version="3.1.1">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
 	</ItemGroup>
 
 	<ItemGroup>

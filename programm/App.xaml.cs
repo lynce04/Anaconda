@@ -1,11 +1,22 @@
-﻿namespace Conda_AI
+﻿using System.Globalization;
+using Microsoft.Maui.Storage;
+
+
+namespace Conda_AI
 {
     public partial class App : Application
     {
         public App()
         {
+            // Load and register SyncFusion license
             var syncFusionKey = DotNetEnv.Env.GetString("SYNC_FUSION_KEY");
-            if (syncFusionKey != null) Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense(syncFusionKey);
+            if (!string.IsNullOrEmpty(syncFusionKey))
+                Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense(syncFusionKey);
+
+            // Set the saved app language (default: de)
+            var lang = Preferences.Get("AppLanguage", "de");
+            var culture = new CultureInfo(lang);
+          
 
             InitializeComponent();
         }
