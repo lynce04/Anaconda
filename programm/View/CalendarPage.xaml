@@ -7,7 +7,7 @@
              x:Class="Conda_AI.View.CalendarPage"  
              Title="{Binding Title}">
 
-    <scheduler:SfScheduler View="Week"
+    <scheduler:SfScheduler View="Month"
                            AllowedViews="Day,Week,Month,TimelineDay,TimelineWeek,TimelineMonth,Agenda"
                            AppointmentsSource="{Binding CalendarEntries}" >
     </scheduler:SfScheduler>
