@@ -57,6 +57,8 @@ public class MainViewModel : BaseViewModel
     private async Task CreateNewTaskAsync()
     {
         TaskModel emptyTaskModel = new TaskModel();
+        // GoToTaskPage needs a TaskModel so we create a new one, the id will be 0 by default so the TaskViewModel will 
+        // it has to create a new database entry
         await Shell.Current.GoToAsync($"taskmodelpage?taskId={emptyTaskModel.TaskModel_Id}");
     }
 
