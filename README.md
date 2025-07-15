@@ -18,6 +18,8 @@ utilizes the MVVM pattern for a clean separation of code.
 
 1. Ensure you have the .NET MAUI workload installed in Visual Studio. If not, you can install it via the Visual Studio Installer.
 2. Go to the [GitLab repository](https://gitlab.rz.htw-berlin.de/programmierprojekt/sose2025/team-anaconda) and clone it.
+1. Install the OpenVPN client on your machine and set it up with the HTW profile. This is necessary to access the OLLama server at HTW Berlin and otherwise
+   the AI features will not work. You can find the OpenVPN client [here](https://openvpn.net/community-downloads/).
 3. Open the project in Visual Studio 2022 or later (all dependencies should be automatically restored)
 4. Build the project and enjoy the application!
 
