@@ -32,7 +32,7 @@ namespace Conda_AI.ViewModel
         public IRelayCommand DeleteCommand { get; }
         public IRelayCommand LoadTaskCommand { get; }
 
-        public TaskViewModel(DatabaseService databaseService, CategoryService categoryservice)
+        public TaskViewModel(DatabaseService databaseService)
         {
             _databaseService = databaseService;
 

@@ -48,14 +48,11 @@ public static class MauiProgram
             builder.Services.AddSingleton<Database.Repositories.TasksRepository>();
             builder.Services.AddSingleton<Database.Repositories.CategoriesRepository>();
             builder.Services.AddSingleton<Database.Repositories.MessagesRepository>();
-            builder.Services.AddSingleton<Database.Repositories.RemindersRepository>();
-            builder.Services.AddSingleton<Database.Repositories.ExternalAccountsRepository>();
             // Services
             builder.Services.AddSingleton<DatabaseService>();
             builder.Services.AddSingleton<UserService>();
             builder.Services.AddSingleton<ChatService>();
             builder.Services.AddSingleton<OllamaApiService>();
-            builder.Services.AddSingleton<CategoryService>();
             return builder.Build();
         }
 }
