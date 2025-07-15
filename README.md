@@ -21,7 +21,7 @@ utilizes the MVVM pattern for a clean separation of code.
 	`git clone https://gitlab.rz.htw-berlin.de/programmierprojekt/sose2025/team-anaconda`  
 	`cd team-anaconda`
 
-1. Get yourself an OpenAI API key from [OpenAI](https://platform.openai.com/api-keys) and SyncFusion Key from [SyncFusion](https://www.syncfusion.com/).
+1. Get yourself an OpenAI API key from [OpenAI](https://platform.openai.com/api-keys) and SyncFusion Key from [SyncFusion](https://www.syncfusion.com/). Then OpenAI Key is necessary to use the ChatPage!
 1. Copy the .env.example file to .env and fill the written environments variables with your corresponding keys.  
 	`cp .env.example .env`
 
@@ -35,12 +35,12 @@ the user will be able to enter his name upon first start.
 Should there be any issues with the database, when updating the application for example, the user should delete the database file (CondaAIDatabase.db) and the application will recreate it on the next start.
 Also, if the user needs to change its name, he should delete the file CondaAIUser.json and restart the application. He will then be prompted to the onboarding page where he will be asked to enter his name again.
 
-The location of both files is the AppData directory which corresponds to "C:\Users\${User}\AppData\Local\Tests\Tests\Data"
+The location of both files is the AppData directory which corresponds to "C:\Users\\${User}\AppData\Local\Tests\Tests\Data"
 
 Inside the application, user will be arriving at the main page,
 where they can see the six closest tasks to their deadline. The user can add a new task, edit an existing one by clicking the button
 next to it or switch the page to:
-- Chat: where the user can interact with the AI to create new tasks or edit existing ones
+- Chat: where the user can interact with the AI to create new tasks or edit existing ones. There is a discussions system so that, the user can have messages group for scoped content. Plus, it reduces the input amount sent to the OpenAI API.
 - Calendar: where the user can see all tasks in a calendar view
 
 - To-Do: where the user can see all tasks in a sortable list view
