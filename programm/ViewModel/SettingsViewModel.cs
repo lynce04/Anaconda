@@ -1,51 +1,32 @@
-﻿using System.Collections.ObjectModel;
-using System.Globalization;
-using System.Windows.Input;
+﻿using System.Windows.Input;
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.Storage;
 using Application = Microsoft.Maui.Controls.Application;
-using Conda_AI.Resources;
 
 namespace Conda_AI.ViewModel
 {
     public class SettingsViewModel : BindableObject
     {
-        private string selectedLanguage;
         private bool notificationsEnabled;
         private bool isDarkMode;
-
-        // The AI model name is fixed for the app
-        public string ModelName => "llama3";
-
-        // Available languages (localized)
-        public ObservableCollection<string> Languages { get; } = new()
+        private string userName;
+        public string UserName
         {
-            "Deutsch", "Englisch"
-        };
-
-        // Binding of the selected language
-        public string SelectedLanguage
-        {
-            get => selectedLanguage;
+            get => userName;
             set
             {
-                if (selectedLanguage != value)
+                if (userName != value)
                 {
-                    selectedLanguage = value;
-                    Preferences.Set("Language", value);
-
-                    // Switch language dynamically
-                    var culture = value == "Deutsch" ? new CultureInfo("de") : new CultureInfo("en");
-                    LocalizationResourceManager.Instance.SetCulture(culture);
-
-                    // Refresh the UI for language changes
-                 //   Application.Current.MainPage = new AppShell(); // Optional: Reload to reflect changes
+                    userName = value;
+                    Preferences.Set("UserName", value);
                     OnPropertyChanged();
                 }
             }
         }
+        // Der KI-Modellname ist fest
+        public string ModelName => "llama3";
 
-        // Binding of the notification toggle
+        // Binding der Benachrichtigungen
         public bool NotificationsEnabled
         {
             get => notificationsEnabled;
@@ -60,7 +41,7 @@ namespace Conda_AI.ViewModel
             }
         }
 
-        // Binding of the Dark Mode toggle
+        // Binding des Dark-Mode-Toggles
         public bool IsDarkMode
         {
             get => isDarkMode;
@@ -71,45 +52,36 @@ namespace Conda_AI.ViewModel
                     isDarkMode = value;
                     Preferences.Set("IsDarkMode", value);
 
-                    // Apply theme change immediately
+                    // Design sofort anwenden
                     App.Current.UserAppTheme = value ? AppTheme.Dark : AppTheme.Light;
                     OnPropertyChanged();
                 }
             }
         }
 
-        // Clear cache command
+        // Befehl: Cache löschen
         public ICommand ClearCacheCommand => new Command(() =>
         {
             Preferences.Clear();
             Application.Current.MainPage.DisplayAlert("Info", "Cache geleert", "OK");
         });
 
-        // Command that resets preferences to default
+        // Befehl: App zurücksetzen
         public ICommand ResetAppCommand => new Command(() =>
         {
             Preferences.Clear();
-            SelectedLanguage = "Deutsch"; // Reset to default language
-            NotificationsEnabled = true;  // Reset to default notification setting
-            IsDarkMode = false;          // Reset to light mode
+            NotificationsEnabled = true;
+            IsDarkMode = false;
             Application.Current.MainPage.DisplayAlert("Info", "App zurückgesetzt", "OK");
         });
 
-        // Preferences initialization
+        // Initialisierung
         public SettingsViewModel()
         {
-            string resolved = LocalizationResourceManager.Instance["ResetAppButton"];
-            System.Diagnostics.Debug.WriteLine($"Resolved ResetAppButton: {resolved}");
-            // Retrieve saved preferences or use defaults
-            SelectedLanguage = Preferences.Get("Language", "Deutsch");
             NotificationsEnabled = Preferences.Get("Notifications", true);
             IsDarkMode = Preferences.Get("IsDarkMode", false);
-
-            // Set culture based on selected language
-            var culture = SelectedLanguage == "Deutsch" ? new CultureInfo("de") : new CultureInfo("en");
-            LocalizationResourceManager.Instance.SetCulture(culture);
-
-            // Set app theme based on user preference
+            UserName = Preferences.Get("UserName", string.Empty);
+            // Design aus Preferences übernehmen
             App.Current.UserAppTheme = IsDarkMode ? AppTheme.Dark : AppTheme.Light;
         }
     }

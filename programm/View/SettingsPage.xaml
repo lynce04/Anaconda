@@ -1,10 +1,8 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Conda_AI.ViewModel"
-             xmlns:localization="clr-namespace:Conda_AI.Localization"
              x:Class="Conda_AI.View.SettingsPage"
              Title="Einstellungen">
-             
 
     <ContentPage.BindingContext>
         <vm:SettingsViewModel />
@@ -13,33 +11,31 @@
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="30">
 
-          
+            <!-- Allgemein -->
             <Label Text="Allgemein" FontSize="Medium" FontAttributes="Bold" />
-            <!-- Binds the selected language to the ViewModel and allows the user to choose from predefined options -->
-            <Picker Title="Sprache auswählen" SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}" ItemsSource="{Binding Languages}" />
+
+            <!-- Benutzername -->
+            <Label Text="Dein Name" FontSize="Medium" />
+            <Entry Text="{Binding UserName}" Placeholder="Name eingeben..." />
 
             <!-- Benachrichtigungen -->
             <Label Text="Benachrichtigungen" FontSize="Medium" FontAttributes="Bold" />
             <HorizontalStackLayout>
                 <Label Text="Push-Benachrichtigungen" VerticalOptions="Center" />
-                <!-- Toggle switch to enable/disable notifications -->
                 <Switch IsToggled="{Binding NotificationsEnabled}" />
             </HorizontalStackLayout>
 
-            <!-- Theme Toggle -->
+            <!-- Design -->
             <Label Text="Design" FontSize="Medium" FontAttributes="Bold" />
             <HorizontalStackLayout>
                 <Label Text="Dunkles Design aktivieren" VerticalOptions="Center" />
-                <!-- Switch to toggle dark mode -->
                 <Switch IsToggled="{Binding IsDarkMode}" />
             </HorizontalStackLayout>
 
             <!-- Datenschutz -->
             <Label Text="Datenschutz" FontSize="Medium" FontAttributes="Bold" />
-            <!-- Button to clear cached settings -->
             <Button Text="Cache leeren" Command="{Binding ClearCacheCommand}" />
-            <!-- Button to reset all app settings -->
-            <Button Text="{localization:Translate Key=ResetAppButton}" TextColor="Red" Command="{Binding ResetAppCommand}" />
+            <Button Text="App zurücksetzen" TextColor="Red" Command="{Binding ResetAppCommand}" />
 
         </VerticalStackLayout>
     </ScrollView>
