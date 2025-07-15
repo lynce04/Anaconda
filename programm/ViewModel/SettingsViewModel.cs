@@ -20,7 +20,7 @@ namespace Conda_AI.ViewModel
         private string userName;
 
         // Der Pfad zur Datei, die gelöscht werden soll
-        private const string NameFilePath = @"C:\Users\User\AppData\Local\Tests\Tests\Data\CondaAIUser.json";
+        private static readonly string NameFilePath = Path.Combine(FileSystem.AppDataDirectory, "CondaAIUser.json");
 
         // Binding für den Benutzernamen
         /// <summary>
