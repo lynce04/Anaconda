@@ -17,11 +17,21 @@ namespace Conda_AI.Model
         [NotNull]
         public string Title { get; set; }
 
-        public string Description { get; set; }
-
+        [NotNull]
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
+        public DateTime LastUpdatedAt { get; set; } = DateTime.Now;
+
+        // Context information that can help define the scope/purpose of this discussion
+        public string Context { get; set; }
+
+        // Indicates if this is the currently active discussion
         [Ignore]
-        public ObservableCollection<Message> Messages { get; set; } = new ObservableCollection<Message>();
+        public bool IsActive { get; set; }
+        
+        public string Description { get; set; }
+
+        [Ignore]
+        public ObservableCollection<Message> Messages { get; set; } = [];
     }
 }

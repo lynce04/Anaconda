@@ -20,5 +20,13 @@ namespace Conda_AI.Model
         
         [NotNull]
         public DateTime CreatedAt { get; set; } = DateTime.Now;
+
+        // Foreign key to Discussion
+        [NotNull]
+        public int DiscussionId { get; set; }
+
+        // Navigation property to Discussion (not stored in DB)
+        [Ignore]
+        public Discussion Discussion { get; set; }
     }
 }
