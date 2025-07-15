@@ -19,7 +19,7 @@ namespace Conda_AI.ViewModel
         private bool isDarkMode;
         private string userName;
 
-        // Der Pfad zur Datei, die gelöscht werden soll
+        // Der Pfad zur Datei, die gelöscht werden soll genrell für Maui
         private static readonly string NameFilePath = Path.Combine(FileSystem.AppDataDirectory, "CondaAIUser.json");
 
         // Binding für den Benutzernamen
