@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
-
+using Microsoft.Maui.Storage;
+using Conda_AI.Resources;
 
 namespace Conda_AI
 {
